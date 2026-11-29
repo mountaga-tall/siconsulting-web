@@ -1,4 +1,4 @@
-import { getJsonBody, readPrivateJson, requireAdmin, sendJson, writePrivateJson } from "../_lib.js";
+import { getJsonBody, readPrivateJson, requireAdmin, sendJson, writePrivateJson } from "../../lib/server.js";
 const META_PATH = "cms/documents.json";
 export default async function handler(req,res) {
   if (!(await requireAdmin(req,res))) return;
