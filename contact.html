@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <script src="translations.js" defer></script>
+  <script src="site-cms.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body data-page="contact" data-title-key="titleContact" data-description-key="descContact">
@@ -55,15 +56,65 @@
 <main id="main-content">
 <section class="page-hero"><div class="container page-hero-inner reveal"><span class="eyebrow" data-i18n="contactEyebrow">CONTACT & COTATION</span><h1 data-i18n="contactTitle">Parlons de votre prochain<br><span class="gradient-text">projet industriel.</span></h1><p data-i18n="contactLead">Partagez votre application, vos paramètres et vos volumes. Nous pourrons mieux orienter votre demande.</p><div class="breadcrumb"><a href="index.html" data-i18n="navHome">Accueil</a><i data-lucide="chevron-right"></i><span data-i18n="navContact">Contact</span></div></div></section>
 <section class="section"><div class="container contact-layout">
-  <aside class="contact-aside reveal"><div class="contact-aside-visual"><img src="images/reactivation.webp" alt="Installation industrielle" loading="lazy"></div><span class="eyebrow" data-i18n="contactDirect">CONTACT DIRECT</span><h2 data-i18n="contactAsideTitle">Un premier échange, simplement.</h2><p data-i18n="contactAsideText">Choisissez le canal qui vous convient. Pour un devis précis, indiquez le produit recherché et les caractéristiques de votre projet.</p><a class="contact-method" href="tel:+22377194647"><span><i data-lucide="phone"></i></span><div><small data-i18n="contactMali">MALI</small><strong>+223 77 19 46 47</strong></div><i data-lucide="arrow-up-right"></i></a><a class="contact-method" href="tel:+4917662176721"><span><i data-lucide="phone"></i></span><div><small data-i18n="contactGermany">ALLEMAGNE</small><strong>+49 176 62176721</strong></div><i data-lucide="arrow-up-right"></i></a><a class="contact-method" href="mailto:info@siconsulting.com"><span><i data-lucide="mail"></i></span><div><small>E-MAIL</small><strong>info@siconsulting.com</strong></div><i data-lucide="arrow-up-right"></i></a><div class="contact-hours"><i data-lucide="globe-2"></i><span data-i18n="contactReach">Afrique de l’Ouest · Europe · International</span></div></aside>
+  <aside class="contact-aside reveal"><div class="contact-aside-visual"><img src="images/reactivation.webp" alt="Installation industrielle" loading="lazy"></div><span class="eyebrow" data-i18n="contactDirect">CONTACT DIRECT</span><h2 data-i18n="contactAsideTitle">Un premier échange, simplement.</h2><p data-i18n="contactAsideText">Choisissez le canal qui vous convient. Pour un devis précis, indiquez le produit recherché et les caractéristiques de votre projet.</p><a class="contact-method" data-site-contact="phone" href="tel:+22377198080"><span><i data-lucide="phone"></i></span><div><small data-i18n="contactMali">MALI</small><strong>+223 77 19 80 80</strong></div><i data-lucide="arrow-up-right"></i></a><a class="contact-method" data-site-contact="phoneInternational" href="tel:+4917662176721"><span><i data-lucide="phone"></i></span><div><small data-i18n="contactGermany">ALLEMAGNE</small><strong>+49 176 62176721</strong></div><i data-lucide="arrow-up-right"></i></a><a class="contact-method" data-site-contact="email" href="mailto:ibrahim.sangare@siconsulting.com"><span><i data-lucide="mail"></i></span><div><small>E-MAIL</small><strong>ibrahim.sangare@siconsulting.com</strong></div><i data-lucide="arrow-up-right"></i></a><div class="contact-hours"><i data-lucide="globe-2"></i><span data-i18n="contactReach">Afrique de l’Ouest · Europe · International</span></div></aside>
   <div class="contact-form-panel reveal"><div class="form-heading"><span class="eyebrow" data-i18n="quoteEyebrow">VOTRE DEMANDE</span><h2 data-i18n="quoteTitle">Recevoir une cotation</h2><p data-i18n="quoteText">Les champs marqués d’un astérisque sont obligatoires.</p></div>
-    <form id="quoteForm">
-      <div class="form-row"><div class="form-group"><label for="name" data-i18n="labelName">Nom / Société *</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Votre nom ou société" data-i18n-placeholder="placeholderName"></div><div class="form-group"><label for="email" data-i18n="labelEmail">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="nom@entreprise.com" data-i18n-placeholder="placeholderEmail"></div></div>
-      <div class="form-row"><div class="form-group"><label for="phone" data-i18n="labelPhone">Téléphone / WhatsApp *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+225 …"></div><div class="form-group"><label for="country" data-i18n="labelCountry">Pays *</label><input id="country" name="country" type="text" autocomplete="country-name" required maxlength="80" placeholder="Pays de votre projet" data-i18n-placeholder="placeholderCountry"></div></div>
-      <div class="form-group"><label for="productSelect" data-i18n="labelProduct">Solution recherchée *</label><select id="productSelect" name="product" required><option value="Charbon actif minier" data-i18n="optionCarbon">Charbon actif minier</option><option value="HYDRAFFIN® – traitement des eaux" data-i18n="optionHydrafin">HYDRAFFIN® – traitement des eaux</option><option value="Détecteurs de métaux" data-i18n="optionDetectors">Détecteurs de métaux</option><option value="Solution intégrée / Mine 360°" data-i18n="optionIntegrated">Solution intégrée / Mine 360°</option><option value="Autre demande" data-i18n="optionOther">Autre demande</option></select></div>
-      <div class="form-group"><label for="message" data-i18n="labelMessage">Décrivez votre besoin</label><textarea id="message" name="message" rows="5" maxlength="2500" placeholder="Application, débit ou quantité, spécifications, destination, délai…" data-i18n-placeholder="placeholderMessage"></textarea></div>
-      <div class="form-actions"><button class="btn btn-primary" type="submit"><span data-i18n="sendWhatsapp">Envoyer via WhatsApp</span><i data-lucide="arrow-up-right"></i></button><button class="btn btn-glass" type="button" id="emailSubmitBtn"><span data-i18n="sendEmail">Envoyer par e-mail</span><i data-lucide="mail"></i></button></div>
-      <p class="form-status" id="formStatus" role="status" aria-live="polite" data-i18n="formPrivacy">Votre demande sera préparée dans WhatsApp ou votre messagerie. Aucune donnée n’est envoyée à un serveur par ce formulaire.</p>
+    <form id="quoteForm" class="quote-request-form">
+      <div class="request-type-tabs">
+        <label for="requestType" data-i18n="requestTypeLabel">Type de demande *</label>
+        <select id="requestType" name="requestType" required>
+          <option value="contact" data-i18n="requestTypeContact">Renseignement / contact</option>
+          <option value="quote" data-i18n="requestTypeQuote">Demande de devis</option>
+          <option value="order" data-i18n="requestTypeOrder">Demande de commande</option>
+          <option value="datasheet" data-i18n="requestTypeDatasheet">Demande de fiche technique</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="name" data-i18n="labelName">Nom et prénom *</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="120" data-i18n-placeholder="placeholderName" placeholder="Votre nom et prénom"></div>
+        <div class="form-group"><label for="company" data-i18n="labelCompany">Société *</label><input id="company" name="company" type="text" autocomplete="organization" required maxlength="160" data-i18n-placeholder="placeholderCompany" placeholder="Nom de votre société"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="position" data-i18n="labelPosition">Fonction</label><input id="position" name="position" type="text" maxlength="120" data-i18n-placeholder="placeholderPosition" placeholder="Votre fonction"></div>
+        <div class="form-group"><label for="country" data-i18n="labelCountry">Pays *</label><input id="country" name="country" type="text" autocomplete="country-name" required maxlength="100" data-i18n-placeholder="placeholderCountry" placeholder="Pays du projet"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="email" data-i18n="labelEmail">E-mail professionnel *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="180" data-i18n-placeholder="placeholderEmail" placeholder="nom@entreprise.com"></div>
+        <div class="form-group"><label for="phone" data-i18n="labelPhone">Téléphone / WhatsApp *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="50" placeholder="+223 …"></div>
+      </div>
+      <div class="form-group"><label for="productSelect" data-i18n="labelProduct">Produit / solution souhaité(e) *</label>
+        <select id="productSelect" name="product" required>
+          <option value="ALCARBON® IC55-AFG" data-i18n="productIC55AFG">ALCARBON® IC55-AFG (prioritaire)</option>
+          <option value="ALCARBON® IC60" data-i18n="productIC60">ALCARBON® IC60</option>
+          <option value="ALCARBON® IC55 Standard" data-i18n="productIC55">ALCARBON® IC55 Standard</option>
+          <option value="ALCARBON® IC50" data-i18n="productIC50">ALCARBON® IC50</option>
+          <option value="HYDRAFFIN®" data-i18n="productHydraffin">HYDRAFFIN® – traitement de l’eau</option>
+          <option value="SUPERSORBON® / OXORBON® / DESOREX®" data-i18n="productAir">SUPERSORBON® / OXORBON® / DESOREX® – air et gaz</option>
+          <option value="CARBOPAL® / EPIBON®" data-i18n="productFood">CARBOPAL® / EPIBON® – purification de liquides</option>
+          <option value="Autre demande" data-i18n="productOther">Autre demande</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="reference" data-i18n="labelReference">Référence / qualité recherchée</label><input id="reference" name="reference" type="text" maxlength="120" placeholder="Ex. IC55-AFG, 6x12 ou 8x16"></div>
+        <div class="form-group"><label for="application" data-i18n="labelApplication">Application / procédé</label><input id="application" name="application" type="text" maxlength="500" placeholder="CIP, CIL, CIC, eau potable, traitement de gaz…"></div>
+      </div>
+      <div class="request-commercial-fields" id="commercialFields">
+        <div class="section-heading compact"><div><span class="eyebrow" data-i18n="commercialDetails">DÉTAILS COMMERCIAUX</span><h3 data-i18n="commercialDetailsTitle">Précisons votre besoin.</h3></div></div>
+        <div class="form-row">
+          <div class="form-group"><label for="quantity" data-i18n="labelQuantity">Quantité</label><input id="quantity" name="quantity" type="number" min="0.01" step="0.01" maxlength="40" placeholder="Ex. 20"></div>
+          <div class="form-group"><label for="unit" data-i18n="labelUnit">Unité</label><select id="unit" name="unit"><option value="">—</option><option value="kg">kg</option><option value="tonnes">tonnes</option><option value="sacs">nombre de sacs</option><option value="big bags">nombre de big bags</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="packaging" data-i18n="labelPackaging">Conditionnement</label><select id="packaging" name="packaging"><option value="">—</option><option value="Big bag 550 kg" data-i18n="packBigbag">Big bag 550 kg</option><option value="Sac 25 kg" data-i18n="packBag">Sac 25 kg</option><option value="À préciser" data-i18n="packToConfirm">À préciser</option></select></div>
+          <div class="form-group"><label for="desiredDate" data-i18n="labelDesiredDate">Délai souhaité</label><input id="desiredDate" name="desiredDate" type="text" maxlength="80" placeholder="Ex. Dès que possible / T2 2027"></div>
+        </div>
+        <div class="form-group"><label for="destination" data-i18n="labelDestination">Destination / port de livraison</label><input id="destination" name="destination" type="text" maxlength="160" placeholder="Ville, site minier, port ou pays de livraison"></div>
+      </div>
+      <div class="form-group"><label for="message" data-i18n="labelMessage">Commentaire / informations complémentaires</label><textarea id="message" name="message" rows="4" maxlength="3000" data-i18n-placeholder="placeholderMessage" placeholder="Procédé, contraintes, spécifications, contexte du projet…"></textarea></div>
+      <div class="form-group upload-field"><label for="attachment" data-i18n="labelAttachment">Joindre un bon de commande ou un cahier des besoins (facultatif)</label><input id="attachment" name="attachment" type="file" accept=".pdf,.docx,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><small data-i18n="attachmentLimit">PDF, DOCX ou XLSX · 3 Mo maximum.</small></div>
+      <div class="honeypot" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="consent-line"><input id="privacyConsent" name="privacyConsent" type="checkbox" required><span data-i18n="privacyConsent">J’accepte que SI Consulting utilise ces informations pour traiter ma demande, conformément à la politique de confidentialité.</span></label>
+      <div class="form-actions"><button class="btn btn-primary" type="submit" id="submitLead"><span data-i18n="sendRequest">Envoyer ma demande</span><i data-lucide="arrow-up-right"></i></button></div>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite" data-i18n="formPrivacyServer">Votre demande sera enregistrée de façon sécurisée. Une commande n’est ferme qu’après confirmation écrite de SI Consulting.</p>
+      <a id="whatsappAfterSubmit" class="btn btn-glass post-submit-whatsapp" target="_blank" rel="noopener noreferrer" hidden data-i18n="whatsappAfterSubmit">Contacter SI Consulting sur WhatsApp ↗</a>
     </form>
   </div>
 </div></section></main>
@@ -75,12 +126,12 @@
       <p data-i18n="footerTagline">Des solutions techniques pour des opérations minières et industrielles plus performantes.</p>
     </div>
     <div class="footer-col"><h3 data-i18n="footerExplore">Explorer</h3><a href="solutions.html" data-i18n="navSolutions">Solutions</a><a href="fiches-techniques.html" data-i18n="navTechnology">Fiches techniques</a><a href="expertise.html" data-i18n="navCompany">Expertise</a><a href="actualites.html">Actualités & événements</a></div>
-    <div class="footer-col"><h3 data-i18n="footerContact">Contact</h3><a href="tel:+22377194647">+223 77 19 46 47</a><a href="tel:+4917662176721">+49 176 62176721</a><a href="mailto:info@siconsulting.com">info@siconsulting.com</a></div>
+    <div class="footer-col"><h3 data-i18n="footerContact">Contact</h3><a href="tel:+22377198080">+223 77 19 80 80</a><a href="tel:+4917662176721">+49 176 62176721</a><a href="mailto:ibrahim.sangare@siconsulting.com">ibrahim.sangare@siconsulting.com</a></div>
     <div class="footer-col footer-news"><span class="eyebrow" data-i18n="footerGlobal">AFRIQUE · EUROPE · INTERNATIONAL</span><p data-i18n="footerNote">Parlons de vos besoins, de vos contraintes et de vos objectifs.</p><a class="text-link" href="contact.html" data-i18n="footerCta">Contacter SI Consulting ↗</a></div>
   </div>
   <div class="container footer-bottom"><span>© <span id="year"></span> SI Consulting SARL</span><span data-i18n="footerRights">Tous droits réservés.</span><span class="footer-legal-links"><a href="mentions-legales.html" data-i18n="navLegal">Mentions légales</a><a href="confidentialite.html" data-i18n="navPrivacy">Confidentialité</a></span><a href="https://www.siconsultingsarl.com" target="_blank" rel="noopener noreferrer">siconsultingsarl.com ↗</a></div>
 </footer>
-<a class="floating-contact" href="https://wa.me/22377194647?text=Bonjour%20SI%20Consulting" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp SI Consulting"><i data-lucide="message-circle" aria-hidden="true"></i><span>WhatsApp</span></a>
+<a class="floating-contact" href="https://wa.me/22377198080?text=Bonjour%20SI%20Consulting" data-site-whatsapp target="_blank" rel="noopener noreferrer" aria-label="WhatsApp SI Consulting"><i data-lucide="message-circle" aria-hidden="true"></i><span>WhatsApp</span></a>
 <button class="back-to-top icon-button" id="backToTop" type="button" aria-label="Retour en haut"><i data-lucide="arrow-up" aria-hidden="true"></i></button>
 <div class="toast" id="siteToast" role="status" aria-live="polite"></div>
 <div class="install-card" id="installCard" hidden><span class="install-icon"><i data-lucide="download" aria-hidden="true"></i></span><span data-i18n="installPrompt">Installer SI Consulting sur cet appareil</span><button type="button" id="installButton" class="btn btn-small" data-i18n="installButton">Installer</button><button type="button" id="dismissInstall" class="icon-button" aria-label="Fermer"><i data-lucide="x" aria-hidden="true"></i></button></div>
