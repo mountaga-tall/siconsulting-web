@@ -1,5 +1,5 @@
 import { put } from "@vercel/blob";
-import { allowedFileType, assertSameOrigin, checkRateLimit, getClientIp, readRawBody, safeBasename, sendJson } from "./_lib.js";
+import { allowedFileType, assertSameOrigin, checkRateLimit, getClientIp, readRawBody, safeBasename, sendJson } from "../lib/server.js";
 export const config = {api:{bodyParser:false}};
 export default async function handler(req,res) {
   if (req.method !== "POST") return sendJson(res,405,{error:"Méthode non autorisée."});
