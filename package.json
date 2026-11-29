@@ -1,0 +1,14 @@
+{
+  "name": "siconsulting-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node --check script.js && node --check translations.js && node --check service-worker.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
+}
