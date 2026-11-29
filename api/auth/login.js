@@ -1,4 +1,4 @@
-import { checkRateLimit, createSessionToken, getClientIp, getJsonBody, sendJson, setSessionCookie, verifyAdminPassword } from "../_lib.js";
+import { checkRateLimit, createSessionToken, getClientIp, getJsonBody, sendJson, setSessionCookie, verifyAdminPassword } from "../../lib/server.js";
 export default async function handler(req,res) {
   res.setHeader("Cache-Control","no-store");
   if (req.method !== "POST") return sendJson(res,405,{error:"Méthode non autorisée."});
