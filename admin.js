@@ -34,7 +34,13 @@ function populateContent() {
     settingPhoneInternational:settings.phoneInternational,settingWhatsapp:settings.whatsapp,
     settingCompany:settings.companyName,settingAddress:settings.address,
     settingManufacturerAddress:settings.manufacturerAddress,settingCoverage:(settings.coverage||[]).join(", "),
-    homeHeadline:home.headline,homeLead:home.lead,homePriority:home.priority
+    homeHeadline:home.headline,homeLead:home.lead,homePriority:home.priority,
+    productCarbonSummary:state.content.products?.carbon?.publicSummary,
+    productWaterSummary:state.content.products?.water?.publicSummary,
+    productAirSummary:state.content.products?.air?.publicSummary,
+    productFoodSummary:state.content.products?.food?.publicSummary,
+    mediaHero:settings.images?.hero,mediaCarbon:settings.images?.carbon,mediaWater:settings.images?.water,
+    mediaAir:settings.images?.air,mediaFood:settings.images?.food,mediaBrand:settings.images?.brand,mediaEvent:settings.images?.event
   };
   Object.entries(values).forEach(([id,value])=>{const el=$("#"+id);if(el)el.value=value||"";});
 }
@@ -121,11 +127,29 @@ $("#contentForm").addEventListener("submit",async event=>{
     coverage:$("#settingCoverage").value.split(",").map(x=>x.trim()).filter(Boolean)
   };
   content.home={...content.home,headline:$("#homeHeadline").value.trim(),lead:$("#homeLead").value.trim(),priority:$("#homePriority").value.trim()};
-  try {await api("/api/admin/content",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({content})});setStatus("contentStatus","Coordonnées enregistrées et publiées.");}
+  content.products=content.products||{};
+  [["carbon","productCarbonSummary"],["water","productWaterSummary"],["air","productAirSummary"],["food","productFoodSummary"]].forEach(([key,id])=>{
+    content.products[key]=content.products[key]||{};
+    content.products[key].publicSummary=$("#"+id).value.trim();
+  });
+  content.settings.images={...(content.settings.images||{}),hero:$("#mediaHero").value.trim(),carbon:$("#mediaCarbon").value.trim(),water:$("#mediaWater").value.trim(),air:$("#mediaAir").value.trim(),food:$("#mediaFood").value.trim(),brand:$("#mediaBrand").value.trim(),event:$("#mediaEvent").value.trim()};
+  try {await api("/api/admin/content",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({content})});setStatus("contentStatus","Coordonnées, textes et images enregistrés.");}
   catch(error){setStatus("contentStatus",error.message,true);}
 });
 
 $("#newNewsButton").addEventListener("click",resetNewsForm);
+$("#uploadSitePhotoButton").addEventListener("click",async()=>{
+  const file=$("#sitePhotoFile").files[0];
+  const target=$("#photoTarget").value;
+  if(!file){setStatus("sitePhotoStatus","Choisissez d’abord une photo.");return;}
+  try{
+    setStatus("sitePhotoStatus","Téléversement…");
+    const uploaded=await uploadFile(file,"media");
+    const fieldMap={hero:"mediaHero",carbon:"mediaCarbon",water:"mediaWater",air:"mediaAir",food:"mediaFood",brand:"mediaBrand",event:"mediaEvent"};
+    $("#"+fieldMap[target]).value=uploaded.url;
+    setStatus("sitePhotoStatus","Photo affectée. Cliquez sur Enregistrer les changements pour la publier.");
+  }catch(error){setStatus("sitePhotoStatus",error.message,true);}
+});
 $("#uploadNewsImageButton").addEventListener("click",async()=>{
   const file=$("#newsImageFile").files[0];
   if(!file){setStatus("newsUploadStatus","Choisissez d’abord une image.");return;}
