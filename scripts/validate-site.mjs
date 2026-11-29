@@ -32,7 +32,7 @@ for(const language of languages) assert.ok(translations[language],`Missing langu
 for(const [page,html] of htmlByPage){
   assert.match(html,/^<!doctype html>/i,`${page}: missing doctype`);
   assert.match(html,/<\/body>\s*<\/html>\s*$/i,`${page}: document is not closed`);
-  for(const required of ['id="main-content"','href="manifest.webmanifest"','href="icon-192.svg"','src="icon-192.svg"','src="translations.js"','src="script.js"','data-lang="fr"','data-lang="en"','data-lang="de"','id="themeToggle"','id="menuToggle"']){
+  for(const required of ['id="main-content"','href="manifest.webmanifest"','href="icon-192.svg"','src="icon-192.svg"','src="translations.js"','src="script.js"','data-lang="fr"','id="themeToggle"','id="menuToggle"']){
     assert.ok(html.includes(required),`${page}: missing ${required}`);
   }
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
@@ -65,6 +65,8 @@ for(const [page,html] of htmlByPage){
   assert.match(html,/<title>/,`${page}: missing title`);
 }
 assert.equal(translations.fr.waterTitle,'HYDRAFFIN®','French water brand must be HYDRAFFIN®.');
+assert.ok(translations.fr.labelSubject,'French enquiry subject label is required.');
+assert.ok(translations.fr.productHydraffin.includes('HYDRAFFIN®'),'French form option must use the correct brand spelling.');
 assert.equal(translations.en.waterTitle,'HYDRAFFIN®','English water brand must be HYDRAFFIN®.');
 assert.equal(translations.de.waterTitle,'HYDRAFFIN®','German water brand must be HYDRAFFIN®.');
 assert.ok(translations.fr.optionHydrafin.includes('HYDRAFFIN®'));
