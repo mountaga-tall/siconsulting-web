@@ -1,4 +1,4 @@
-import { assertSameOrigin, checkRateLimit, getClientIp, getJsonBody, newId, sendJson, writePrivateJson } from "./_lib.js";
+import { assertSameOrigin, checkRateLimit, getClientIp, getJsonBody, newId, sendJson, writePrivateJson } from "../lib/server.js";
 const clean=(value,max=500)=>String(value ?? "").trim().slice(0,max);
 export default async function handler(req,res) {
   res.setHeader("Cache-Control","no-store");
