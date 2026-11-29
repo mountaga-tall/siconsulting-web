@@ -54,7 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const key = element.dataset.i18n;
       if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.textContent = dictionary[key];
     });
-    $$('[data-i18n-placeholder]').forEach((element) => {
+    $('[data-i18n-alt]').forEach((element) => { const key = element.dataset.i18nAlt; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('alt', dictionary[key]); });
+    $('[data-i18n-placeholder]').forEach((element) => {
       const key = element.dataset.i18nPlaceholder;
       if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('placeholder', dictionary[key]);
     });
@@ -72,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ogTitle && titleKey && dictionary[titleKey]) ogTitle.setAttribute('content', dictionary[titleKey]);
     const ogDescription = $('meta[property="og:description"]');
     if (ogDescription && descriptionKey && dictionary[descriptionKey]) ogDescription.setAttribute('content', dictionary[descriptionKey]);
-    const navKeys = {home:'navHome',solutions:'navSolutions',technology:'navTechnology',company:'navCompany',contact:'navContact'};
+    const navKeys = {home:'navHome',solutions:'navSolutions',technology:'navTechnology',company:'navCompany',news:'navNews',contact:'navContact'};
     $$('[data-nav]').forEach((link) => {
       if (link.dataset.nav === document.body.dataset.page) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -203,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   if (form) {
     const query = new URLSearchParams(window.location.search);
-    const productMap = {carbon:'Charbon actif minier',water:'Hydrafin – traitement des eaux',detection:'Détecteurs de métaux'};
+    const productMap = {carbon:'Charbon actif minier',water:'HYDRAFFIN® – traitement des eaux',detection:'Détecteurs de métaux'};
     const select = $('#productSelect');
     if (select && productMap[query.get('product')]) select.value = productMap[query.get('product')];
     form.addEventListener('submit', (event) => {
