@@ -81,14 +81,22 @@ for(const page of pages) assert.ok(sw.includes(`./${page}`),`Service worker miss
 assert.ok(sw.includes('./site-cms.js'),'Service worker must cache site-cms.js');
 assert.ok(sw.includes("requestUrl.pathname.startsWith('/api/')"),'Service worker must never cache API responses');
 const apiEntrypoints=readdirSync('api',{withFileTypes:true}).filter(item=>item.isFile()&&item.name.endsWith('.js')).map(item=>item.name);
-assert.deepEqual(apiEntrypoints,['[...path].js'],'Vercel must expose one catch-all function to stay within the Hobby function limit.');
-for(const path of ['api/[...path].js','backend/leads.js','backend/site-content.js','backend/admin/content.js','backend/admin/leads.js','backend/admin/document-link.js','backend/requested-document.js','backend/backup.js']) {
+assert.deepEqual(apiEntrypoints,['index.js'],'Vercel must expose one API function to stay within the Hobby function limit.');
+for(const path of ['api/index.js','backend/leads.js','backend/site-content.js','backend/admin/content.js','backend/admin/leads.js','backend/admin/document-link.js','backend/requested-document.js','backend/backup.js']) {
   assert.ok(existsSync(path),'Missing consolidated API module: '+path);
 }
-const apiRouter=await import('../api/[...path].js');
+const apiRouter=await import('../api/index.js');
 const requiredApiRoutes=['/api/admin/attachment','/api/admin/backups','/api/admin/content','/api/admin/document-link','/api/admin/document','/api/admin/documents','/api/admin/export','/api/admin/leads','/api/admin/password','/api/admin/restore','/api/admin/upload','/api/auth/login','/api/auth/session','/api/backup','/api/lead-attachment','/api/leads','/api/media','/api/requested-document','/api/site-content'];
 assert.equal(Object.keys(apiRouter.API_ROUTES).length,requiredApiRoutes.length,'Unexpected API route count.');
 for(const route of requiredApiRoutes) assert.equal(typeof apiRouter.API_ROUTES[route],'function','Missing route handler: '+route);
+const rewriteTests=[
+  [{url:"/api?path=admin/leads",query:{path:"admin/leads"}}, "/api/admin/leads"],
+  [{url:"/api?path=auth/session",query:{path:"auth/session"}}, "/api/auth/session"],
+  [{url:"/api?path=site-content",query:{path:"site-content"}}, "/api/site-content"],
+  [{url:"/api?path=media",query:{path:"media",pathname:"media/public/test.webp"}}, "/api/media"],
+  [{url:"/api?path=lead-attachment",query:{path:"lead-attachment"}}, "/api/lead-attachment"]
+];
+for(const [request,expected] of rewriteTests) assert.equal(apiRouter.resolveRoutePath(request),expected,'API rewrite did not resolve '+expected);
 const adminHtml=readFileSync('admin.html','utf8');
 const adminJs=readFileSync('admin.js','utf8');
 assert.ok(adminHtml.includes('data-tab="pages"')&&adminHtml.includes('id="pageEditorSelect"')&&adminHtml.includes('id="savePageFieldsButton"'),'Admin page editor UI is missing.');
