@@ -173,3 +173,41 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 @media(max-width:900px){.news-hero-layout{grid-template-columns:1fr}.news-hero-image{height:400px}.industrial-feature{gap:24px;padding:24px}.event-teaser{grid-template-columns:1fr}.event-teaser-image{min-height:260px}.news-feature{grid-template-columns:1fr}.news-feature-image{height:320px}}
 @media(max-width:650px){.hero-layout{min-height:0}.hero-art{min-height:300px}.hero-logo-frame{padding:6px;border-radius:24px}.hero-logo-frame img{border-radius:18px}.tech-card{padding:16px 18px 22px}.tech-card-media{margin:-16px -18px 20px;height:160px}.industrial-feature{grid-template-columns:1fr;padding:18px}.industrial-feature-image{height:235px}.event-teaser-copy{padding:26px 20px}.event-teaser-image{min-height:230px}.news-hero{padding-top:54px}.news-hero-image{height:360px;border-radius:23px}.news-gallery-featured,.legal-content{grid-template-columns:1fr}.news-feature{padding:20px}.news-feature-image{height:270px}.legal-update{grid-column:auto}.footer-legal-links{gap:10px}}
 @media(prefers-reduced-motion:reduce){.hero-logo-frame:after{animation:none}}
+
+
+/* Product, quote/order and CMS completion */
+.product-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.supply-info-panel,.region-panel{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center;padding:clamp(24px,4vw,44px);border:1px solid var(--line-strong);border-radius:28px;background:linear-gradient(135deg,var(--surface-strong),var(--surface));box-shadow:var(--shadow)}
+.supply-info-copy h2,.region-panel h2{font-size:clamp(1.8rem,3.3vw,2.7rem);letter-spacing:-.04em;margin:12px 0}
+.supply-info-copy p,.region-panel p{color:var(--muted);line-height:1.85}
+.supply-info-visual{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.supply-info-visual>div{display:grid;gap:8px;place-content:center;min-height:150px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(245,189,82,.12),rgba(65,201,167,.08))}
+.supply-info-visual strong{font-size:clamp(1.7rem,3vw,2.4rem);text-align:center;letter-spacing:-.05em}
+.supply-info-visual span{font-size:.75rem;color:var(--muted);text-align:center}
+.region-countries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.region-countries span{padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);font-weight:700;font-size:.82rem}
+.tech-family-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
+.tech-family-card{padding:25px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+.tech-family-card h2{font-size:1.3rem;line-height:1.3}
+.tech-family-card p{font-size:.85rem;color:var(--muted);line-height:1.8}
+.quote-request-form{display:grid;gap:17px}
+.request-commercial-fields{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.request-commercial-fields[hidden]{display:none!important}
+.request-commercial-fields .section-heading{margin:0 0 16px}
+.request-commercial-fields .section-heading h3{font-size:1.35rem}
+.upload-field small{display:block;color:var(--muted);font-size:.72rem;margin-top:7px}
+.honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+.consent-line{display:flex;align-items:flex-start;gap:12px;color:var(--muted);font-size:.8rem;line-height:1.65}
+.consent-line input{flex-shrink:0;width:17px;height:17px;margin-top:2px;accent-color:var(--gold)}
+.post-submit-whatsapp{width:max-content;margin-top:5px}
+#submitLead:disabled{opacity:.65;cursor:wait}
+.cms-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.cms-news-card{min-width:0;overflow:hidden;border:1px solid var(--line-strong);border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}
+.cms-news-image{height:190px;overflow:hidden;background:var(--surface-soft)}
+.cms-news-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cms-news-card:hover .cms-news-image img{transform:scale(1.04)}
+.cms-news-copy{padding:18px 20px 22px}
+.cms-news-copy h3{font-size:1.15rem;line-height:1.3;margin:10px 0}
+.cms-news-copy p{font-size:.83rem;color:var(--muted);line-height:1.75}
+@media(max-width:900px){.supply-info-panel,.region-panel{grid-template-columns:1fr}.cms-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.product-actions{flex-direction:column}.product-actions .btn{width:100%;justify-content:center}.supply-info-panel,.region-panel{padding:20px}.supply-info-visual>div{min-height:115px}.tech-family-cards,.cms-news-grid{grid-template-columns:1fr}.request-commercial-fields{padding:16px}}
