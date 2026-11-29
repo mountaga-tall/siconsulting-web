@@ -1,8 +1,9 @@
 import { put } from "@vercel/blob";
-import { allowedFileType, checkRateLimit, getClientIp, readRawBody, safeBasename, sendJson } from "./_lib.js";
+import { allowedFileType, assertSameOrigin, checkRateLimit, getClientIp, readRawBody, safeBasename, sendJson } from "./_lib.js";
 export const config = {api:{bodyParser:false}};
 export default async function handler(req,res) {
   if (req.method !== "POST") return sendJson(res,405,{error:"Méthode non autorisée."});
+  if (!assertSameOrigin(req)) return sendJson(res,403,{error:"Origine de téléversement non autorisée."});
   if (!(await checkRateLimit("lead-file",getClientIp(req),5,60*60*1000))) return sendJson(res,429,{error:"Trop de pièces jointes depuis cette connexion."});
   try {
     const buffer = await readRawBody(req,3*1024*1024);
