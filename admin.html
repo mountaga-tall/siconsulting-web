@@ -4,11 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#080d16">
 <title>Administration | SI Consulting SARL</title><link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css"><script src="https://unpkg.com/lucide@latest" defer></script><script src="admin.js" defer></script>
 </head>
 <body class="admin-body">
 <header class="admin-topbar"><a class="admin-brand" href="index.html"><img src="icon-192.svg" alt="" width="42" height="42"><span><strong>SI CONSULTING</strong><small>ESPACE D’ADMINISTRATION</small></span></a>
-<div class="admin-top-actions"><a href="index.html" class="btn btn-glass btn-small">Voir le site ↗</a><button id="logoutButton" class="btn btn-glass btn-small" hidden>Déconnexion</button></div></header>
+<div class="admin-top-actions"><a href="ADMIN_GUIDE_FR.md" class="btn btn-glass btn-small">Guide de gestion</a><a href="index.html" class="btn btn-glass btn-small">Voir le site ↗</a><button id="logoutButton" class="btn btn-glass btn-small" hidden>Déconnexion</button></div></header>
 <main class="admin-shell">
 <section id="loginPanel" class="admin-login-panel">
 <div class="admin-login-art"><span class="eyebrow">ACCÈS RESTREINT</span><h1>Votre espace.<br><span class="gradient-text">Votre activité.</span></h1><p>Gérez les actualités, les coordonnées, les demandes commerciales et les documents techniques de SI Consulting.</p><div class="admin-security-note"><i data-lucide="shield-check"></i><span>Connexion protégée · session sécurisée · stockage privé Vercel</span></div></div>
@@ -24,7 +24,27 @@
 <section class="admin-section" data-section="content">
 <form id="contentForm" class="admin-card"><div class="admin-card-heading"><div><span class="eyebrow">PARAMÈTRES PUBLICS</span><h2>Coordonnées et présentation</h2><p>Ces champs mettent à jour les coordonnées et les éléments gérés dynamiquement.</p></div><button class="btn btn-primary" type="submit">Enregistrer les paramètres</button></div>
 <div class="admin-form-grid"><div><label for="settingEmail">E-mail commercial</label><input id="settingEmail" type="email" required></div><div><label for="settingManagerEmail">E-mail du gérant</label><input id="settingManagerEmail" type="email"></div><div><label for="settingPhone">Téléphone Mali</label><input id="settingPhone" type="tel" required></div><div><label for="settingPhoneInternational">Téléphone international</label><input id="settingPhoneInternational" type="tel"></div><div><label for="settingWhatsapp">WhatsApp (indicatif + numéro)</label><input id="settingWhatsapp" type="tel" required></div><div><label for="settingCompany">Nom de la société</label><input id="settingCompany" type="text" required></div><div class="wide"><label for="settingAddress">Adresse du siège au Mali</label><input id="settingAddress" type="text"></div><div class="wide"><label for="settingManufacturerAddress">Adresse Donau Carbon GmbH</label><input id="settingManufacturerAddress" type="text"></div><div class="wide"><label for="settingCoverage">Pays couverts (séparés par des virgules)</label><input id="settingCoverage" type="text"></div></div>
-<hr><span class="eyebrow">ACCUEIL</span><div class="admin-form-grid"><div class="wide"><label for="homeHeadline">Titre principal</label><input id="homeHeadline" type="text"></div><div class="wide"><label for="homeLead">Présentation courte</label><textarea id="homeLead" rows="3"></textarea></div><div><label for="homePriority">Offre prioritaire</label><input id="homePriority" type="text"></div></div><div class="admin-form-footer"><span id="contentStatus" class="admin-status" role="status"></span><button class="btn btn-primary" type="submit">Enregistrer les changements</button></div></form>
+<hr><span class="eyebrow">ACCUEIL</span><div class="admin-form-grid"><div class="wide"><label for="homeHeadline">Titre principal</label><input id="homeHeadline" type="text"></div><div class="wide"><label for="homeLead">Présentation courte</label><textarea id="homeLead" rows="3"></textarea></div><div><label for="homePriority">Offre prioritaire</label><input id="homePriority" type="text"></div></div>
+<hr><span class="eyebrow">TEXTES PRODUITS</span>
+<div class="admin-form-grid">
+<div class="wide"><label for="productCarbonSummary">Résumé ALCARBON®</label><textarea id="productCarbonSummary" rows="3"></textarea></div>
+<div class="wide"><label for="productWaterSummary">Résumé HYDRAFFIN®</label><textarea id="productWaterSummary" rows="3"></textarea></div>
+<div class="wide"><label for="productAirSummary">Résumé air et gaz</label><textarea id="productAirSummary" rows="3"></textarea></div>
+<div class="wide"><label for="productFoodSummary">Résumé alimentaire / chimie</label><textarea id="productFoodSummary" rows="3"></textarea></div>
+</div>
+<hr><span class="eyebrow">PHOTOTHÈQUE DU SITE</span>
+<p>Les visuels téléversés sont affichés par une route Vercel contrôlée. Les documents techniques restent privés.</p>
+<div class="admin-form-grid">
+<div><label for="mediaHero">Accueil – bannière</label><input id="mediaHero" type="text"></div>
+<div><label for="mediaCarbon">ALCARBON®</label><input id="mediaCarbon" type="text"></div>
+<div><label for="mediaWater">HYDRAFFIN®</label><input id="mediaWater" type="text"></div>
+<div><label for="mediaAir">Air / gaz</label><input id="mediaAir" type="text"></div>
+<div><label for="mediaFood">Alimentaire / chimie</label><input id="mediaFood" type="text"></div>
+<div><label for="mediaBrand">Donau Carbon</label><input id="mediaBrand" type="text"></div>
+<div><label for="mediaEvent">Actualité principale</label><input id="mediaEvent" type="text"></div>
+<div><label for="photoTarget">Emplacement à remplacer</label><select id="photoTarget"><option value="hero">Accueil – bannière</option><option value="carbon">ALCARBON®</option><option value="water">HYDRAFFIN®</option><option value="air">Air / gaz</option><option value="food">Alimentaire / chimie</option><option value="brand">Donau Carbon</option><option value="event">Actualité principale</option></select></div>
+<div class="wide"><label for="sitePhotoFile">Nouvelle photo (JPG, PNG ou WebP, 4 Mo maximum)</label><input id="sitePhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><div class="admin-inline-actions"><button type="button" id="uploadSitePhotoButton" class="btn btn-glass btn-small">Téléverser et affecter la photo</button><span id="sitePhotoStatus" class="admin-muted"></span></div></div>
+</div><div class="admin-form-footer"><span id="contentStatus" class="admin-status" role="status"></span><button class="btn btn-primary" type="submit">Enregistrer les changements</button></div></form>
 </section>
 <section class="admin-section" data-section="news">
 <div class="admin-two-col admin-news-layout"><form id="newsForm" class="admin-card"><div class="admin-card-heading"><div><span class="eyebrow">ÉDITION</span><h2 id="newsFormHeading">Ajouter une actualité</h2></div><button type="button" id="newNewsButton" class="btn btn-glass btn-small">Nouvelle</button></div>
