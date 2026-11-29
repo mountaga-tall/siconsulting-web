@@ -175,58 +175,107 @@ document.addEventListener('DOMContentLoaded', () => {
   backToTop?.addEventListener('click', () => window.scrollTo({top:0,behavior:prefersReducedMotion?'auto':'smooth'}));
 
   const form = $('#quoteForm');
-  const emailButton = $('#emailSubmitBtn');
   const status = $('#formStatus');
-  const formData = () => ({
+  const requestType = $('#requestType');
+  const commercialFields = $('#commercialFields');
+  const submitButton = $('#submitLead');
+  const attachmentInput = $('#attachment');
+  const whatsappAfterSubmit = $('#whatsappAfterSubmit');
+  const requiredCommercial = ['quantity','unit','packaging','destination'];
+  const updateRequestType = () => {
+    if (!requestType || !commercialFields) return;
+    const showCommercial = ['quote','order'].includes(requestType.value);
+    commercialFields.hidden = !showCommercial;
+    requiredCommercial.forEach(id => { const field = $('#'+id); if (field) field.required = showCommercial; });
+    const message = $('#message');
+    if (message && requestType.value === 'datasheet') message.placeholder = 'Indiquez la référence exacte, l’application et les documents souhaités.';
+  };
+  if (requestType) {
+    const query = new URLSearchParams(window.location.search);
+    if (['contact','quote','order','datasheet'].includes(query.get('type'))) requestType.value = query.get('type');
+    updateRequestType();
+    requestType.addEventListener('change',updateRequestType);
+  }
+  const readForm = () => ({
+    requestType:requestType?.value || 'contact',
     name:$('#name')?.value.trim() || '',
+    company:$('#company')?.value.trim() || '',
+    position:$('#position')?.value.trim() || '',
     email:$('#email')?.value.trim() || '',
     phone:$('#phone')?.value.trim() || '',
     country:$('#country')?.value.trim() || '',
-    product:$('#productSelect')?.selectedOptions?.[0]?.textContent.trim() || '',
-    message:$('#message')?.value.trim() || ''
+    product:$('#productSelect')?.value || '',
+    reference:$('#reference')?.value.trim() || '',
+    quantity:$('#quantity')?.value.trim() || '',
+    unit:$('#unit')?.value || '',
+    packaging:$('#packaging')?.value || '',
+    destination:$('#destination')?.value.trim() || '',
+    desiredDate:$('#desiredDate')?.value.trim() || '',
+    application:$('#application')?.value.trim() || '',
+    message:$('#message')?.value.trim() || '',
+    privacyConsent:$('#privacyConsent')?.checked === true,
+    website:$('#website')?.value || ''
   });
-  const buildMessage = (data) => [
-    'SI CONSULTING SARL — REQUEST / DEMANDE / ANFRAGE',
-    'Name / Nom / Name: ' + data.name,
-    'Email: ' + data.email,
-    'Phone / Téléphone: ' + data.phone,
-    'Country / Pays / Land: ' + data.country,
-    'Product / Produit / Produkt: ' + data.product,
-    'Details / Détails / Details: ' + (data.message || '—')
-  ].join('\n');
-  const validForm = () => {
-    if (!form || !form.reportValidity()) {
-      const dictionary = translations[currentLanguage] || translations.fr;
-      if (status) status.textContent = dictionary.formError || 'Please check the form.';
-      return false;
-    }
-    return true;
+  const uploadAttachment = async (file) => {
+    if (!file) return '';
+    if (file.size > 3 * 1024 * 1024) throw new Error('La pièce jointe dépasse 3 Mo.');
+    const response = await fetch('/api/lead-attachment', {
+      method:'POST',
+      headers:{'Content-Type':'application/octet-stream','X-File-Name':encodeURIComponent(file.name),'X-File-Type':file.type},
+      body:file
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Le téléversement du document a échoué.');
+    return result.pathname;
   };
   if (form) {
-    const query = new URLSearchParams(window.location.search);
-    const productMap = {carbon:'Charbon actif minier',water:'HYDRAFFIN® – traitement des eaux',detection:'Détecteurs de métaux'};
+    const params = new URLSearchParams(window.location.search);
+    const productMap = {
+      carbon:'ALCARBON® IC55-AFG',
+      water:'HYDRAFFIN®',
+      detection:'Autre demande',
+      air:'SUPERSORBON® / OXORBON® / DESOREX®',
+      food:'CARBOPAL® / EPIBON®'
+    };
     const select = $('#productSelect');
-    if (select && productMap[query.get('product')]) select.value = productMap[query.get('product')];
-    form.addEventListener('submit', (event) => {
+    const requestedProduct = params.get('product');
+    if (select && productMap[requestedProduct]) select.value = productMap[requestedProduct];
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!validForm()) return;
-      const data = formData();
-      const message = encodeURIComponent(buildMessage(data));
-      const url = 'https://wa.me/22377194647?text=' + message;
-      const dictionary = translations[currentLanguage] || translations.fr;
-      if (status) status.textContent = dictionary.whatsappOpening || 'Opening WhatsApp…';
-      const popup = window.open(url, '_blank');
-      if (popup) popup.opener = null;
-      else window.location.assign(url);
+      if (!form.reportValidity()) {
+        const dictionary = translations[currentLanguage] || translations.fr;
+        if (status) status.textContent = dictionary.formError || 'Veuillez vérifier les champs obligatoires.';
+        return;
+      }
+      submitButton.disabled = true;
+      if (status) status.textContent = 'Enregistrement sécurisé de votre demande…';
+      if (whatsappAfterSubmit) whatsappAfterSubmit.hidden = true;
+      try {
+        const data = readForm();
+        const file = attachmentInput?.files?.[0];
+        if (file) data.attachmentPathname = await uploadAttachment(file);
+        const response = await fetch('/api/leads', {
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'La demande n’a pas pu être enregistrée.');
+        const dictionary = translations[currentLanguage] || translations.fr;
+        if (status) status.textContent = dictionary.formSubmitted || ('Votre demande a été enregistrée. Référence : ' + result.id);
+        if (whatsappAfterSubmit) {
+          whatsappAfterSubmit.href = 'https://wa.me/' + (result.whatsapp || '22377198080') + '?text=' + encodeURIComponent('Bonjour SI Consulting, je viens de soumettre une demande (' + result.id + ').');
+          whatsappAfterSubmit.hidden = false;
+        }
+        form.reset();
+        updateRequestType();
+      } catch (error) {
+        if (status) status.textContent = error.message || 'Une erreur est survenue.';
+      } finally {
+        submitButton.disabled = false;
+      }
     });
   }
-  emailButton?.addEventListener('click', () => {
-    if (!validForm()) return;
-    const data = formData();
-    const dictionary = translations[currentLanguage] || translations.fr;
-    if (status) status.textContent = dictionary.emailOpening || 'Opening email…';
-    window.location.href = 'mailto:info@siconsulting.com?subject=' + encodeURIComponent('SI Consulting — ' + data.product) + '&body=' + encodeURIComponent(buildMessage(data));
-  });
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', () => {
