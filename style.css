@@ -211,3 +211,129 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 .cms-news-copy p{font-size:.83rem;color:var(--muted);line-height:1.75}
 @media(max-width:900px){.supply-info-panel,.region-panel{grid-template-columns:1fr}.cms-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.product-actions{flex-direction:column}.product-actions .btn{width:100%;justify-content:center}.supply-info-panel,.region-panel{padding:20px}.supply-info-visual>div{min-height:115px}.tech-family-cards,.cms-news-grid{grid-template-columns:1fr}.request-commercial-fields{padding:16px}}
+
+
+/* Global image-fit correction: preserve the complete source image in every layout */
+img {
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+  backface-visibility: visible;
+}
+
+/* Keep the full image visible in fixed-ratio editorial, product and gallery frames. */
+.brand-mark,
+.hero-logo-frame,
+.detail-visual,
+.global-visual,
+.news-feature-image,
+.news-photo,
+.tech-card-media,
+.partner-logo-stage,
+.industrial-feature-image,
+.contact-aside-visual,
+.event-teaser-image,
+.news-hero-image,
+.cms-news-image {
+  background-color: var(--surface-soft, #f2f4f7);
+}
+
+.brand-mark img,
+.detail-visual img,
+.global-visual img,
+.news-feature-image img,
+.news-photo img,
+.tech-card-media img,
+.industrial-feature-image img,
+.contact-aside-visual img,
+.event-teaser-image img,
+.news-hero-image img,
+.cms-news-image img {
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+}
+
+/* Logos are marks, not photographs: always preserve their original proportions. */
+.brand-mark img,
+.partner-logo-stage img,
+.hero-logo-frame img {
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
+/* Remove zoom-on-hover effects that were pushing the edges of photos outside their frames. */
+.detail-panel:hover .detail-visual img,
+.tech-card:hover .tech-card-media img,
+.industrial-feature:hover .industrial-feature-image img,
+.event-teaser:hover .event-teaser-image img,
+.news-hero-image:hover img,
+.news-feature:hover .news-feature-image img,
+.news-photo:hover img,
+.cms-news-card:hover .cms-news-image img {
+  transform: none !important;
+}
+
+/* Gallery photos retain their full height rather than being clipped to a forced crop. */
+.news-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  max-height: 420px;
+}
+
+/* The hero artwork stays fully inside the frame at all viewport widths. */
+.hero-logo-frame {
+  overflow: visible;
+}
+.hero-logo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+}
+
+/* Mobile image frames use natural height where the original layout had a shallow crop. */
+@media (max-width: 650px) {
+  .news-hero-image,
+  .event-teaser-image,
+  .news-feature-image,
+  .industrial-feature-image,
+  .contact-aside-visual {
+    height: auto;
+    min-height: 0;
+  }
+  .news-hero-image img,
+  .event-teaser-image img,
+  .news-feature-image img,
+  .industrial-feature-image img,
+  .contact-aside-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+  }
+  .detail-visual {
+    min-height: 260px;
+  }
+  .tech-card-media {
+    height: auto;
+    min-height: 150px;
+  }
+  .tech-card-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+  }
+  .cms-news-image {
+    height: auto;
+    min-height: 0;
+  }
+  .cms-news-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+  }
+}
