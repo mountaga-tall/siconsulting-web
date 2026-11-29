@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   static-checks:
-    name: Validate static website
+    name: Validate website and Vercel functions
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,10 +21,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install dependencies
+        run: npm install
       - name: Check JavaScript syntax
         run: |
           node --check script.js
+          node --check admin.js
+          node --check site-cms.js
           node --check translations.js
           node --check service-worker.js
-      - name: Validate website structure and interactions
+          find api -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Validate pages, assets and security routes
         run: node scripts/validate-site.mjs
