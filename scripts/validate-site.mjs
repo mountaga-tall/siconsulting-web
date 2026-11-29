@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 
 const pages = [
@@ -80,8 +80,25 @@ assert.ok(!/ALCARBON®®/.test([...htmlByPage.values()].join('\\n')));
 for(const page of pages) assert.ok(sw.includes(`./${page}`),`Service worker misses ${page}`);
 assert.ok(sw.includes('./site-cms.js'),'Service worker must cache site-cms.js');
 assert.ok(sw.includes("requestUrl.pathname.startsWith('/api/')"),'Service worker must never cache API responses');
-assert.ok(existsSync('api/leads.js') && existsSync('api/admin/content.js') && existsSync('api/admin/document-link.js') && existsSync('api/requested-document.js'),'Vercel API routes are missing.');
-assert.ok(existsSync('api/admin/leads.js') && existsSync('api/admin/documents.js') && existsSync('api/backup.js'),'Admin storage routes are missing.');
+const apiEntrypoints=readdirSync('api',{withFileTypes:true}).filter(item=>item.isFile()&&item.name.endsWith('.js')).map(item=>item.name);
+assert.deepEqual(apiEntrypoints,['[...path].js'],'Vercel must expose one catch-all function to stay within the Hobby function limit.');
+for(const path of ['api/[...path].js','backend/leads.js','backend/site-content.js','backend/admin/content.js','backend/admin/leads.js','backend/admin/document-link.js','backend/requested-document.js','backend/backup.js']) {
+  assert.ok(existsSync(path),'Missing consolidated API module: '+path);
+}
+const apiRouter=await import('../api/[...path].js');
+const requiredApiRoutes=['/api/admin/attachment','/api/admin/backups','/api/admin/content','/api/admin/document-link','/api/admin/document','/api/admin/documents','/api/admin/export','/api/admin/leads','/api/admin/password','/api/admin/restore','/api/admin/upload','/api/auth/login','/api/auth/session','/api/backup','/api/lead-attachment','/api/leads','/api/media','/api/requested-document','/api/site-content'];
+assert.equal(Object.keys(apiRouter.API_ROUTES).length,requiredApiRoutes.length,'Unexpected API route count.');
+for(const route of requiredApiRoutes) assert.equal(typeof apiRouter.API_ROUTES[route],'function','Missing route handler: '+route);
+const adminHtml=readFileSync('admin.html','utf8');
+const adminJs=readFileSync('admin.js','utf8');
+assert.ok(adminHtml.includes('data-tab="pages"')&&adminHtml.includes('id="pageEditorSelect"')&&adminHtml.includes('id="savePageFieldsButton"'),'Admin page editor UI is missing.');
+assert.ok(adminHtml.includes('data-section="leads"')&&adminHtml.includes('id="leadList"'),'Admin leads inbox UI is missing.');
+const cmsKeys=[...htmlByPage.values()].flatMap(html=>[...html.matchAll(/data-cms-field="([^"]+)"/g)].map(match=>match[1]));
+assert.equal(cmsKeys.length,new Set(cmsKeys).size,'CMS field keys must be unique across public pages.');
+const schemaSection=adminJs.slice(adminJs.indexOf('const PAGE_EDITORS'),adminJs.indexOf('async function api'));
+const editorKeys=[...schemaSection.matchAll(/\["([a-z][a-z0-9]*(?:\.[a-z][a-z0-9]*){1,3})","/g)].map(match=>match[1]);
+for(const key of cmsKeys) assert.ok(editorKeys.includes(key),'Page CMS field has no editor: '+key);
+for(const key of editorKeys) assert.ok(cmsKeys.includes(key),'Admin editor has no matching page field: '+key);
 assert.ok(sw.includes('Promise.allSettled(IMAGE_FILES.map((url) => cache.add(url)))'),'Image-cache failures must not block service-worker installation.');
 assert.ok(!sw.includes('si_consulting_image_01_hq.webp') && !sw.includes('si_consulting_image_12_hq.webp'),'Service worker still references deleted image names.');
 assert.ok(![...htmlByPage.values()].some(html=>html.includes('si_consulting_image_01_hq.webp')||html.includes('si_consulting_image_12_hq.webp')),'HTML contains deleted image names.');
@@ -90,4 +107,4 @@ assert.equal(manifest.display,'standalone');
 assert.equal(manifest.scope,'./');
 assert.ok(manifest.icons.some(icon=>icon.src==='./icon-192.svg'&&icon.sizes==='192x192'));
 assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length,'CSS braces must balance');
-console.log('Site validation passed: 8 pages, FR/EN/DE, local assets, links, SIREXE photos, brand names, contact form and PWA cache.');
+console.log('Site validation passed: public pages, multilingual content, CMS page editor, 19 API routes behind one Vercel function, admin inbox, local assets, links and PWA cache.');

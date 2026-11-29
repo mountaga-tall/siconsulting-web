@@ -69,10 +69,9 @@
         });
       }
       const pageCopy=data.pages||{};
-      Object.entries(pageCopy).forEach(([key,value])=>{
-        if(typeof value!=="string" || !value.trim())return;
-        const target=$('[data-cms-field="'+CSS.escape(key)+'"]');
-        if(target)target.textContent=value;
+      $("[data-cms-field]").forEach(element=>{
+        const value=pageCopy[element.dataset.cmsField];
+        if(typeof value==="string" && value.trim())element.textContent=value;
       });
       const news=(Array.isArray(data.news)?data.news:[]).filter(item=>item.id!=="sirexe-2026");
       renderNews($("#cmsNewsList"),news);
