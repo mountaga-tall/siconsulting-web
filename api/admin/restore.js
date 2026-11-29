@@ -1,4 +1,4 @@
-import { getJsonBody, requireAdmin, readPrivateJson, readAllJsonBlobs, sendJson, writePrivateJson } from "../_lib.js";
+import { getJsonBody, requireAdmin, readPrivateJson, readAllJsonBlobs, sendJson, writePrivateJson } from "../../lib/server.js";
 export default async function handler(req,res) {
   if (!(await requireAdmin(req,res))) return;
   if (req.method !== "POST") return sendJson(res,405,{error:"Méthode non autorisée."});
