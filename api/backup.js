@@ -1,5 +1,5 @@
 import { del, list, put } from "@vercel/blob";
-import { readAllJsonBlobs, readPrivateJson, sendJson } from "./_lib.js";
+import { readAllJsonBlobs, readPrivateJson, sendJson } from "../lib/server.js";
 export default async function handler(req,res) {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.authorization !== "Bearer "+secret) return sendJson(res,401,{error:"Non autorisé."});
