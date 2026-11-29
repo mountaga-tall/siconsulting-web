@@ -1,9 +1,9 @@
-const CACHE_NAME = 'si-consulting-shell-v6';
+const CACHE_NAME = 'si-consulting-shell-v7';
 const APP_ROOT = new URL('./', self.registration.scope);
 const CORE_FILES = [
   './','./index.html','./solutions.html','./fiches-techniques.html','./expertise.html',
   './actualites.html','./contact.html','./mentions-legales.html','./confidentialite.html',
-  './style.css','./script.js','./translations.js','./manifest.webmanifest',
+  './style.css','./script.js','./site-cms.js','./translations.js','./manifest.webmanifest',
   './icon.svg','./icon-192.svg','./icon-512.svg','./offline.html'
 ].map((path) => new URL(path, APP_ROOT).toString());
 const IMAGE_FILES = [
@@ -29,6 +29,7 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const requestUrl = new URL(request.url);
   if (request.method !== 'GET' || requestUrl.origin !== self.location.origin) return;
+  if (requestUrl.pathname.startsWith('/api/')) return;
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request).then((response) => {
       if (response && response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)); }
