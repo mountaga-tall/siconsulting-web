@@ -1,4 +1,4 @@
-import { getJsonBody, readAllJsonBlobs, readPrivateJson, requireAdmin, sendJson, writePrivateJson } from "../_lib.js";
+import { getJsonBody, readAllJsonBlobs, readPrivateJson, requireAdmin, sendJson, writePrivateJson } from "../../lib/server.js";
 export default async function handler(req,res) {
   if (!(await requireAdmin(req,res))) return;
   if (req.method === "GET") {
