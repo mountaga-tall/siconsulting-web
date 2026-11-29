@@ -1,5 +1,7 @@
 window.SI_TRANSLATIONS = {
 fr: {
+  placeholderCompany:"Nom de votre société",
+  placeholderPosition:"Votre fonction",
   privacyHostingTitle:"HÉBERGEMENT & SÉCURITÉ",
   privacyHostingHeading:"Infrastructure Vercel",
   privacyHostingText:"Les fonctions serveur et le stockage privé du site sont hébergés par Vercel. Les demandes et documents confidentiels sont conservés dans un espace privé, accessible uniquement aux administrateurs habilités de SI Consulting. Les journaux techniques et la sécurité de la plateforme relèvent également des conditions de Vercel.",
@@ -154,6 +156,8 @@ fr: {
   themeLight:"Activer le thème clair",themeDark:"Activer le thème sombre",menuOpen:"Ouvrir le menu",menuClose:"Fermer le menu",installReady:"Application prête à être installée.",installFail:"L’installation n’est pas disponible sur ce navigateur.",whatsappOpening:"Ouverture de WhatsApp avec votre demande…",emailOpening:"Ouverture de votre messagerie…",formError:"Vérifiez les informations obligatoires du formulaire.",offline:"Vous êtes hors connexion. Les pages déjà consultées restent disponibles.",backTop:"Retour en haut"
 },
 en: {
+  placeholderCompany:"Your company name",
+  placeholderPosition:"Your job title",
   privacyHostingTitle:"HOSTING & SECURITY",
   privacyHostingHeading:"Vercel infrastructure",
   privacyHostingText:"The site’s server functions and private storage are hosted by Vercel. Enquiries and confidential documents are held in private storage accessible only to authorised SI Consulting administrators. Technical logs and platform security are also subject to Vercel’s terms.",
@@ -308,6 +312,8 @@ en: {
   themeLight:"Switch to light theme",themeDark:"Switch to dark theme",menuOpen:"Open menu",menuClose:"Close menu",installReady:"App is ready to install.",installFail:"Installation is not available in this browser.",whatsappOpening:"Opening WhatsApp with your enquiry…",emailOpening:"Opening your email application…",formError:"Please check the required form fields.",offline:"You are offline. Pages you have already visited remain available.",backTop:"Back to top"
 },
 de: {
+  placeholderCompany:"Name Ihres Unternehmens",
+  placeholderPosition:"Ihre Position",
   privacyHostingTitle:"HOSTING & SICHERHEIT",
   privacyHostingHeading:"Vercel-Infrastruktur",
   privacyHostingText:"Die Serverfunktionen und der private Speicher der Website werden von Vercel gehostet. Anfragen und vertrauliche Dokumente werden in einem privaten Speicher abgelegt, auf den nur autorisierte Administratoren von SI Consulting zugreifen können. Technische Protokolle und die Plattformsicherheit unterliegen ebenfalls den Bedingungen von Vercel.",
