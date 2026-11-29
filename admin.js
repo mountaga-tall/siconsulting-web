@@ -85,7 +85,7 @@ function renderDocuments() {
   const docs=state.documents||[];
   $("#documentCount").textContent=docs.filter(x=>x.active).length;
   $("#documentList").innerHTML=docs.map(doc=>
-    '<article class="admin-record"><div class="admin-record-heading"><div><strong>'+escapeHtml(doc.title)+'</strong><small>'+escapeHtml(doc.product)+' · '+escapeHtml(doc.reference)+' · '+escapeHtml(doc.version)+'</small></div><span class="admin-pill '+(doc.active?"published":"draft")+'">'+(doc.active?"Actif":"Archivé")+'</span></div><div class="admin-inline-actions"><a class="btn btn-glass btn-small" href="/api/admin/document?pathname='+encodeURIComponent(doc.pathname)+'">Télécharger (privé) ↓</a>'+(doc.active?'<button class="btn btn-danger-ghost btn-small" data-archive-doc="'+escapeHtml(doc.id)+'">Archiver</button>':"")+'</div></article>'
+    '<article class="admin-record"><div class="admin-record-heading"><div><strong>'+escapeHtml(doc.title)+'</strong><small>'+escapeHtml(doc.product)+' · '+escapeHtml(doc.reference)+' · '+escapeHtml(doc.version)+'</small></div><span class="admin-pill '+(doc.active?"published":"draft")+'">'+(doc.active?"Actif":"Archivé")+'</span></div><div class="admin-inline-actions"><a class="btn btn-glass btn-small" href="/api/admin/document?pathname='+encodeURIComponent(doc.pathname)+'">Télécharger (privé) ↓</a>'+(doc.active?'<button class="btn btn-glass btn-small" data-share-doc="'+escapeHtml(doc.id)+'">Créer un lien client (48 h)</button>':"")+(doc.active?'<button class="btn btn-danger-ghost btn-small" data-archive-doc="'+escapeHtml(doc.id)+'">Archiver</button>':"")+'</div></article>'
   ).join("") || '<p class="admin-muted">Aucune fiche technique chargée. Les fichiers restent privés jusqu’à leur transmission individuelle.</p>';
 }
 function renderBackups() {
@@ -200,9 +200,25 @@ $("#documentForm").addEventListener("submit",async event=>{
   } catch(error){setStatus("documentStatus",error.message,true);}
 });
 $("#documentList").addEventListener("click",async event=>{
+  const share=event.target.closest("[data-share-doc]");
+  if(share) {
+    try {
+      const result=await api("/api/admin/document-link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:share.dataset.shareDoc,expiryHours:48})});
+      if(navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(result.url);
+        alert("Lien temporaire copié. Expiration : "+new Date(result.expiresAt).toLocaleString("fr-FR")+". Le destinataire pourra télécharger le document jusqu’à 3 fois.");
+      } else {
+        window.prompt("Copiez ce lien temporaire (48 h, 3 téléchargements maximum) :",result.url);
+      }
+    } catch(error){setStatus("dashboardStatus",error.message,true);}
+    return;
+  }
   const button=event.target.closest("[data-archive-doc]");if(!button)return;
   try {
     await api("/api/admin/documents",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:button.dataset.archiveDoc})});
+    state.documents=(await api("/api/admin/documents")).documents||[];renderDocuments();renderOverview();
+  } catch(error){setStatus("dashboardStatus",error.message,true);}
+});
     state.documents=(await api("/api/admin/documents")).documents||[];renderDocuments();renderOverview();
   } catch(error){setStatus("dashboardStatus",error.message,true);}
 });
