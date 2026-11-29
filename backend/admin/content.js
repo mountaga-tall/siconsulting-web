@@ -7,6 +7,16 @@ export default async function handler(req,res) {
     if (!content || typeof content !== "object" || Array.isArray(content)) return sendJson(res,400,{error:"Contenu invalide."});
     if (JSON.stringify(content).length > 250000) return sendJson(res,413,{error:"Le contenu dépasse la limite autorisée."});
     if (!content.settings || !Array.isArray(content.news)) return sendJson(res,400,{error:"Paramètres et actualités obligatoires."});
+    if (content.pages === undefined) content.pages = {};
+    if (!content.pages || typeof content.pages !== "object" || Array.isArray(content.pages)) return sendJson(res,400,{error:"Textes de pages invalides."});
+    const pageEntries = Object.entries(content.pages);
+    if (pageEntries.length > 80) return sendJson(res,400,{error:"Trop de champs de page."});
+    const safePages = {};
+    for (const [key,value] of pageEntries) {
+      if (!/^[a-z][a-z0-9]*(?:\.[a-z][a-z0-9]*){1,3}$/.test(key) || typeof value !== "string" || value.length > 3000) return sendJson(res,400,{error:"Un champ de page est invalide ou trop long."});
+      safePages[key] = value.trim();
+    }
+    content.pages = safePages;
     content.news = content.news.slice(0,100).map((item,index)=>({
       id:String(item.id || ("news-"+(index+1))).slice(0,80),
       title:String(item.title || "").slice(0,180),date:String(item.date || "").slice(0,80),
