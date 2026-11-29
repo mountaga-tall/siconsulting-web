@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const browserLanguage = (navigator.language || 'fr').slice(0, 2).toLowerCase();
     return ['en', 'de'].includes(browserLanguage) ? browserLanguage : 'fr';
   };
-  let currentLanguage = ['fr', 'en', 'de'].includes(store.get('si-language')) ? store.get('si-language') : languageFromBrowser();
+  let currentLanguage = 'fr';
   const refreshIcons = () => {
     if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
   };
