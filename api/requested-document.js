@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { get, put } from "@vercel/blob";
-import { readPrivateJson, sendJson } from "./_lib.js";
+import { readPrivateJson, sendJson } from "../lib/server.js";
 
 export default async function handler(req,res) {
   res.setHeader("Cache-Control","no-store");
