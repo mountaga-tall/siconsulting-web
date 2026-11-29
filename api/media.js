@@ -1,5 +1,5 @@
 import { get } from "@vercel/blob";
-import { sendJson } from "./_lib.js";
+import { sendJson } from "../lib/server.js";
 const allowed = new Set(["image/jpeg","image/png","image/webp"]);
 export default async function handler(req,res) {
   if (req.method !== "GET") return sendJson(res,405,{error:"Méthode non autorisée."});
