@@ -337,3 +337,196 @@ img {
     max-height: 360px;
   }
 }
+
+
+/* SI CONSULTING — signature glassmorphism + refined WOW interactions */
+.site-header {
+  background: linear-gradient(110deg, rgba(8,13,22,.88), rgba(16,28,43,.72));
+  border-bottom-color: var(--line);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+}
+html[data-theme="light"] .site-header {
+  background: linear-gradient(110deg, rgba(248,250,253,.92), rgba(231,239,247,.78));
+}
+.site-header.is-scrolled {
+  box-shadow: 0 14px 42px rgba(0,0,0,.2), inset 0 -1px rgba(255,255,255,.07);
+}
+.ambient { opacity: .18; filter: blur(112px); }
+.hero-logo-frame {
+  border-color: rgba(245,189,82,.3);
+  box-shadow: 0 34px 100px rgba(0,0,0,.3), 0 0 55px rgba(66,214,176,.09), inset 0 1px rgba(255,255,255,.2);
+}
+.trust-strip {
+  border-top: 1px solid var(--line);
+  border-bottom-color: var(--line-strong);
+  background: linear-gradient(110deg, var(--surface-soft), var(--surface));
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(20px) saturate(145%);
+}
+:where(
+  .solution-card,
+  .tech-card,
+  .method-card,
+  .tech-family-card,
+  .cms-news-card,
+  .detail-panel,
+  .global-panel,
+  .event-teaser,
+  .contact-form-panel,
+  .contact-method,
+  .legal-card,
+  .disclaimer-panel,
+  .supply-info-panel,
+  .region-panel,
+  .slim-cta-panel,
+  .news-photo,
+  .industrial-feature,
+  .news-feature,
+  .news-hero,
+  .contact-aside
+) {
+  border-color: var(--line-strong);
+  background: linear-gradient(145deg, var(--surface-strong), var(--surface) 62%, var(--surface-soft));
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,.1);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+:where(.solution-card, .tech-card, .method-card) {
+  background-image:
+    radial-gradient(310px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(245,189,82,.1), transparent 62%),
+    linear-gradient(145deg, var(--surface-strong), var(--surface) 62%, var(--surface-soft));
+}
+:where(.solution-card, .tech-card, .method-card, .tech-family-card, .cms-news-card, .news-photo, .contact-method) {
+  transition: translate .35s cubic-bezier(.2,.7,.2,1), border-color .35s, box-shadow .35s, background-color .35s;
+}
+:where(.solution-card, .tech-card, .method-card, .tech-family-card, .cms-news-card, .news-photo, .contact-method):hover {
+  translate: 0 -6px;
+  border-color: rgba(245,189,82,.42);
+  box-shadow: 0 24px 58px rgba(0,0,0,.24), 0 0 28px rgba(66,214,176,.07), inset 0 1px 0 rgba(255,255,255,.16);
+}
+html[data-theme="light"] :where(.solution-card, .tech-card, .method-card, .tech-family-card, .cms-news-card, .news-photo, .contact-method):hover {
+  box-shadow: 0 22px 52px rgba(37,55,78,.15), 0 0 26px rgba(66,160,145,.1), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.section-heading h2,
+.hero-copy h1,
+.final-cta h2 {
+  text-wrap: balance;
+}
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: translate .25s ease, box-shadow .25s ease, filter .25s ease, border-color .25s ease;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: -60% auto -60% -45%;
+  width: 34%;
+  pointer-events: none;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+  transition: left .65s cubic-bezier(.2,.7,.2,1);
+}
+.btn:hover {
+  translate: 0 -3px;
+  filter: saturate(1.08);
+}
+.btn:hover::after { left: 125%; }
+.btn-primary:hover {
+  box-shadow: 0 17px 42px rgba(245,138,50,.3), 0 0 30px rgba(66,214,176,.13), inset 0 1px rgba(255,255,255,.48);
+}
+.btn-glass {
+  border-color: var(--line-strong);
+  background: linear-gradient(135deg, var(--surface-strong), var(--surface));
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+.icon-button {
+  border-color: var(--line-strong);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+  transition: translate .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.icon-button:hover {
+  translate: 0 -2px;
+  border-color: rgba(245,189,82,.42);
+  box-shadow: 0 10px 26px rgba(0,0,0,.15);
+}
+.floating-contact {
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  min-height: 56px;
+  padding: 14px 21px;
+  border: 1px solid rgba(181,255,220,.5);
+  background: linear-gradient(135deg, rgba(17,185,111,.97), rgba(5,112,82,.96));
+  box-shadow: 0 16px 40px rgba(0,0,0,.28), 0 0 30px rgba(22,190,116,.22), inset 0 1px rgba(255,255,255,.28);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  isolation: isolate;
+}
+.floating-contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -7px;
+  border: 1px solid rgba(66,214,176,.55);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: whatsapp-pulse 2.5s ease-out infinite;
+}
+.floating-contact::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 17px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #caffdf;
+  box-shadow: 0 0 13px rgba(202,255,223,.9);
+  pointer-events: none;
+}
+.floating-contact i,
+.floating-contact span { position: relative; z-index: 1; }
+.floating-contact i { width: 22px; height: 22px; }
+.floating-contact:hover {
+  translate: 0 -5px;
+  transform: none;
+  box-shadow: 0 20px 48px rgba(0,0,0,.32), 0 0 42px rgba(22,190,116,.3), inset 0 1px rgba(255,255,255,.32);
+}
+.back-to-top {
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(145deg, var(--surface-strong), var(--surface));
+  box-shadow: var(--shadow-soft);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+@keyframes whatsapp-pulse {
+  0% { transform: scale(.93); opacity: .75; }
+  75%, 100% { transform: scale(1.22); opacity: 0; }
+}
+@media (max-width: 650px) {
+  .floating-contact {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: 60px;
+    height: 60px;
+    min-height: 60px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .floating-contact span { display: none; }
+  .floating-contact::after { top: 8px; left: 9px; }
+  .back-to-top { right: 22px; bottom: calc(90px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-contact::before { animation: none; }
+  .btn::after { display: none; }
+  :where(.solution-card, .tech-card, .method-card, .tech-family-card, .cms-news-card, .news-photo, .contact-method) {
+    transition-duration: .01ms !important;
+  }
+}

@@ -128,19 +128,54 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', () => { if (window.innerWidth > 900) closeMenu(); }, {passive:true});
   }
 
-  const revealItems = $$('.reveal');
-  revealItems.forEach((element, index) => element.style.setProperty('--reveal-delay', (index % 5) * 75 + 'ms'));
-  if ('IntersectionObserver' in window && !prefersReducedMotion) {
-    const observer = new IntersectionObserver((entries, io) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          io.unobserve(entry.target);
-        }
-      });
-    }, {threshold:.08, rootMargin:'0px 0px -35px 0px'});
-    revealItems.forEach((element) => observer.observe(element));
-  } else revealItems.forEach((element) => element.classList.add('revealed'));
+  const wowSelector = [
+    '.hero-copy', '.hero-art', '.trust-inner > *',
+    'main .section-heading', 'main .solution-card', 'main .detail-panel',
+    'main .global-panel', 'main .event-teaser', 'main .tech-card',
+    'main .method-card', 'main .tech-family-card', 'main .disclaimer-panel',
+    'main .supply-info-panel', 'main .region-panel', 'main .industrial-feature',
+    'main .partner-logo-stage', 'main .news-hero', 'main .news-feature',
+    'main .news-photo', 'main .legal-card', 'main .contact-layout > *',
+    'main .contact-method', 'main .contact-form-panel', 'main .slim-cta-panel',
+    'main .cms-news-card'
+  ].join(',');
+  const revealObserver = ('IntersectionObserver' in window && !prefersReducedMotion)
+    ? new IntersectionObserver((entries, io) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            io.unobserve(entry.target);
+          }
+        });
+      }, {threshold:.08, rootMargin:'0px 0px -35px 0px'})
+    : null;
+  const watchRevealItems = (items) => {
+    items.forEach((element, index) => {
+      element.classList.add('reveal', 'wow-reveal');
+      if (element.dataset.wowObserved === 'true') return;
+      element.dataset.wowObserved = 'true';
+      element.style.setProperty('--reveal-delay', (index % 6) * 60 + 'ms');
+      if (revealObserver) revealObserver.observe(element);
+      else element.classList.add('revealed');
+    });
+  };
+  const scanWowRoot = (root = document) => {
+    const items = [];
+    if (root.nodeType === 1 && (root.matches('.reveal,' + wowSelector))) items.push(root);
+    if (root.querySelectorAll) items.push(...root.querySelectorAll('.reveal,' + wowSelector));
+    watchRevealItems(items);
+  };
+  scanWowRoot();
+  if ('MutationObserver' in window && revealObserver) {
+    const wowMutationObserver = new MutationObserver((records) => {
+      records.forEach((record) => record.addedNodes.forEach((node) => {
+        if (node.nodeType === 1) scanWowRoot(node);
+      }));
+    });
+    wowMutationObserver.observe($('#main-content') || document.body, {childList:true, subtree:true});
+  }
+
+
 
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion) {
     $$('.solution-card, .tech-card, .method-card').forEach((card) => {
@@ -150,6 +185,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const y = (event.clientY - rect.top) / rect.height - .5;
         card.style.setProperty('--tilt-x', (-y * 2.8).toFixed(2) + 'deg');
         card.style.setProperty('--tilt-y', (x * 2.8).toFixed(2) + 'deg');
+        card.style.setProperty('--pointer-x', (event.clientX - rect.left) + 'px');
+        card.style.setProperty('--pointer-y', (event.clientY - rect.top) + 'px');
       });
       card.addEventListener('pointerleave', () => {
         card.style.setProperty('--tilt-x','0deg');
