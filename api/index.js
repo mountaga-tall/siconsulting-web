@@ -85,7 +85,7 @@ async function parseJsonBody(req, res) {
   }
 }
 
-function resolveRoutePath(req) {
+export function resolveRoutePath(req) {
   try {
     const pathname = new URL(String(req.url || "/"), "https://router.invalid").pathname.replace(/\/+$/, "") || "/";
     if (API_ROUTES[pathname]) return pathname;
