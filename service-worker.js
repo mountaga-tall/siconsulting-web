@@ -1,4 +1,4 @@
-const CACHE_NAME = 'si-consulting-shell-v3';
+const CACHE_NAME = 'si-consulting-shell-v4';
 const APP_ROOT = new URL('./', self.registration.scope);
 const APP_FILES = [
   './',
@@ -6,6 +6,7 @@ const APP_FILES = [
   './solutions.html',
   './fiches-techniques.html',
   './expertise.html',
+  './actualites.html',
   './contact.html',
   './style.css',
   './script.js',
@@ -15,7 +16,18 @@ const APP_FILES = [
   './icon-192.svg',
   './icon-512.svg',
   './offline.html',
-  './logo.jpg'
+  './logo.jpg',
+  './images/charbon actif.webp',
+  './images/charbon actif coque.webp',
+  './images/recuperation or.webp',
+  './images/traitement eau.webp',
+  './images/filtration.webp',
+  './images/reactivation.webp',
+  './images/purification liquide.webp',
+  './images/si_consulting_image_01_hq.webp',
+  './images/si_consulting_image_10_hq.webp',
+  './images/si_consulting_image_11_hq.webp',
+  './images/si_consulting_image_12_hq.webp'
 ].map((path) => new URL(path, APP_ROOT).toString());
 
 self.addEventListener('install', (event) => {
