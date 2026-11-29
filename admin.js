@@ -2,6 +2,46 @@ const $ = (selector, root=document) => root.querySelector(selector);
 const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
 let state = {content:null,leads:[],documents:[],backups:[]};
 
+const PAGE_EDITORS = {
+  home: {path:"index.html",fields:[
+    ["home.hero.title1","Titre principal — première ligne"],["home.hero.title2","Titre principal — seconde ligne"],["home.hero.lead","Présentation principale"],
+    ["home.solutions.lead","Introduction des solutions"],["home.gold.title","Titre — charbon actif"],["home.gold.lead","Texte — charbon actif"],
+    ["home.water.title","Titre — traitement de l’eau"],["home.water.lead","Texte — traitement de l’eau"],["home.carbon.lead","Introduction ALCARBON®"],
+    ["home.global.title","Titre — accompagnement"],["home.global.lead","Texte — accompagnement"],["home.news.title1","Actualités — première partie"],
+    ["home.news.title2","Actualités — seconde partie"],["home.news.lead","Introduction des actualités"]
+  ]},
+  solutions: {path:"solutions.html",fields:[
+    ["solutions.hero.lead","Introduction de la page"],["solutions.carbon.title","Titre ALCARBON®"],["solutions.water.title","Titre HYDRAFFIN®"],
+    ["solutions.other.title","Titre équipements complémentaires"],["solutions.air.title","Titre air et gaz"],["solutions.food.title","Titre alimentaire et chimie"],
+    ["solutions.supply.title","Titre approvisionnement"],["solutions.cta.title","Titre de conclusion"]
+  ]},
+  technology: {path:"fiches-techniques.html",fields:[
+    ["technology.hero.lead","Introduction de la page"],["technology.carbon.title","Titre charbon actif minier"],["technology.carbon.lead","Texte charbon actif minier"],
+    ["technology.water.title","Titre traitement de l’eau"],["technology.water.lead","Texte traitement de l’eau"],
+    ["technology.detection.title","Titre détecteurs"],["technology.detection.lead","Texte détecteurs"],
+    ["technology.air.title","Titre air et gaz"],["technology.air.lead","Texte air et gaz"],
+    ["technology.food.title","Titre agroalimentaire et chimie"],["technology.food.lead","Texte agroalimentaire et chimie"],
+    ["technology.disclaimer","Mention technique"]
+  ]},
+  expertise: {path:"expertise.html",fields:[
+    ["expertise.hero.lead","Introduction de la page"],["expertise.statement.title","Titre — notre approche"],["expertise.statement.text1","Présentation — paragraphe 1"],
+    ["expertise.statement.text2","Présentation — paragraphe 2"],["expertise.approach.lead","Introduction de l’accompagnement"],
+    ["expertise.manufacturer.title","Titre fabricant"],["expertise.manufacturer.lead","Présentation du fabricant"],
+    ["expertise.local.title","Titre — présence régionale"],["expertise.local.lead","Texte — présence régionale"],
+    ["expertise.region.title","Titre — échanges et coordination"],["expertise.region.lead","Texte — échanges et coordination"]
+  ]},
+  news: {path:"actualites.html",fields:[
+    ["news.hero.title1","Titre — première partie"],["news.hero.title2","Titre — seconde partie"],["news.hero.lead","Introduction des actualités"],
+    ["news.gallery.title","Titre de la galerie"],["news.gallery.lead","Introduction de la galerie"],["news.gallery.rights","Note relative aux photographies"],
+    ["news.contact.title","Titre — contact"]
+  ]},
+  contact: {path:"contact.html",fields:[
+    ["contact.hero.lead","Introduction de la page"],["contact.aside.title","Titre du bloc contact"],["contact.aside.lead","Texte du bloc contact"],
+    ["contact.form.title","Titre du formulaire"],["contact.form.lead","Introduction du formulaire"]
+  ]}
+};
+
+
 async function api(url, options={}) {
   const response = await fetch(url,{credentials:"same-origin",...options,headers:{...(options.headers||{})}});
   const contentType = response.headers.get("content-type") || "";
@@ -25,7 +65,7 @@ async function refreshState() {
     api("/api/admin/content"),api("/api/admin/leads"),api("/api/admin/documents"),api("/api/admin/backups")
   ]);
   state={content:results[0].content,leads:results[1].leads||[],documents:results[2].documents||[],backups:results[3].backups||[]};
-  populateContent();renderNews();renderLeads();renderDocuments();renderBackups();renderOverview();
+  state.content.pages=state.content.pages||{};populateContent();renderPageEditor();renderNews();renderLeads();renderDocuments();renderBackups();renderOverview();
 }
 function populateContent() {
   const settings=state.content.settings||{}, home=state.content.home||{};
@@ -43,6 +83,32 @@ function populateContent() {
     mediaAir:settings.images?.air,mediaFood:settings.images?.food,mediaBrand:settings.images?.brand,mediaEvent:settings.images?.event
   };
   Object.entries(values).forEach(([id,value])=>{const el=$("#"+id);if(el)el.value=value||"";});
+}
+async function renderPageEditor() {
+  const pageId=$("#pageEditorSelect")?.value || "home";
+  const schema=PAGE_EDITORS[pageId];
+  const host=$("#pageFieldsList");
+  if(!schema||!host)return;
+  host.innerHTML='<p class="admin-muted">Chargement des textes…</p>';
+  let defaults={};
+  try {
+    const response=await fetch(schema.path,{credentials:"same-origin",cache:"no-store"});
+    if(response.ok) {
+      const source=await response.text();
+      const page=new DOMParser().parseFromString(source,"text/html");
+      page.querySelectorAll("[data-cms-field]").forEach(element=>{
+        defaults[element.dataset.cmsField]=element.textContent.trim();
+      });
+    }
+  } catch(error) { console.warn("Could not load source page copy",error); }
+  if($("#pageEditorSelect")?.value!==pageId)return;
+  host.innerHTML=schema.fields.map(([key,label],index)=>
+    '<div class="admin-page-field"><label for="pageCopy_'+index+'">'+escapeHtml(label)+'</label><textarea id="pageCopy_'+index+'" data-page-field="'+escapeHtml(key)+'" rows="3" maxlength="3000"></textarea></div>'
+  ).join("");
+  schema.fields.forEach(([key],index)=>{
+    const field=$("#pageCopy_"+index);
+    if(field)field.value=state.content?.pages?.[key] ?? defaults[key] ?? "";
+  });
 }
 async function loadDashboard() {
   $("#loginPanel").hidden=true;$("#dashboardPanel").hidden=false;$("#logoutButton").hidden=false;
@@ -135,6 +201,20 @@ $("#contentForm").addEventListener("submit",async event=>{
   content.settings.images={...(content.settings.images||{}),hero:$("#mediaHero").value.trim(),carbon:$("#mediaCarbon").value.trim(),water:$("#mediaWater").value.trim(),air:$("#mediaAir").value.trim(),food:$("#mediaFood").value.trim(),brand:$("#mediaBrand").value.trim(),event:$("#mediaEvent").value.trim()};
   try {await api("/api/admin/content",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({content})});setStatus("contentStatus","Coordonnées, textes et images enregistrés.");}
   catch(error){setStatus("contentStatus",error.message,true);}
+});
+
+$("#pageEditorSelect").addEventListener("change",()=>{renderPageEditor();});
+$("#savePageFieldsButton").addEventListener("click",async()=>{
+  if(!state.content)return;
+  const pages={...(state.content.pages||{})};
+  $("#pageFieldsList [data-page-field]").forEach(field=>{pages[field.dataset.pageField]=field.value.trim();});
+  const content={...state.content,pages};
+  try {
+    setStatus("pageEditorStatus","Enregistrement en cours…");
+    await api("/api/admin/content",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({content})});
+    state.content=content;
+    setStatus("pageEditorStatus","Les textes de cette page ont été enregistrés.");
+  } catch(error) {setStatus("pageEditorStatus",error.message,true);}
 });
 
 $("#newNewsButton").addEventListener("click",resetNewsForm);
