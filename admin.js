@@ -219,9 +219,6 @@ $("#documentList").addEventListener("click",async event=>{
     state.documents=(await api("/api/admin/documents")).documents||[];renderDocuments();renderOverview();
   } catch(error){setStatus("dashboardStatus",error.message,true);}
 });
-    state.documents=(await api("/api/admin/documents")).documents||[];renderDocuments();renderOverview();
-  } catch(error){setStatus("dashboardStatus",error.message,true);}
-});
 
 $("#passwordForm").addEventListener("submit",async event=>{
   event.preventDefault();const password=$("#newAdminPassword").value;
