@@ -16,7 +16,8 @@ export const DEFAULT_CONTENT = {
     address: "Kalabancoura, Rue 571, Porte 987, Bamako, Mali",
     manufacturer: "Donau Carbon GmbH",
     manufacturerAddress: "Gwinnerstraße 27–33, 60388 Frankfurt am Main, Allemagne",
-    coverage: ["Mali", "Burkina Faso", "Côte d’Ivoire", "Sénégal", "Niger", "Guinée"]
+    coverage: ["Mali", "Burkina Faso", "Côte d’Ivoire", "Sénégal", "Niger", "Guinée"],
+    images: {hero:"/images/recuperation%20or.webp",carbon:"/images/charbon%20actif.webp",water:"/images/traitement%20eau.webp",air:"/images/filtration.webp",food:"/images/purification%20liquide.webp",brand:"/images/donau-carbon-brand.webp",event:"/images/sirexe_2026_photo_01_max_quality.webp"}
   },
   home: {
     headline: "Les ressources de demain. Les solutions d’aujourd’hui.",
@@ -29,25 +30,29 @@ export const DEFAULT_CONTENT = {
       references: ["IC55-AFG", "IC60", "IC55 Standard", "IC50"],
       sizes: ["6x12", "8x16"], circuits: ["CIP", "CIL", "CIC"],
       benefits: ["Dureté et résistance à l’abrasion", "Faible proportion de plaquettes", "Limitation des fines et de l’attrition", "Niveau d’activation contrôlé", "Bonnes performances générales d’adsorption de l’or"],
-      note: "Les références, granulométries proposées et caractéristiques détaillées doivent être confirmées par Donau Carbon GmbH pour chaque offre."
+      note: "Les références, granulométries proposées et caractéristiques détaillées doivent être confirmées par Donau Carbon GmbH pour chaque offre.",
+      publicSummary: "Charbons actifs granulaires ALCARBON® pour les circuits CIP, CIL et CIC. IC55-AFG en priorité ; IC60, IC55 Standard et IC50 selon le besoin et la référence proposée."
     },
     water: {
       title: "HYDRAFFIN®",
       applications: ["Eau potable", "Dépollution des eaux souterraines", "Lixiviats de décharges", "Eaux de process", "Eaux usées"],
       references: ["HYDRAFFIN 30N", "HYDRAFFIN CC 12x40"],
-      note: "Les applications exactes de chaque qualité et référence doivent être vérifiées sur la documentation officielle du fabricant."
+      note: "Les applications exactes de chaque qualité et référence doivent être vérifiées sur la documentation officielle du fabricant.",
+      publicSummary: "HYDRAFFIN® : solutions de charbon actif pour eau potable, eaux souterraines, lixiviats, eaux de process et eaux usées, selon la qualité adaptée."
     },
     air: {
       title: "SUPERSORBON® · OXORBON® · DESOREX®",
       forms: ["Charbon actif extrudé cylindrique", "Charbon actif granulaire", "Charbon actif pulvérulent", "Charbon actif imprégné"],
       applications: ["Purification de l’air et des gaz", "Traitement de flux gazeux", "Réduction de certains composés indésirables"],
       methods: ["Filtres à lit fixe", "Dosage direct pour les qualités pulvérulentes"],
-      note: "Les applications cimenteries, références et qualités commercialisables dans la zone de SI Consulting restent soumises à confirmation du fabricant."
+      note: "Les applications cimenteries, références et qualités commercialisables dans la zone de SI Consulting restent soumises à confirmation du fabricant.",
+      publicSummary: "SUPERSORBON®, OXORBON® et DESOREX® : charbons actifs extrudés, granulaires, pulvérulents ou imprégnés, pour applications de purification de l’air et des gaz validées par le fabricant."
     },
     food: {
       title: "CARBOPAL® · EPIBON®",
       applications: ["Solutions sucrées et glucose", "Huiles et graisses alimentaires", "Glutamate, épices et assaisonnements", "Vin, bière et boissons", "Concentrés de fruits et extraits végétaux", "Produits chimiques et pharmaceutiques"],
-      note: "Les applications et qualités appropriées doivent être confirmées par Donau Carbon GmbH avant toute proposition."
+      note: "Les applications et qualités appropriées doivent être confirmées par Donau Carbon GmbH avant toute proposition.",
+      publicSummary: "CARBOPAL® et EPIBON® : solutions de traitement et purification de liquides pour les secteurs alimentaire, chimique et pharmaceutique, selon les qualités disponibles."
     },
     supply: {
       packaging: ["Big bag de 550 kg", "Sac de 25 kg"],
