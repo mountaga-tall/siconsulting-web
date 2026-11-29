@@ -20,7 +20,7 @@
     try {
       const response=await fetch("/api/site-content",{headers:{"Accept":"application/json"},cache:"no-store"});
       if (!response.ok) return;
-      const data=await response.json(), settings=data.settings||{};
+      const data=await response.json(), settings=data.settings||{}, images=settings.images||{}, products=data.products||{};
       $$("[data-site-contact]").forEach(element=>{
         const key=element.dataset.siteContact;
         if (key==="email" && settings.email) {element.textContent=settings.email;if(element.tagName==="A")element.href="mailto:"+settings.email;}
@@ -30,11 +30,41 @@
         if (key==="address" && settings.address) element.textContent=settings.address;
         if (key==="manufacturerAddress" && settings.manufacturerAddress) element.textContent=settings.manufacturerAddress;
       });
-      $$("[data-site-whatsapp]").forEach(element=>{if(settings.whatsapp)element.href="https://wa.me/"+String(settings.whatsapp).replace(/\D/g,"")+"?text="+encodeURIComponent("Bonjour SI Consulting, je souhaite obtenir des renseignements.");});
-      const news=Array.isArray(data.news)?data.news:[];
+      $$("[data-site-whatsapp]").forEach(element=>{
+        if(settings.whatsapp)element.href="https://wa.me/"+String(settings.whatsapp).replace(/\D/g,"")+"?text="+encodeURIComponent("Bonjour SI Consulting, je souhaite obtenir des renseignements.");
+      });
+      $$("[data-site-image]").forEach(element=>{
+        const image=normalizeImage(images[element.dataset.siteImage]);
+        if(image)element.src=image;
+      });
+      if(document.documentElement.lang==="fr") {
+        $$("[data-site-home]").forEach(element=>{
+          const value=data.home?.[element.dataset.siteHome];
+          if(typeof value==="string" && value.trim())element.textContent=value;
+        });
+        const summaries={
+          carbonSummary:products.carbon?.publicSummary,
+          waterSummary:products.water?.publicSummary,
+          airSummary:products.air?.publicSummary,
+          foodSummary:products.food?.publicSummary
+        };
+        $$("[data-site-content]").forEach(element=>{
+          const value=summaries[element.dataset.siteContent];
+          if(typeof value==="string" && value.trim())element.textContent=value;
+        });
+        const event=(Array.isArray(data.news)?data.news:[]).find(item=>item.id==="sirexe-2026");
+        if(event)$$("[data-site-event]").forEach(element=>{
+          const key=element.dataset.siteEvent;
+          if(key==="title")element.textContent=event.title;
+          else if(key==="date")element.textContent=event.date;
+          else if(key==="summary")element.textContent=event.summary;
+          else if(key==="image"){const image=normalizeImage(event.image);if(image)element.src=image;}
+        });
+      }
+      const news=(Array.isArray(data.news)?data.news:[]).filter(item=>item.id!=="sirexe-2026");
       renderNews($("#cmsNewsList"),news);
       const count=$("#cmsNewsCount");if(count)count.textContent=String(news.length);
     } catch(error) {console.warn("Dynamic site content unavailable",error);}
   }
-  if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
