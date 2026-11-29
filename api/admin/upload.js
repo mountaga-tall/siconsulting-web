@@ -1,5 +1,5 @@
 import { put } from "@vercel/blob";
-import { allowedFileType, readRawBody, requireAdmin, safeBasename, sendJson } from "../_lib.js";
+import { allowedFileType, readRawBody, requireAdmin, safeBasename, sendJson } from "../../lib/server.js";
 export const config = {api:{bodyParser:false}};
 export default async function handler(req,res) {
   if (!(await requireAdmin(req,res))) return;
