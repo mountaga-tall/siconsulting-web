@@ -187,6 +187,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const showCommercial = ['quote','order'].includes(requestType.value);
     commercialFields.hidden = !showCommercial;
     requiredCommercial.forEach(id => { const field = $('#'+id); if (field) field.required = showCommercial; });
+    const referenceField = $('#reference');
+    if (referenceField) referenceField.required = requestType.value === 'datasheet';
     const message = $('#message');
     if (message && requestType.value === 'datasheet') message.placeholder = 'Indiquez la référence exacte, l’application et les documents souhaités.';
   };
@@ -198,6 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const readForm = () => ({
     requestType:requestType?.value || 'contact',
+    subject:$('#subject')?.value.trim() || '',
     name:$('#name')?.value.trim() || '',
     company:$('#company')?.value.trim() || '',
     position:$('#position')?.value.trim() || '',
