@@ -12,13 +12,13 @@ const PAGE_EDITORS = {
   ]},
   solutions: {path:"solutions.html",fields:[
     ["solutions.hero.lead","Introduction de la page"],["solutions.carbon.title","Titre ALCARBON®"],["solutions.water.title","Titre HYDRAFFIN®"],
-    ["solutions.other.title","Titre équipements complémentaires"],["solutions.air.title","Titre air et gaz"],["solutions.food.title","Titre alimentaire et chimie"],
+    ["solutions.incinerator.title","Titre — incinérateur sur demande"],["solutions.air.title","Titre air et gaz"],["solutions.food.title","Titre alimentaire et chimie"],
     ["solutions.supply.title","Titre approvisionnement"],["solutions.cta.title","Titre de conclusion"]
   ]},
   technology: {path:"fiches-techniques.html",fields:[
     ["technology.hero.lead","Introduction de la page"],["technology.carbon.title","Titre charbon actif minier"],["technology.carbon.lead","Texte charbon actif minier"],
     ["technology.water.title","Titre traitement de l’eau"],["technology.water.lead","Texte traitement de l’eau"],
-    ["technology.detection.title","Titre détecteurs"],["technology.detection.lead","Texte détecteurs"],
+    ["technology.incinerator.title","Titre — incinérateur sur demande"],["technology.incinerator.lead","Texte — incinérateur sur demande"],
     ["technology.air.title","Titre air et gaz"],["technology.air.lead","Texte air et gaz"],
     ["technology.food.title","Titre agroalimentaire et chimie"],["technology.food.lead","Texte agroalimentaire et chimie"],
     ["technology.disclaimer","Mention technique"]
