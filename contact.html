@@ -88,6 +88,7 @@
           <option value="HYDRAFFIN®" data-i18n="productHydraffin">HYDRAFFIN® – traitement de l’eau</option>
           <option value="SUPERSORBON® / OXORBON® / DESOREX®" data-i18n="productAir">SUPERSORBON® / OXORBON® / DESOREX® – air et gaz</option>
           <option value="CARBOPAL® / EPIBON®" data-i18n="productFood">CARBOPAL® / EPIBON® – purification de liquides</option>
+          <option value="Incinérateur pour charbon actif usagé (sur demande)">Incinérateur pour charbon actif usagé – sur demande</option>
           <option value="Autre demande" data-i18n="productOther">Autre demande</option>
         </select>
       </div>
@@ -95,6 +96,23 @@
       <div class="form-row">
         <div class="form-group"><label for="reference" data-i18n="labelReference">Référence / qualité recherchée</label><input id="reference" name="reference" type="text" maxlength="120" placeholder="Ex. IC55-AFG, 6x12 ou 8x16"></div>
         <div class="form-group"><label for="application" data-i18n="labelApplication">Application / procédé</label><input id="application" name="application" type="text" maxlength="500" placeholder="CIP, CIL, CIC, eau potable, traitement de gaz…"></div>
+      </div>
+      <div class="request-commercial-fields incinerator-fields" id="incineratorFields" hidden>
+        <div class="section-heading compact"><div><span class="eyebrow">ÉTUDE DE L’INCINÉRATEUR</span><h3>Qualifions votre besoin.</h3></div></div>
+        <p class="muted">Ces informations permettent de qualifier une demande concernant le traitement thermique du charbon actif usagé provenant de la récupération de l’or. Elles ne constituent ni une confirmation de disponibilité ni une recommandation technique automatique.</p>
+        <div class="form-row">
+          <div class="form-group"><label for="incineratorSector">Type d’activité / secteur de l’entreprise</label><input id="incineratorSector" name="incineratorSector" type="text" maxlength="160" placeholder="Ex. Mine d’or, usine de traitement"></div>
+          <div class="form-group"><label for="incineratorVolume">Quantité ou volume estimé à traiter</label><input id="incineratorVolume" name="incineratorVolume" type="text" maxlength="120" placeholder="Ex. 500 kg par semaine"></div>
+        </div>
+        <div class="form-group"><label for="incineratorProcess">Procédé concerné et origine du charbon actif usagé</label><textarea id="incineratorProcess" name="incineratorProcess" rows="3" maxlength="700" placeholder="Décrivez le circuit de récupération de l’or et le charbon actif usagé concerné."></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label for="incineratorSite">Lieu ou site d’installation</label><input id="incineratorSite" name="incineratorSite" type="text" maxlength="180" placeholder="Ville, site minier, pays"></div>
+          <div class="form-group"><label for="incineratorCapacity">Capacité souhaitée (si connue)</label><input id="incineratorCapacity" name="incineratorCapacity" type="text" maxlength="120" placeholder="Capacité ou débit souhaité"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="incineratorSupport">Besoin éventuel d’accompagnement</label><select id="incineratorSupport" name="incineratorSupport"><option value="">À préciser</option><option value="Installation">Installation</option><option value="Mise en service">Mise en service</option><option value="Formation">Formation</option><option value="Installation, mise en service et formation">Installation, mise en service et formation</option><option value="Aucun besoin précisé">Aucun besoin précisé</option></select></div>
+          <div class="form-group"><label for="incineratorDesiredDate">Délai souhaité pour la fourniture</label><input id="incineratorDesiredDate" name="incineratorDesiredDate" type="text" maxlength="80" placeholder="Ex. Dès que possible / T2 2027"></div>
+        </div>
       </div>
       <div class="request-commercial-fields" id="commercialFields">
         <div class="section-heading compact"><div><span class="eyebrow" data-i18n="commercialDetails">DÉTAILS COMMERCIAUX</span><h3 data-i18n="commercialDetailsTitle">Précisons votre besoin.</h3></div></div>
