@@ -530,3 +530,17 @@ html[data-theme="light"] :where(.solution-card, .tech-card, .method-card, .tech-
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Multilingual glass navigation — compact and touch-friendly */
+.header-tools{flex-shrink:0;min-width:0}
+.language-switcher{flex-shrink:0;gap:3px;padding:4px;box-shadow:inset 0 1px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.08)}
+.language-switcher button{min-width:32px;min-height:32px;padding:6px 7px;font-weight:800;letter-spacing:.02em}
+.language-switcher button.active{color:#101925;background:linear-gradient(135deg,var(--gold),var(--orange));box-shadow:0 4px 14px rgba(245,138,50,.24)}
+.main-nav{z-index:110;max-height:calc(100vh - 100px);max-height:calc(100svh - 100px);overflow-y:auto;overscroll-behavior:contain}
+.main-nav a,.icon-button,.language-switcher button{touch-action:manipulation}
+:where(a,button,input,select,textarea):focus-visible{outline:3px solid rgba(66,214,176,.82);outline-offset:3px}
+@media(max-width:650px){.language-switcher button{min-width:29px;min-height:30px;padding:5px 5px}.header-tools{gap:5px}.main-nav{left:12px;right:12px;top:calc(100% + 7px);padding:12px;border-radius:18px}.main-nav a{min-height:44px;display:flex;align-items:center}}
+@media(max-width:380px){.header-inner{gap:6px}.brand{gap:6px}.brand-copy strong{font-size:.74rem;letter-spacing:.07em}.brand-copy small{font-size:.47rem;letter-spacing:.025em}.brand-mark{width:43px;height:43px;flex-basis:43px}.header-tools{gap:3px}.language-switcher{gap:0;padding:2px}.language-switcher button{min-width:25px;min-height:29px;padding:4px 3px;font-size:.58rem}.icon-button{width:35px;height:35px}}
+@media(max-width:350px){.brand-copy small{display:none}.brand-copy strong{font-size:.7rem}.theme-toggle{display:none}}
+@media(prefers-reduced-motion:reduce){.main-nav{transition:none!important}.language-switcher button{transition:none!important}}

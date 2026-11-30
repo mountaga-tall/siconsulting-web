@@ -115,4 +115,13 @@ assert.equal(manifest.display,'standalone');
 assert.equal(manifest.scope,'./');
 assert.ok(manifest.icons.some(icon=>icon.src==='./icon-192.svg'&&icon.sizes==='192x192'));
 assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length,'CSS braces must balance');
+
+for (const [page, html] of Object.entries(htmlByPage)) {
+  for (const language of ['fr','en','de']) assert.ok(html.includes(`data-lang="${language}"`), `${page} is missing the ${language.toUpperCase()} language control.`);
+}
+for (const language of ['fr','en','de']) {
+  assert.ok(translations[language].solIncineratorIntro, 'Incinerator product content is missing for '+language);
+  assert.ok(translations[language].incinFormIntro, 'Incinerator request form is missing for '+language);
+  assert.ok(translations[language].privacyUseText, 'Privacy server-storage notice is missing for '+language);
+}
 console.log('Site validation passed: public pages, multilingual content, CMS page editor, 19 API routes behind one Vercel function, admin inbox, local assets, links and PWA cache.');
