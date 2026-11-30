@@ -35,7 +35,7 @@ for(const [page,html] of htmlByPage){
   for(const required of ['id="main-content"','href="manifest.webmanifest"','href="icon-192.svg"','src="icon-192.svg"','src="translations.js"','src="script.js"','data-lang="fr"','id="themeToggle"','id="menuToggle"']){
     assert.ok(html.includes(required),`${page}: missing ${required}`);
   }
-  const scriptSources=[...html.matchAll(/<script\\b[^>]*src="([^"]+)"[^>]*>/gi)].map(match=>match[1]);
+  const scriptSources=[...html.matchAll(/<script\b[^>]*src="([^"]+)"[^>]*>/gi)].map(match=>match[1]);
   assert.equal(scriptSources.length,new Set(scriptSources).size,page + ': duplicate script includes');
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size,`${page}: duplicate IDs`);
