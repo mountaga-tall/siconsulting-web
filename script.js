@@ -54,13 +54,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const key = element.dataset.i18n;
       if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.textContent = dictionary[key];
     });
-    $('[data-i18n-alt]').forEach((element) => { const key = element.dataset.i18nAlt; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('alt', dictionary[key]); });
-    $('[data-i18n-placeholder]').forEach((element) => {
+    $$('[data-i18n-alt]').forEach((element) => { const key = element.dataset.i18nAlt; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('alt', dictionary[key]); });
+    $$('[data-i18n-placeholder]').forEach((element) => {
       const key = element.dataset.i18nPlaceholder;
       if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('placeholder', dictionary[key]);
     });
-    $('[data-i18n-aria-label]').forEach((element) => { const key = element.dataset.i18nAriaLabel; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('aria-label', dictionary[key]); });
-    $('[data-i18n-title]').forEach((element) => { const key = element.dataset.i18nTitle; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('title', dictionary[key]); });
+    $$('[data-i18n-aria-label]').forEach((element) => { const key = element.dataset.i18nAriaLabel; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('aria-label', dictionary[key]); });
+    $$('[data-i18n-title]').forEach((element) => { const key = element.dataset.i18nTitle; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('title', dictionary[key]); });
     $('[data-lang]').forEach((button) => {
       const selected = button.dataset.lang === language;
       button.classList.toggle('active', selected);
