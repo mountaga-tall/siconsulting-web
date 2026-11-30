@@ -35,6 +35,8 @@ for(const [page,html] of htmlByPage){
   for(const required of ['id="main-content"','href="manifest.webmanifest"','href="icon-192.svg"','src="icon-192.svg"','src="translations.js"','src="script.js"','data-lang="fr"','id="themeToggle"','id="menuToggle"']){
     assert.ok(html.includes(required),`${page}: missing ${required}`);
   }
+  const scriptSources=[...html.matchAll(/<script\\b[^>]*src="([^"]+)"[^>]*>/gi)].map(match=>match[1]);
+  assert.equal(scriptSources.length,new Set(scriptSources).size,page + ': duplicate script includes');
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size,`${page}: duplicate IDs`);
   const keys=[
@@ -71,7 +73,10 @@ assert.equal(translations.en.waterTitle,'HYDRAFFIN®','English water brand must 
 assert.equal(translations.de.waterTitle,'HYDRAFFIN®','German water brand must be HYDRAFFIN®.');
 assert.ok(translations.fr.optionHydrafin.includes('HYDRAFFIN®'));
 assert.ok(script.includes("news:'navNews'"));
-assert.ok(script.includes("data-i18n-alt"));
+assert.ok(script.includes("$('[data-i18n-alt]')"),'All translated alt attributes must be updated.');
+assert.ok(script.includes("$('[data-i18n-placeholder]')"),'All translated placeholders must be updated.');
+assert.ok(script.includes("$('[data-i18n-aria-label]')"),'All translated aria-labels must be updated.');
+assert.ok(script.includes("$('[data-i18n-title]')"),'All translated titles must be updated.');
 assert.ok(script.includes('/api/leads'));
 assert.ok(script.includes('wa.me/'));
 assert.ok(translations.fr.labelSubject);
