@@ -43,9 +43,7 @@
       <a class="nav-contact" href="contact.html" data-nav="contact" data-i18n="navContact">Parlons de votre projet</a>
     </nav>
     <div class="header-tools">
-      <div class="language-switcher" role="group" aria-label="Choisir la langue">
-        <button type="button" data-lang="fr" aria-label="Français" title="Français">FR</button>
-</div>
+      <div class="language-switcher" role="group" aria-label="Choisir la langue" data-i18n-aria-label="languageSelector"><button type="button" data-lang="fr" aria-label="Français" title="Français" data-i18n-aria-label="languageFr" data-i18n-title="languageFr">FR</button><button type="button" data-lang="en" aria-label="English" title="English" data-i18n-aria-label="languageEn" data-i18n-title="languageEn">EN</button><button type="button" data-lang="de" aria-label="Deutsch" title="Deutsch" data-i18n-aria-label="languageDe" data-i18n-title="languageDe">DE</button></div>
       <button class="theme-toggle icon-button" id="themeToggle" type="button" aria-label="Activer le thème clair" title="Changer le thème"><i data-lucide="sun" aria-hidden="true"></i></button>
       <button class="menu-toggle icon-button" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav"><i data-lucide="menu" aria-hidden="true"></i></button>
     </div>
@@ -60,7 +58,7 @@
       <h1 data-site-home="headline"><span data-i18n="heroLine1" data-cms-field="home.hero.title1">Des solutions de charbon actif</span><br><span class="gradient-text" data-i18n="heroLine2" data-cms-field="home.hero.title2">pour les mines et l’industrie en Afrique de l’Ouest</span></h1>
       <p class="hero-lead" data-site-home="lead" data-i18n="heroLead" data-cms-field="home.hero.lead">SI Consulting SARL accompagne les entreprises minières et industrielles dans leurs besoins en charbon actif et en solutions de traitement. En collaboration avec Donau Carbon GmbH, fabricant allemand basé à Francfort-sur-le-Main, nous proposons des solutions destinées notamment à la récupération de l’or, au traitement de l’eau et à différentes applications industrielles.</p>
       <div class="hero-actions"><a class="btn btn-primary" href="solutions.html"><span data-i18n="heroPrimary">Découvrir nos solutions</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a><a class="btn btn-glass" href="contact.html?type=quote"><i data-lucide="message-circle" aria-hidden="true"></i><span data-i18n="heroSecondary">Demander un devis</span></a></div>
-      <div class="hero-proof"><div><span>Un interlocuteur commercial à Bamako</span></div><div><span>Fabricant allemand : Donau Carbon GmbH</span></div><div><span>Mali · Burkina Faso · Côte d’Ivoire · Sénégal · Niger · Guinée</span></div></div>
+      <div class="hero-proof"><div><span data-i18n="heroProof1">Un interlocuteur commercial à Bamako</span></div><div><span data-i18n="heroProof2">Fabricant allemand : Donau Carbon GmbH</span></div><div><span data-i18n="heroProof3">Mali · Burkina Faso · Côte d’Ivoire · Sénégal · Niger · Guinée</span></div></div>
     </div>
     <div class="hero-art reveal">
       <div class="hero-logo-frame">
@@ -90,24 +88,24 @@
       </a>
       <a class="solution-card reveal" href="solutions.html#air-gaz">
         <div class="solution-card-top"><span class="card-icon"><i data-lucide="wind" aria-hidden="true"></i></span></div>
-        <div><span class="card-kicker">AIR & GAZ</span><h3>SUPERSORBON® · OXORBON® · DESOREX®</h3><p>Familles de charbons actifs pour la purification de l’air et des gaz, selon les qualités et applications validées.</p><span class="card-link" data-i18n="learnMore">En savoir plus ↗</span></div>
+        <div><span class="card-kicker" data-i18n="homeAirKicker">AIR & GAZ</span><h3 data-i18n="homeAirTitle">SUPERSORBON® · OXORBON® · DESOREX®</h3><p data-i18n="homeAirText">Familles de charbons actifs pour la purification de l’air et des gaz, selon les qualités et applications validées.</p><span class="card-link" data-i18n="learnMore">En savoir plus ↗</span></div>
         <div class="card-decoration decoration-green"></div>
       </a>
       <a class="solution-card reveal" href="solutions.html#food-chemistry">
         <div class="solution-card-top"><span class="card-icon"><i data-lucide="flask-conical" aria-hidden="true"></i></span></div>
-        <div><span class="card-kicker">AGROALIMENTAIRE · CHIMIE · PHARMACIE</span><h3>CARBOPAL® · EPIBON®</h3><p>Traitement et purification de liquides pour les applications industrielles validées.</p><span class="card-link" data-i18n="learnMore">En savoir plus ↗</span></div>
+        <div><span class="card-kicker" data-i18n="homeFoodKicker">AGROALIMENTAIRE · CHIMIE · PHARMACIE</span><h3 data-i18n="homeFoodTitle">CARBOPAL® · EPIBON®</h3><p data-i18n="homeFoodText">Traitement et purification de liquides pour les applications industrielles validées.</p><span class="card-link" data-i18n="learnMore">En savoir plus ↗</span></div>
         <div class="card-decoration decoration-blue"></div>
       </a>
       <a class="solution-card reveal" href="solutions.html#incinerator">
         <div class="solution-card-top"><span class="card-icon"><i data-lucide="flame" aria-hidden="true"></i></span></div>
-        <div><span class="card-kicker">SUR DEMANDE</span><h3>Incinérateur pour charbon actif usagé</h3><p>Étude au cas par cas pour le traitement thermique du charbon usagé et la récupération de l’or résiduel.</p><span class="card-link">Demander une étude ↗</span></div>
+        <div><span class="card-kicker" data-i18n="homeIncineratorEyebrow">SUR DEMANDE</span><h3 data-i18n="homeIncineratorTitle">Incinérateur pour charbon actif usagé</h3><p data-i18n="homeIncineratorText">Étude au cas par cas pour le traitement thermique du charbon usagé et la récupération de l’or résiduel.</p><span class="card-link" data-i18n="homeIncineratorCta">Demander une étude ↗</span></div>
         <div class="card-decoration decoration-green"></div>
       </a>
     </div>
   </div>
 </section>
 
-<section class="section"><div class="container"><div class="section-heading reveal"><div><span class="eyebrow">OFFRE PRIORITAIRE</span><h2>ALCARBON® pour la <span class="gradient-text">récupération de l’or.</span></h2></div><p data-cms-field="home.carbon.lead">Une sélection de charbons actifs granulaires pour les circuits CIP, CIL et CIC, avec une attention particulière portée à l’IC55-AFG.</p></div><div class="detail-panel reveal"><div class="detail-visual"><img src="images/charbon%20actif%20coque.webp" data-site-image="carbon" alt="Charbon actif et coques de noix de coco" loading="lazy"></div><div class="detail-copy"><span class="eyebrow" data-site-home="priority">ALCARBON® · IC55-AFG</span><h2>Le bon charbon actif pour votre procédé.</h2><p data-site-content="carbonSummary">SI Consulting accompagne les exploitations minières dans l’identification de la référence adaptée à leur circuit de récupération de l’or. L’IC55-AFG est la référence prioritaire pour la sous-région ouest-africaine. Les IC60, IC55 Standard et IC50 restent proposés selon le procédé, la référence effectivement disponible et le besoin technique.</p><p class="muted">La désignation, les caractéristiques et la disponibilité de chaque référence doivent être confirmées par Donau Carbon GmbH. L’image illustre le charbon actif et une matière première possible ; elle ne certifie pas l’origine d’une référence précise.</p><a class="btn btn-primary" href="contact.html?type=quote&product=carbon">Demander un devis <i data-lucide="arrow-up-right"></i></a></div></div></div></section>
+<section class="section"><div class="container"><div class="section-heading reveal"><div><span class="eyebrow" data-i18n="homeOfferEyebrow">OFFRE PRIORITAIRE</span><h2>ALCARBON® pour la <span class="gradient-text">récupération de l’or.</span></h2></div><p data-cms-field="home.carbon.lead" data-i18n="homeCarbonLead">Une sélection de charbons actifs granulaires pour les circuits CIP, CIL et CIC, avec une attention particulière portée à l’IC55-AFG.</p></div><div class="detail-panel reveal"><div class="detail-visual"><img src="images/charbon%20actif%20coque.webp" data-site-image="carbon" alt="Charbon actif et coques de noix de coco" loading="lazy"></div><div class="detail-copy"><span class="eyebrow" data-site-home="priority" data-i18n="homeCarbonEyebrow">ALCARBON® · IC55-AFG</span><h2 data-i18n="homeCarbonTitle">Le bon charbon actif pour votre procédé.</h2><p data-site-content="carbonSummary" data-i18n="homeCarbonSummary">SI Consulting accompagne les exploitations minières dans l’identification de la référence adaptée à leur circuit de récupération de l’or. L’IC55-AFG est la référence prioritaire pour la sous-région ouest-africaine. Les IC60, IC55 Standard et IC50 restent proposés selon le procédé, la référence effectivement disponible et le besoin technique.</p><p class="muted" data-i18n="homeCarbonDisclaimer">La désignation, les caractéristiques et la disponibilité de chaque référence doivent être confirmées par Donau Carbon GmbH. L’image illustre le charbon actif et une matière première possible ; elle ne certifie pas l’origine d’une référence précise.</p><a class="btn btn-primary" href="contact.html?type=quote&product=carbon">Demander un devis <i data-lucide="arrow-up-right"></i></a></div></div></div></section>
 
 <section class="section global-vision">
   <div class="container global-panel reveal">

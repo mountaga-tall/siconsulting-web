@@ -59,7 +59,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const key = element.dataset.i18nPlaceholder;
       if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('placeholder', dictionary[key]);
     });
-    $$('[data-lang]').forEach((button) => {
+    $('[data-i18n-aria-label]').forEach((element) => { const key = element.dataset.i18nAriaLabel; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('aria-label', dictionary[key]); });
+    $('[data-i18n-title]').forEach((element) => { const key = element.dataset.i18nTitle; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('title', dictionary[key]); });
+    $('[data-lang]').forEach((button) => {
       const selected = button.dataset.lang === language;
       button.classList.toggle('active', selected);
       button.setAttribute('aria-pressed', String(selected));
@@ -268,14 +270,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   const uploadAttachment = async (file) => {
     if (!file) return '';
-    if (file.size > 3 * 1024 * 1024) throw new Error('La pièce jointe dépasse 3 Mo.');
+    if (file.size > 3 * 1024 * 1024) throw new Error((translations[currentLanguage] || translations.fr).uploadTooLarge || 'La pièce jointe dépasse 3 Mo.');
     const response = await fetch('/api/lead-attachment', {
       method:'POST',
       headers:{'Content-Type':'application/octet-stream','X-File-Name':encodeURIComponent(file.name),'X-File-Type':file.type},
       body:file
     });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Le téléversement du document a échoué.');
+    if (!response.ok) throw new Error(result.error || (translations[currentLanguage] || translations.fr).uploadFailed || 'Le téléversement du document a échoué.');
     return result.pathname;
   };
   if (form) {
@@ -299,7 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       submitButton.disabled = true;
-      if (status) status.textContent = 'Enregistrement sécurisé de votre demande…';
+      if (status) status.textContent = (translations[currentLanguage] || translations.fr).formSubmitting || 'Enregistrement sécurisé de votre demande…';
       if (whatsappAfterSubmit) whatsappAfterSubmit.hidden = true;
       try {
         const data = readForm();
@@ -311,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
           body:JSON.stringify(data)
         });
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || 'La demande n’a pas pu être enregistrée.');
+        if (!response.ok) throw new Error(result.error || (translations[currentLanguage] || translations.fr).requestFailed || 'La demande n’a pas pu être enregistrée.');
         const dictionary = translations[currentLanguage] || translations.fr;
         if (status) status.textContent = dictionary.formSubmitted || ('Votre demande a été enregistrée. Référence : ' + result.id);
         if (whatsappAfterSubmit) {
@@ -321,7 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
         form.reset();
         updateRequestType();
       } catch (error) {
-        if (status) status.textContent = error.message || 'Une erreur est survenue.';
+        if (status) status.textContent = error.message || (translations[currentLanguage] || translations.fr).formUnexpectedError || 'Une erreur est survenue.';
       } finally {
         submitButton.disabled = false;
       }
