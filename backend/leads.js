@@ -13,14 +13,18 @@ export default async function handler(req,res) {
     subject:clean(body.subject,180),
     name:clean(body.name,120),company:clean(body.company,160),position:clean(body.position,120),
     email:clean(body.email,180).toLowerCase(),phone:clean(body.phone,50),country:clean(body.country,100),
-    product:clean(body.product,180),reference:clean(body.reference,120),quantity:clean(body.quantity,40),
-    unit:clean(body.unit,30),packaging:clean(body.packaging,80),destination:clean(body.destination,160),
+    product:clean(body.product,180),reference:clean(body.reference,120),
+    incineratorSector:clean(body.incineratorSector,160),incineratorProcess:clean(body.incineratorProcess,700),
+    incineratorVolume:clean(body.incineratorVolume,120),incineratorSite:clean(body.incineratorSite,180),
+    incineratorCapacity:clean(body.incineratorCapacity,120),incineratorSupport:clean(body.incineratorSupport,160),
+    quantity:clean(body.quantity,40),unit:clean(body.unit,30),packaging:clean(body.packaging,80),destination:clean(body.destination,160),
     desiredDate:clean(body.desiredDate,80),application:clean(body.application,500),message:clean(body.message,3000),
     privacyConsent:body.privacyConsent === true,attachmentPathname:clean(body.attachmentPathname,240)
   };
   if (!lead.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email) || !lead.phone || !lead.country || !lead.product) return sendJson(res,400,{error:"Vérifiez les champs obligatoires du formulaire."});
   if (!lead.privacyConsent) return sendJson(res,400,{error:"Votre consentement au traitement de la demande est obligatoire."});
-  if (["order","quote"].includes(lead.requestType) && (!lead.quantity || !lead.unit || !lead.packaging || !lead.destination)) return sendJson(res,400,{error:"Pour un devis ou une commande, indiquez quantité, unité, conditionnement et destination."});
+  const isIncineratorRequest = lead.product.toLowerCase().includes("incinérateur");
+  if (["order","quote"].includes(lead.requestType) && !isIncineratorRequest && (!lead.quantity || !lead.unit || !lead.packaging || !lead.destination)) return sendJson(res,400,{error:"Pour un devis ou une commande de produit, indiquez quantité, unité, conditionnement et destination."});
   if (lead.requestType === "datasheet" && !lead.reference) return sendJson(res,400,{error:"Pour une fiche technique, indiquez la référence précise souhaitée."});
   if (lead.attachmentPathname && !lead.attachmentPathname.startsWith("incoming/")) return sendJson(res,400,{error:"Pièce jointe non autorisée."});
   const date = new Date();
