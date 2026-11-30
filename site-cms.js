@@ -43,7 +43,7 @@
           if(typeof value==="string" && value.trim()) {
             if(element.matches("h1[data-site-home='headline']")) {
               const spans=element.querySelectorAll(":scope > span[data-i18n]");
-              const match=value.match(/^(.+?[.!?])\\s+(.+)$/);
+              const match=value.match(/^(.+?[.!?])\\s+(.+)$/) || value.match(/^(Des solutions de charbon actif)\\s+(pour les mines et l’industrie en Afrique de l’Ouest)$/i);
               if(spans.length>=2 && match) {spans[0].textContent=match[1];spans[1].textContent=match[2];}
               else element.textContent=value;
             } else element.textContent=value;
