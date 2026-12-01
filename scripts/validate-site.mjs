@@ -94,6 +94,18 @@ for(const [page,html] of htmlByPage){
   assert.match(html,/<meta name="description"/,`${page}: missing meta description`);
   assert.match(html,/<title>/,`${page}: missing title`);
 }
+for(const path of ["mentions-legales.html","confidentialite.html"]){
+  const html=readFileSync(path,"utf8");
+  const nav=html.match(/<nav class="main-nav" id="mainNav"[^>]*>([\\s\\S]*?)<\\/nav>/);
+  assert.ok(nav,path+": legal page navigation is missing");
+  const items=[...nav[1].matchAll(/data-nav="([^"]+)" data-i18n="([^"]+)"/g)].map(m=>[m[1],m[2]]);
+  assert.deepEqual(items,expectedPrimaryNav,path+": legal pages must share the exact seven-item navigation");
+}
+for(const page of ["accueil.html","produits.html","incinerateur.html","entreprise.html","documentation.html","coordonnees.html","actualites.html","mentions-legales.html","confidentialite.html"]){
+  const html=readFileSync(page,"utf8");
+  assert.doesNotMatch(html,/(?:href|src)="(?:index|solutions|fiches-techniques|expertise|contact|admin)\\.html(?:[?#"])/,page+": stale legacy route reference");
+}
+
 assert.equal(translations.fr.waterTitle,'HYDRAFFIN®','French water brand must be HYDRAFFIN®.');
 assert.ok(translations.fr.labelSubject,'French enquiry subject label is required.');
 assert.ok(translations.fr.productHydraffin.includes('HYDRAFFIN®'),'French form option must use the correct brand spelling.');
