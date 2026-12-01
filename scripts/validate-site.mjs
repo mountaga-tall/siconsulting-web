@@ -34,7 +34,7 @@ const expectedPrimaryNav=[
   ["administration","navAdministration"],["coordinates","navCoordinates"]
 ];
 for(const [page,html] of htmlByPage){
-  const nav=html.match(/<nav class="main-nav" id="mainNav"[^>]*>([\\s\\S]*?)<\\/nav>/);
+  const nav=html.match(/<nav class="main-nav" id="mainNav"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(nav, page+": main navigation is missing");
   const items=[...nav[1].matchAll(/data-nav="([^"]+)" data-i18n="([^"]+)"/g)].map(m=>[m[1],m[2]]);
   assert.deepEqual(items,expectedPrimaryNav,page+": primary navigation must contain exactly the seven requested pages in order");
@@ -96,7 +96,7 @@ for(const [page,html] of htmlByPage){
 }
 for(const path of ["mentions-legales.html","confidentialite.html"]){
   const html=readFileSync(path,"utf8");
-  const nav=html.match(/<nav class="main-nav" id="mainNav"[^>]*>([\\s\\S]*?)<\\/nav>/);
+  const nav=html.match(/<nav class="main-nav" id="mainNav"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(nav,path+": legal page navigation is missing");
   const items=[...nav[1].matchAll(/data-nav="([^"]+)" data-i18n="([^"]+)"/g)].map(m=>[m[1],m[2]]);
   assert.deepEqual(items,expectedPrimaryNav,path+": legal pages must share the exact seven-item navigation");
