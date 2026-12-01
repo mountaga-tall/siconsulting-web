@@ -183,6 +183,12 @@ function mockResponse() {
 const unauthenticatedResponse = mockResponse();
 await apiRouter.API_ROUTES["/api/admin/leads"]({method:"GET",headers:{}},unauthenticatedResponse);
 assert.equal(unauthenticatedResponse.statusCode,401,"Admin data must be unavailable without a valid session");
+const crossOriginAdminWriteResponse = mockResponse();
+await apiRouter.API_ROUTES["/api/admin/password"]({method:"POST",headers:{host:"example.test",origin:"https://attacker.example.test"},body:{password:"a-secure-password"}} ,crossOriginAdminWriteResponse);
+assert.equal(crossOriginAdminWriteResponse.statusCode,403,"Admin write endpoints must reject cross-origin requests before session checks");
+const sameOriginAdminWriteResponse = mockResponse();
+await apiRouter.API_ROUTES["/api/admin/password"]({method:"POST",headers:{host:"example.test",origin:"https://example.test"},body:{password:"a-secure-password"}} ,sameOriginAdminWriteResponse);
+assert.equal(sameOriginAdminWriteResponse.statusCode,401,"Admin write endpoints must still require a valid session");
 const noOriginResponse = mockResponse();
 await apiRouter.API_ROUTES["/api/leads"]({method:"POST",url:"/api/leads",headers:{host:"example.test"},body:{}},noOriginResponse);
 assert.equal(noOriginResponse.statusCode,403,"Public lead submissions must reject requests without an Origin");
@@ -192,6 +198,9 @@ assert.equal(crossOriginResponse.statusCode,403,"Public lead submissions must re
 const invalidLeadResponse = mockResponse();
 await apiRouter.API_ROUTES["/api/leads"]({method:"POST",url:"/api/leads",headers:{host:"example.test",origin:"https://example.test"},body:{requestType:"contact"}},invalidLeadResponse);
 assert.equal(invalidLeadResponse.statusCode,400,"Lead endpoint must validate required fields server-side");
+const logoutCsrfResponse = mockResponse();
+await apiRouter.API_ROUTES["/api/auth/session"]({method:"POST",headers:{host:"example.test",origin:"https://attacker.test"},body:{}},logoutCsrfResponse);
+assert.equal(logoutCsrfResponse.statusCode,403,"Admin logout must reject cross-origin requests");
 const loginCsrfResponse = mockResponse();
 await apiRouter.API_ROUTES["/api/auth/login"]({method:"POST",headers:{host:"example.test",origin:"https://attacker.test"},body:{}},loginCsrfResponse);
 assert.equal(loginCsrfResponse.statusCode,403,"Admin login must reject cross-origin requests");
