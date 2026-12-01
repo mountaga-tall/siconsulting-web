@@ -65,6 +65,8 @@ for(const [page,html] of htmlByPage){
 
 assert.ok(!existsSync("solutions.html")&&!existsSync("fiches-techniques.html")&&!existsSync("expertise.html")&&!existsSync("contact.html")&&!existsSync("admin.html"),"Legacy page files must not remain as canonical pages.");
 assert.ok(readFileSync("index.html","utf8").includes("accueil.html"),"Root entry point must redirect to the new home URL.");
+assert.ok(readFileSync("accueil.html","utf8").includes('href="incinerateur.html"'),"The homepage incinerator card must point to its standalone page.");
+assert.ok(!readFileSync("produits.html","utf8").includes('id="incinerator"'),"Products page must not contain the standalone Incinerator section.");
 const routing=JSON.parse(readFileSync("vercel.json","utf8"));
 const redirectTargets=new Map((routing.redirects||[]).map(item=>[item.source,item.destination]));
 for(const [source,destination] of [["/","/accueil.html"],["/solutions.html","/produits.html"],["/fiches-techniques.html","/documentation.html"],["/expertise.html","/entreprise.html"],["/contact.html","/coordonnees.html"],["/admin.html","/administration.html"]]) assert.equal(redirectTargets.get(source),destination,"Missing canonical redirect for "+source);
@@ -73,8 +75,10 @@ for(const id of ["quoteForm","requestType","productSelect","privacyConsent","att
 const leadHandler=readFileSync("backend/leads.js","utf8");
 for(const field of ["lead.company","lead.subject","lead.message","lead.privacyConsent","lead.quantity","lead.destination","lead.reference"]) assert.ok(leadHandler.includes(field),"Server-side form validation is missing "+field);
 const adminSource=readFileSync("admin.js","utf8");
+for(const pageId of ["home","products","incinerator","enterprise","documentation","coordinates"]) assert.ok(adminHtml.includes('value="'+pageId+'"'),"Admin page selector is missing "+pageId);
 for(const path of ["accueil.html","produits.html","incinerateur.html","entreprise.html","documentation.html","coordonnees.html"]) assert.ok(adminSource.includes(path),"Admin editor is missing new page path "+path);
-assert.ok(!adminHtml.includes('value="admin"'),"Admin login must not prefill the default username.");
+const adminLoginHtml=readFileSync("administration.html","utf8");
+assert.ok(!adminLoginHtml.includes('value="admin"'),"Admin login must not prefill the default username.");
 const guide=readFileSync("admin-guide.html","utf8");
 assert.ok(guide.includes("administration.html")&&!guide.includes("admin.html"),"Admin guide must use the new Administration URL.");
 for(const [page,html] of htmlByPage){
@@ -101,7 +105,7 @@ for(const path of ["mentions-legales.html","confidentialite.html"]){
   const items=[...nav[1].matchAll(/data-nav="([^"]+)" data-i18n="([^"]+)"/g)].map(m=>[m[1],m[2]]);
   assert.deepEqual(items,expectedPrimaryNav,path+": legal pages must share the exact seven-item navigation");
 }
-for(const page of ["accueil.html","produits.html","incinerateur.html","entreprise.html","documentation.html","coordonnees.html","actualites.html","mentions-legales.html","confidentialite.html"]){
+for(const page of ["accueil.html","produits.html","incinerateur.html","entreprise.html","documentation.html","coordonnees.html","actualites.html","mentions-legales.html","confidentialite.html","admin-guide.html","offline.html"]){
   const html=readFileSync(page,"utf8");
   assert.doesNotMatch(html,/(?:href|src)="(?:index|solutions|fiches-techniques|expertise|contact|admin)\.html(?:[?#"])/,page+": stale legacy route reference");
 }
@@ -174,6 +178,9 @@ assert.equal(manifest.display,'standalone');
 assert.equal(manifest.scope,'./');
 assert.ok(manifest.icons.some(icon=>icon.src==='./icon-192.svg'&&icon.sizes==='192x192'));
 assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length,'CSS braces must balance');
+assert.ok(css.includes("@media(min-width:901px) and (max-width:1240px)"),"Tablet and compact desktop navigation must collapse at 1240px.");
+assert.ok(script.includes("window.innerWidth > 1240"),"JavaScript menu close breakpoint must match CSS breakpoint.");
+assert.deepEqual([translations.fr.navHome,translations.fr.navProducts,translations.fr.navIncinerator,translations.fr.navEnterprise,translations.fr.navDocumentation,translations.fr.navAdministration,translations.fr.navCoordinates],["Accueil","Produits","Incinérateur","Entreprise","Documentation","Administration","Coordonnées"],"French navigation titles must exactly match the seven requested titles.");
 
 for (const [page, html] of Object.entries(htmlByPage)) {
   for (const language of ['fr','en','de']) assert.ok(html.includes(`data-lang="${language}"`), `${page} is missing the ${language.toUpperCase()} language control.`);
