@@ -60,7 +60,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('placeholder', dictionary[key]);
     });
     $$('[data-i18n-aria-label]').forEach((element) => { const key = element.dataset.i18nAriaLabel; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('aria-label', dictionary[key]); });
-    $$('[data-i18n-title]').forEach((element) => { const key = element.dataset.i18nTitle; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('title', dictionary[key]); });
+    $('[data-i18n-title]').forEach((element) => { const key = element.dataset.i18nTitle; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('title', dictionary[key]); });
+    const dynamicMessage = $('#message');
+    if (dynamicMessage) {
+      const placeholderKey = $('#requestType')?.value === 'datasheet' ? 'datasheetMessagePlaceholder' : 'placeholderMessage';
+      if (dictionary[placeholderKey]) dynamicMessage.setAttribute('placeholder', dictionary[placeholderKey]);
+    }
     $('[data-lang]').forEach((button) => {
       const selected = button.dataset.lang === language;
       button.classList.toggle('active', selected);

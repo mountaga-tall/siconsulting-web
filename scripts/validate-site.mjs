@@ -103,7 +103,7 @@ for(const path of ["mentions-legales.html","confidentialite.html"]){
 }
 for(const page of ["accueil.html","produits.html","incinerateur.html","entreprise.html","documentation.html","coordonnees.html","actualites.html","mentions-legales.html","confidentialite.html"]){
   const html=readFileSync(page,"utf8");
-  assert.doesNotMatch(html,/(?:href|src)="(?:index|solutions|fiches-techniques|expertise|contact|admin)\\.html(?:[?#"])/,page+": stale legacy route reference");
+  assert.doesNotMatch(html,/(?:href|src)="(?:index|solutions|fiches-techniques|expertise|contact|admin)\.html(?:[?#"])/,page+": stale legacy route reference");
 }
 
 assert.equal(translations.fr.waterTitle,'HYDRAFFIN®','French water brand must be HYDRAFFIN®.');
