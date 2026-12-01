@@ -1,5 +1,13 @@
 window.SI_TRANSLATIONS = {
 fr: {
+  mainNavigation:"Navigation principale",navProducts:"Produits",navIncinerator:"Incinérateur",navEnterprise:"Entreprise",navDocumentation:"Documentation",navAdministration:"Administration",navCoordinates:"Coordonnées",
+titleProducts:"Produits | SI Consulting SARL",descProducts:"Découvrez les familles de charbons actifs et les solutions de traitement proposées par SI Consulting.",
+titleIncinerator:"Incinérateur sur demande | SI Consulting SARL",descIncinerator:"Étude au cas par cas d’une solution de traitement du charbon actif usagé, sur demande.",
+titleEnterprise:"Entreprise | SI Consulting SARL",descEnterprise:"Découvrez SI Consulting SARL, son approche commerciale et son accompagnement en Afrique de l’Ouest.",
+titleDocumentation:"Documentation technique | SI Consulting SARL",descDocumentation:"Demandez les fiches techniques et documents fabricant correspondant à votre application.",
+titleCoordinates:"Coordonnées et demande de devis | SI Consulting SARL",descCoordinates:"Contactez SI Consulting pour votre projet minier ou industriel.",
+incineratorPageEyebrow:"ÉTUDE ET FOURNITURE SUR DEMANDE",incineratorPageTitle:"Une solution étudiée pour votre charbon actif usagé.",incineratorPageLead:"SI Consulting recueille les paramètres de votre besoin et coordonne son étude avec le fournisseur ou le fabricant. Chaque projet est qualifié au cas par cas.",incineratorPageCtaEyebrow:"VOTRE PROCÉDÉ · VOTRE SITE · VOTRE BESOIN",incineratorPageCtaTitle:"Préparons une demande technique complète.",incineratorTeaserEyebrow:"ÉQUIPEMENT SUR DEMANDE",incineratorTeaserTitle:"Un projet de traitement du charbon actif usagé ?",incineratorTeaserCta:"Découvrir l’offre incinérateur ↗",
+placeholderDesiredDate:"Ex. Dès que possible / T2 2027",placeholderDatasheetMessage:"Indiquez la référence exacte, l’application et les documents souhaités.",
   placeholderCompany:"Nom de votre société",
   placeholderPosition:"Votre fonction",
   privacyHostingTitle:"HÉBERGEMENT & SÉCURITÉ",
@@ -156,6 +164,14 @@ fr: {
   themeLight:"Activer le thème clair",themeDark:"Activer le thème sombre",menuOpen:"Ouvrir le menu",menuClose:"Fermer le menu",installReady:"Application prête à être installée.",installFail:"L’installation n’est pas disponible sur ce navigateur.",whatsappOpening:"Ouverture de WhatsApp avec votre demande…",emailOpening:"Ouverture de votre messagerie…",formError:"Vérifiez les informations obligatoires du formulaire.",offline:"Vous êtes hors connexion. Les pages déjà consultées restent disponibles.",backTop:"Retour en haut"
 },
 en: {
+  mainNavigation:"Main navigation",navProducts:"Products",navIncinerator:"Incinerator",navEnterprise:"Company",navDocumentation:"Documentation",navAdministration:"Administration",navCoordinates:"Contact",
+titleProducts:"Products | SI Consulting SARL",descProducts:"Explore activated carbon product families and treatment solutions offered by SI Consulting.",
+titleIncinerator:"Incinerator on request | SI Consulting SARL",descIncinerator:"Case-by-case assessment of a solution for spent activated carbon treatment, upon request.",
+titleEnterprise:"Company | SI Consulting SARL",descEnterprise:"Discover SI Consulting SARL, its commercial approach and support across West Africa.",
+titleDocumentation:"Technical documentation | SI Consulting SARL",descDocumentation:"Request technical data sheets and manufacturer documents for your application.",
+titleCoordinates:"Contact and quotation | SI Consulting SARL",descCoordinates:"Contact SI Consulting about your mining or industrial project.",
+incineratorPageEyebrow:"ASSESSMENT AND SUPPLY ON REQUEST",incineratorPageTitle:"A solution assessed for your spent activated carbon.",incineratorPageLead:"SI Consulting gathers the details of your needs and coordinates an assessment with the supplier or manufacturer. Each project is reviewed individually.",incineratorPageCtaEyebrow:"YOUR PROCESS · YOUR SITE · YOUR NEED",incineratorPageCtaTitle:"Prepare a complete technical enquiry.",incineratorTeaserEyebrow:"EQUIPMENT ON REQUEST",incineratorTeaserTitle:"Planning to process spent activated carbon?",incineratorTeaserCta:"Discover the incinerator offer ↗",
+placeholderDesiredDate:"e.g. As soon as possible / Q2 2027",placeholderDatasheetMessage:"Please specify the exact reference, application and documents required.",
   placeholderCompany:"Your company name",
   placeholderPosition:"Your job title",
   privacyHostingTitle:"HOSTING & SECURITY",
@@ -312,6 +328,14 @@ en: {
   themeLight:"Switch to light theme",themeDark:"Switch to dark theme",menuOpen:"Open menu",menuClose:"Close menu",installReady:"App is ready to install.",installFail:"Installation is not available in this browser.",whatsappOpening:"Opening WhatsApp with your enquiry…",emailOpening:"Opening your email application…",formError:"Please check the required form fields.",offline:"You are offline. Pages you have already visited remain available.",backTop:"Back to top"
 },
 de: {
+  mainNavigation:"Hauptnavigation",navProducts:"Produkte",navIncinerator:"Verbrennungsanlage",navEnterprise:"Unternehmen",navDocumentation:"Dokumentation",navAdministration:"Administration",navCoordinates:"Kontakt",
+titleProducts:"Produkte | SI Consulting SARL",descProducts:"Entdecken Sie Aktivkohle-Produktgruppen und Behandlungslösungen von SI Consulting.",
+titleIncinerator:"Verbrennungsanlage auf Anfrage | SI Consulting SARL",descIncinerator:"Individuelle Prüfung einer Lösung zur Behandlung gebrauchter Aktivkohle auf Anfrage.",
+titleEnterprise:"Unternehmen | SI Consulting SARL",descEnterprise:"Erfahren Sie mehr über SI Consulting SARL, den kaufmännischen Ansatz und die Betreuung in Westafrika.",
+titleDocumentation:"Technische Dokumentation | SI Consulting SARL",descDocumentation:"Fordern Sie technische Datenblätter und Herstellerunterlagen für Ihre Anwendung an.",
+titleCoordinates:"Kontakt und Anfrage | SI Consulting SARL",descCoordinates:"Kontaktieren Sie SI Consulting zu Ihrem Bergbau- oder Industrieprojekt.",
+incineratorPageEyebrow:"PRÜFUNG UND LIEFERUNG AUF ANFRAGE",incineratorPageTitle:"Eine Lösung für Ihre gebrauchte Aktivkohle.",incineratorPageLead:"SI Consulting erfasst Ihre Anforderungen und koordiniert die Prüfung mit dem Lieferanten oder Hersteller. Jedes Projekt wird individuell bewertet.",incineratorPageCtaEyebrow:"IHR PROZESS · IHR STANDORT · IHR BEDARF",incineratorPageCtaTitle:"Bereiten wir eine vollständige technische Anfrage vor.",incineratorTeaserEyebrow:"ANLAGE AUF ANFRAGE",incineratorTeaserTitle:"Planen Sie die Behandlung gebrauchter Aktivkohle?",incineratorTeaserCta:"Angebot zur Verbrennungsanlage ansehen ↗",
+placeholderDesiredDate:"z. B. so bald wie möglich / Q2 2027",placeholderDatasheetMessage:"Bitte nennen Sie die genaue Referenz, Anwendung und die gewünschten Unterlagen.",
   placeholderCompany:"Name Ihres Unternehmens",
   placeholderPosition:"Ihre Position",
   privacyHostingTitle:"HOSTING & SICHERHEIT",

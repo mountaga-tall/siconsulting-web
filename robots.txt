@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
+Disallow: /administration.html
 Disallow: /admin-guide.html
-Disallow: /api/
 
 Sitemap: https://www.siconsultingsarl.com/sitemap.xml

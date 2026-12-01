@@ -6,7 +6,7 @@ export default async function handler(req,res) {
     const body = getJsonBody(req), content = body.content;
     if (!content || typeof content !== "object" || Array.isArray(content)) return sendJson(res,400,{error:"Contenu invalide."});
     if (JSON.stringify(content).length > 250000) return sendJson(res,413,{error:"Le contenu dépasse la limite autorisée."});
-    if (!content.settings || !Array.isArray(content.news)) return sendJson(res,400,{error:"Paramètres et actualités obligatoires."});
+    if (!content.settings || typeof content.settings !== "object" || Array.isArray(content.settings) || !Array.isArray(content.news)) return sendJson(res,400,{error:"Paramètres et actualités obligatoires."});
     if (content.pages === undefined) content.pages = {};
     if (!content.pages || typeof content.pages !== "object" || Array.isArray(content.pages)) return sendJson(res,400,{error:"Textes de pages invalides."});
     const pageEntries = Object.entries(content.pages);

@@ -3,19 +3,20 @@ const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
 let state = {content:null,leads:[],documents:[],backups:[]};
 
 const PAGE_EDITORS = {
-  home: {path:"index.html",fields:[
+  home: {path:"accueil.html",fields:[
     ["home.hero.title1","Titre principal — première ligne"],["home.hero.title2","Titre principal — seconde ligne"],["home.hero.lead","Présentation principale"],
     ["home.solutions.lead","Introduction des solutions"],["home.gold.title","Titre — charbon actif"],["home.gold.lead","Texte — charbon actif"],
     ["home.water.title","Titre — traitement de l’eau"],["home.water.lead","Texte — traitement de l’eau"],["home.carbon.lead","Introduction ALCARBON®"],
     ["home.global.title","Titre — accompagnement"],["home.global.lead","Texte — accompagnement"],["home.news.title1","Actualités — première partie"],
     ["home.news.title2","Actualités — seconde partie"],["home.news.lead","Introduction des actualités"]
   ]},
-  solutions: {path:"solutions.html",fields:[
+  products: {path:"produits.html",fields:[
     ["solutions.hero.lead","Introduction de la page"],["solutions.carbon.title","Titre ALCARBON®"],["solutions.water.title","Titre HYDRAFFIN®"],
-    ["solutions.incinerator.title","Titre — incinérateur sur demande"],["solutions.air.title","Titre air et gaz"],["solutions.food.title","Titre alimentaire et chimie"],
+    ["solutions.air.title","Titre air et gaz"],["solutions.food.title","Titre alimentaire et chimie"],
     ["solutions.supply.title","Titre approvisionnement"],["solutions.cta.title","Titre de conclusion"]
   ]},
-  technology: {path:"fiches-techniques.html",fields:[
+  incinerator: {path:"incinerateur.html",fields:[["solutions.incinerator.title","Titre — incinérateur sur demande"]]},
+  documentation: {path:"documentation.html",fields:[
     ["technology.hero.lead","Introduction de la page"],["technology.carbon.title","Titre charbon actif minier"],["technology.carbon.lead","Texte charbon actif minier"],
     ["technology.water.title","Titre traitement de l’eau"],["technology.water.lead","Texte traitement de l’eau"],
     ["technology.incinerator.title","Titre — incinérateur sur demande"],["technology.incinerator.lead","Texte — incinérateur sur demande"],
@@ -23,7 +24,7 @@ const PAGE_EDITORS = {
     ["technology.food.title","Titre agroalimentaire et chimie"],["technology.food.lead","Texte agroalimentaire et chimie"],
     ["technology.disclaimer","Mention technique"]
   ]},
-  expertise: {path:"expertise.html",fields:[
+  enterprise: {path:"entreprise.html",fields:[
     ["expertise.hero.lead","Introduction de la page"],["expertise.statement.title","Titre — notre approche"],["expertise.statement.text1","Présentation — paragraphe 1"],
     ["expertise.statement.text2","Présentation — paragraphe 2"],["expertise.approach.lead","Introduction de l’accompagnement"],
     ["expertise.manufacturer.title","Titre fabricant"],["expertise.manufacturer.lead","Présentation du fabricant"],
@@ -35,7 +36,7 @@ const PAGE_EDITORS = {
     ["news.gallery.title","Titre de la galerie"],["news.gallery.lead","Introduction de la galerie"],["news.gallery.rights","Note relative aux photographies"],
     ["news.contact.title","Titre — contact"]
   ]},
-  contact: {path:"contact.html",fields:[
+  coordinates: {path:"coordonnees.html",fields:[
     ["contact.hero.lead","Introduction de la page"],["contact.aside.title","Titre du bloc contact"],["contact.aside.lead","Texte du bloc contact"],
     ["contact.form.title","Titre du formulaire"],["contact.form.lead","Introduction du formulaire"]
   ]}
@@ -111,8 +112,8 @@ async function renderPageEditor() {
   });
 }
 async function loadDashboard() {
-  $("#loginPanel").hidden=true;$("#dashboardPanel").hidden=false;$("#logoutButton").hidden=false;
   await refreshState();
+  $("#loginPanel").hidden=true;$("#dashboardPanel").hidden=false;$("#logoutButton").hidden=false;
 }
 function renderOverview() {
   $("#statLeads").textContent=state.leads.length;

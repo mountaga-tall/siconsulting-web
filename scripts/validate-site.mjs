@@ -1,132 +1,220 @@
-import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import vm from 'node:vm';
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import vm from "node:vm";
 
 const pages = [
-  'index.html','solutions.html','fiches-techniques.html','expertise.html','contact.html',
-  'actualites.html','mentions-legales.html','confidentialite.html'
+  "accueil.html", "produits.html", "incinerateur.html", "entreprise.html",
+  "documentation.html", "coordonnees.html", "actualites.html",
+  "mentions-legales.html", "confidentialite.html"
+];
+const menu = [
+  ['accueil.html','home','navHome'],
+  ['produits.html','products','navProducts'],
+  ['incinerateur.html','incinerator','navIncinerator'],
+  ['entreprise.html','enterprise','navEnterprise'],
+  ['documentation.html','documentation','navDocumentation'],
+  ['administration.html','administration','navAdministration'],
+  ['coordonnees.html','coordinates','navCoordinates']
 ];
 const assets = [
-  'style.css','script.js','translations.js','manifest.webmanifest','service-worker.js','site-cms.js','admin.html','admin.js','admin.css','admin-guide.html','package.json','vercel.json','robots.txt','sitemap.xml',
-  'icon.svg','icon-192.svg','icon-512.svg','offline.html','logo.jpg',
-  'images/charbon actif.webp','images/charbon actif coque.webp','images/recuperation or.webp',
-  'images/traitement eau.webp','images/filtration.webp','images/reactivation.webp',
-  'images/purification liquide.webp','images/donau-carbon-brand.webp',
-  'images/sirexe_2026_photo_01_max_quality.webp','images/sirexe_2026_photo_02_max_quality.webp',
-  'images/sirexe_2026_photo_03_max_quality.webp','images/sirexe_2026_photo_04_max_quality.webp'
+  "style.css", "script.js", "translations.js", "manifest.webmanifest", "service-worker.js",
+  "site-cms.js", "administration.html", "admin.js", "admin.css", "admin-guide.html",
+  "package.json", "vercel.json", "robots.txt", "sitemap.xml", "icon.svg", "icon-192.svg",
+  "icon-512.svg", "offline.html", "logo.jpg",
+  "images/charbon actif.webp", "images/charbon actif coque.webp", "images/recuperation or.webp",
+  "images/traitement eau.webp", "images/filtration.webp", "images/reactivation.webp",
+  "images/purification liquide.webp", "images/donau-carbon-brand.webp",
+  "images/sirexe_2026_photo_01_max_quality.webp", "images/sirexe_2026_photo_02_max_quality.webp",
+  "images/sirexe_2026_photo_03_max_quality.webp", "images/sirexe_2026_photo_04_max_quality.webp"
 ];
-for (const path of [...pages,...assets]) assert.ok(existsSync(path),`Required site file is missing: ${path}`);
+for (const path of [...pages, ...assets, "index.html"]) assert.ok(existsSync(path), "Required site file is missing: " + path);
+for (const legacy of ["solutions.html","fiches-techniques.html","expertise.html","contact.html","admin.html"]) {
+  assert.ok(!existsSync(legacy), "Legacy URL should be replaced: " + legacy);
+}
 
-const htmlByPage = new Map(pages.map((path)=>[path,readFileSync(path,'utf8')]));
-const css=readFileSync('style.css','utf8');
-const script=readFileSync('script.js','utf8');
-const translationSource=readFileSync('translations.js','utf8');
-const sw=readFileSync('service-worker.js','utf8');
-const context={window:{}};
-vm.runInNewContext(translationSource,context);
-const translations=context.window.SI_TRANSLATIONS;
-assert.ok(translations,'Translation dictionary is unavailable.');
-const languages=['fr','en','de'];
-for(const language of languages) assert.ok(translations[language],`Missing language dictionary: ${language}`);
+const htmlByPage = new Map(pages.map(path => [path, readFileSync(path, "utf8")]));
+const css = readFileSync("style.css", "utf8");
+const script = readFileSync("script.js", "utf8");
+const translationsSource = readFileSync("translations.js", "utf8");
+const sw = readFileSync("service-worker.js", "utf8");
+const translationsContext = { window: {} };
+vm.runInNewContext(translationsSource, translationsContext);
+const translations = translationsContext.window.SI_TRANSLATIONS;
+assert.ok(translations, "Translation dictionary is unavailable.");
+const languages = ["fr", "en", "de"];
+for (const language of languages) assert.ok(translations[language], "Missing language dictionary: " + language);
 
-for(const [page,html] of htmlByPage){
-  assert.match(html,/^<!doctype html>/i,`${page}: missing doctype`);
-  assert.match(html,/<\/body>\s*<\/html>\s*$/i,`${page}: document is not closed`);
-  for(const required of ['id="main-content"','href="manifest.webmanifest"','href="icon-192.svg"','src="icon-192.svg"','src="translations.js"','src="script.js"','data-lang="fr"','id="themeToggle"','id="menuToggle"']){
-    assert.ok(html.includes(required),`${page}: missing ${required}`);
+for (const [page, html] of htmlByPage) {
+  assert.match(html, /^<!doctype html>/i, page + ": missing doctype");
+  assert.match(html, /<\/body>\s*<\/html>\s*$/i, page + ": document is not closed");
+  for (const required of ['id="main-content"','href="manifest.webmanifest"','href="icon-192.svg"','src="icon-192.svg"','src="translations.js"','src="script.js"','data-lang="fr"','id="themeToggle"','id="menuToggle"']) {
+    assert.ok(html.includes(required), page + ": missing " + required);
   }
-  const scriptSources=[...html.matchAll(/<script\b[^>]*src="([^"]+)"[^>]*>/gi)].map(match=>match[1]);
-  assert.equal(scriptSources.length,new Set(scriptSources).size,page + ': duplicate script includes');
-  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(ids.length,new Set(ids).size,`${page}: duplicate IDs`);
-  const keys=[
-    ...[...html.matchAll(/data-i18n="([^"]+)"/g)].map(m=>m[1]),
-    ...[...html.matchAll(/data-i18n-placeholder="([^"]+)"/g)].map(m=>m[1]),
-    ...[...html.matchAll(/data-i18n-alt="([^"]+)"/g)].map(m=>m[1])
+  const scriptSources = [...html.matchAll(/<script\b[^>]*src="([^"]+)"[^>]*>/gi)].map(match => match[1]);
+  assert.equal(scriptSources.length, new Set(scriptSources).size, page + ": duplicate script includes");
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(ids.length, new Set(ids).size, page + ": duplicate IDs");
+
+  const navMatch = html.match(/<nav class="main-nav" id="mainNav"[^>]*>([\s\S]*?)<\/nav>/);
+  assert.ok(navMatch, page + ": seven-item main navigation is missing");
+  const navEntries = [...navMatch[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*data-nav="([^"]+)"[^>]*data-i18n="([^"]+)"[^>]*>/g)]
+    .map(match => [match[1], match[2], match[3]]);
+  assert.deepEqual(navEntries, menu, page + ": navigation must contain exactly the seven requested entries in order");
+  assert.ok(navMatch[0].includes('data-i18n-aria-label="mainNavigation"'), page + ": translated navigation accessibility label is missing");
+
+  const keys = [
+    ...[...html.matchAll(/data-i18n="([^"]+)"/g)].map(m => m[1]),
+    ...[...html.matchAll(/data-i18n-placeholder="([^"]+)"/g)].map(m => m[1]),
+    ...[...html.matchAll(/data-i18n-alt="([^"]+)"/g)].map(m => m[1]),
+    ...[...html.matchAll(/data-i18n-aria-label="([^"]+)"/g)].map(m => m[1]),
+    ...[...html.matchAll(/data-i18n-title="([^"]+)"/g)].map(m => m[1])
   ];
-  for(const language of languages) for(const key of new Set(keys)){
-    assert.ok(Object.hasOwn(translations[language],key),`${page}: missing ${language} translation for ${key}`);
+  for (const language of languages) for (const key of new Set(keys)) {
+    assert.ok(Object.hasOwn(translations[language], key), page + ": missing " + language + " translation for " + key);
+  }
+  assert.match(html, /data-page=/, page + ": missing page identifier");
+  assert.match(html, /<meta name="description"/, page + ": missing meta description");
+  assert.match(html, /<title>/, page + ": missing title");
+  for (const language of languages) assert.ok(html.includes('data-lang="' + language + '"'), page + ": missing " + language + " language control");
+}
+
+for (const [page, html] of htmlByPage) {
+  for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const href = match[1];
+    if (/^(https?:|mailto:|tel:|data:|javascript:|#)/i.test(href)) continue;
+    const [pathPart, hash] = href.split("#");
+    const path = decodeURIComponent(pathPart.split("?")[0]).replace(/^\.\//, "");
+    if (path.endsWith(".html")) {
+      assert.ok(existsSync(path), page + ": broken local page link " + href);
+      if (hash && htmlByPage.has(path)) assert.ok(htmlByPage.get(path).includes('id="' + hash + '"'), page + ": broken anchor " + href);
+    } else if (path) assert.ok(existsSync(path), page + ": missing local asset " + href);
   }
 }
 
-for(const [page,html] of htmlByPage){
-  for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){
-    const href=m[1];
-    if(/^(https?:|mailto:|tel:|data:|javascript:|#)/i.test(href)) continue;
-    const [pathPart,hash]=href.split('#');
-    const path=decodeURIComponent(pathPart.split('?')[0]).replace(/^\.\//,'');
-    if(path.endsWith('.html')){
-      assert.ok(existsSync(path),`${page}: broken local page link ${href}`);
-      if(hash && htmlByPage.has(path)) assert.ok(htmlByPage.get(path).includes(`id="${hash}"`),`${page}: broken anchor ${href}`);
-    }else if(path) assert.ok(existsSync(path),`${page}: missing local asset ${href}`);
-  }
+const expectedPages = {
+  "accueil.html":"home","produits.html":"products","incinerateur.html":"incinerator",
+  "entreprise.html":"enterprise","documentation.html":"documentation","coordonnees.html":"coordinates"
+};
+for (const [page, key] of Object.entries(expectedPages)) {
+  assert.match(htmlByPage.get(page), new RegExp('data-page="' + key + '"'), page + ": incorrect page identity");
 }
-for(const [page,html] of htmlByPage){
-  assert.match(html,/data-page=/,`${page}: missing page identifier`);
-  assert.match(html,/<meta name="description"/,`${page}: missing meta description`);
-  assert.match(html,/<title>/,`${page}: missing title`);
+assert.ok(readFileSync("index.html","utf8").includes("accueil.html"), "Root index must redirect to accueil.html");
+assert.ok(readFileSync("administration.html","utf8").includes('name="robots" content="noindex,nofollow,noarchive"'), "Administration must remain noindex");
+assert.ok(readFileSync("admin-guide.html","utf8").includes("administration.html"), "Admin guide must link to the new administration URL");
+assert.ok(readFileSync("robots.txt","utf8").includes("Disallow: /administration.html"), "Robots must exclude the private administration URL");
+assert.ok(readFileSync("sitemap.xml","utf8").includes("/incinerateur.html"), "Sitemap must include the dedicated incinerator page");
+assert.ok(!readFileSync("sitemap.xml","utf8").includes("administration.html"), "Private administration must not be indexed");
+
+const requiredNavKeys = ["mainNavigation","navHome","navProducts","navIncinerator","navEnterprise","navDocumentation","navAdministration","navCoordinates"];
+for (const language of languages) for (const key of requiredNavKeys) {
+  assert.ok(translations[language][key], "Missing " + language + " navigation translation: " + key);
 }
-assert.equal(translations.fr.waterTitle,'HYDRAFFIN®','French water brand must be HYDRAFFIN®.');
-assert.ok(translations.fr.labelSubject,'French enquiry subject label is required.');
-assert.ok(translations.fr.productHydraffin.includes('HYDRAFFIN®'),'French form option must use the correct brand spelling.');
-assert.equal(translations.en.waterTitle,'HYDRAFFIN®','English water brand must be HYDRAFFIN®.');
-assert.equal(translations.de.waterTitle,'HYDRAFFIN®','German water brand must be HYDRAFFIN®.');
-assert.ok(translations.fr.optionHydrafin.includes('HYDRAFFIN®'));
-assert.ok(script.includes("news:'navNews'"));
-assert.ok(script.includes("$('[data-i18n-alt]')"),'All translated alt attributes must be updated.');
-assert.ok(script.includes("$('[data-i18n-placeholder]')"),'All translated placeholders must be updated.');
-assert.ok(script.includes("$('[data-i18n-aria-label]')"),'All translated aria-labels must be updated.');
-assert.ok(script.includes("$('[data-i18n-title]')"),'All translated titles must be updated.');
-assert.ok(script.includes('/api/leads'));
-assert.ok(script.includes('wa.me/'));
-assert.ok(translations.fr.labelSubject);
-assert.ok(translations.fr.productHydraffin.includes('HYDRAFFIN®'));
-assert.ok(!/ALCARBON®®/.test([...htmlByPage.values()].join('\\n')));
-for(const page of pages) assert.ok(sw.includes(`./${page}`),`Service worker misses ${page}`);
-assert.ok(sw.includes('./site-cms.js'),'Service worker must cache site-cms.js');
-assert.ok(sw.includes("requestUrl.pathname.startsWith('/api/')"),'Service worker must never cache API responses');
-const apiEntrypoints=readdirSync('api',{withFileTypes:true}).filter(item=>item.isFile()&&item.name.endsWith('.js')).map(item=>item.name);
-assert.deepEqual(apiEntrypoints,['index.js'],'Vercel must expose one API function to stay within the Hobby function limit.');
-for(const path of ['api/index.js','backend/leads.js','backend/site-content.js','backend/admin/content.js','backend/admin/leads.js','backend/admin/document-link.js','backend/requested-document.js','backend/backup.js']) {
-  assert.ok(existsSync(path),'Missing consolidated API module: '+path);
+for (const key of ["titleProducts","titleIncinerator","titleEnterprise","titleDocumentation","titleCoordinates","descProducts","descIncinerator","descEnterprise","descDocumentation","descCoordinates","placeholderDesiredDate","placeholderDatasheetMessage","incineratorPageTitle","incineratorPageLead"]) {
+  for (const language of languages) assert.ok(translations[language][key], "Missing " + language + " page/form translation: " + key);
 }
-const apiRouter=await import('../api/index.js');
-const requiredApiRoutes=['/api/admin/attachment','/api/admin/backups','/api/admin/content','/api/admin/document-link','/api/admin/document','/api/admin/documents','/api/admin/export','/api/admin/leads','/api/admin/password','/api/admin/restore','/api/admin/upload','/api/auth/login','/api/auth/session','/api/backup','/api/lead-attachment','/api/leads','/api/media','/api/requested-document','/api/site-content'];
-assert.equal(Object.keys(apiRouter.API_ROUTES).length,requiredApiRoutes.length,'Unexpected API route count.');
-for(const route of requiredApiRoutes) assert.equal(typeof apiRouter.API_ROUTES[route],'function','Missing route handler: '+route);
-const rewriteTests=[
+for (const [language, brand] of [["fr","HYDRAFFIN®"],["en","HYDRAFFIN®"],["de","HYDRAFFIN®"]]) {
+  assert.equal(translations[language].waterTitle, brand, language + ": water brand spelling must be HYDRAFFIN®");
+}
+assert.ok(script.includes("products:'navProducts'") && script.includes("incinerator:'navIncinerator'"), "Current-page navigation labels must use the seven new page identities");
+for (const selector of ["$('[data-i18n-alt]')","$('[data-i18n-placeholder]')","$('[data-i18n-aria-label]')","$('[data-i18n-title]')"]) assert.ok(script.includes(selector), "All matching translated attributes must be updated: " + selector);
+assert.ok(script.includes("placeholderDatasheetMessage"), "Datasheet placeholder must respect the selected language");
+assert.ok(script.includes("window.innerWidth > 1280"), "Menu must remain collapsed at tablet and compact-desktop widths");
+
+const formHtml = htmlByPage.get("coordonnees.html");
+for (const id of ["quoteForm","requestType","name","company","country","email","phone","productSelect","subject","message","privacyConsent","submitLead"]) {
+  assert.ok(formHtml.includes('id="' + id + '"'), "Contact/quotation form is missing " + id);
+}
+assert.ok(formHtml.includes('data-i18n-placeholder="placeholderDesiredDate"'), "Desired date field must have a translated placeholder");
+assert.ok(!/data-site-contact="phone"[^>]*data-site-contact="phone"/.test(formHtml), "Contact phone anchor must not contain duplicate data attributes");
+const leadSource = readFileSync("backend/leads.js","utf8");
+for (const validation of ["!lead.company","!lead.subject","!lead.message","!lead.privacyConsent","UNITS.has(lead.unit)","PACKAGING.has(lead.packaging)"]) {
+  assert.ok(leadSource.includes(validation), "Server-side enquiry validation missing: " + validation);
+}
+assert.ok(leadSource.includes("assertSameOrigin(req)"), "Public leads route must enforce same-origin requests");
+assert.ok(readFileSync("backend/lead-attachment.js","utf8").includes("Nom de fichier invalide"), "Malformed upload filenames must be rejected");
+assert.ok(readFileSync("backend/auth/login.js","utf8").includes("assertSameOrigin(req)"), "Admin login must enforce same-origin requests");
+
+const manifest = JSON.parse(readFileSync("manifest.webmanifest","utf8"));
+assert.equal(manifest.start_url, "./accueil.html", "PWA start URL must point to the new home page");
+assert.equal(manifest.display, "standalone");
+assert.equal(manifest.scope, "./");
+assert.ok(manifest.icons.some(icon => icon.src === "./icon-192.svg" && icon.sizes === "192x192"));
+assert.ok(sw.includes("si-consulting-shell-v14"), "Service-worker cache must be invalidated after URL changes");
+for (const page of pages) assert.ok(sw.includes("./" + page), "Service worker misses " + page);
+assert.ok(!sw.includes("./administration.html"), "Private administration must not be cached");
+for (const oldPath of ["./solutions.html","./fiches-techniques.html","./expertise.html","./contact.html","./index.html"]) assert.ok(!sw.includes(oldPath), "Service worker contains obsolete URL " + oldPath);
+assert.ok(sw.includes("Promise.allSettled(IMAGE_FILES.map((url) => cache.add(url)))"), "Image-cache failures must not block service-worker installation");
+assert.ok(sw.includes("requestUrl.pathname.startsWith('/api/')"), "Service worker must never cache API responses");
+
+const apiEntrypoints = readdirSync("api",{withFileTypes:true}).filter(item => item.isFile() && item.name.endsWith(".js")).map(item => item.name);
+assert.deepEqual(apiEntrypoints, ["index.js"], "Vercel must expose one API function to stay within the Hobby function limit");
+for (const path of ["api/index.js","backend/leads.js","backend/site-content.js","backend/admin/content.js","backend/admin/leads.js","backend/admin/document-link.js","backend/requested-document.js","backend/backup.js"]) {
+  assert.ok(existsSync(path), "Missing consolidated API module: " + path);
+}
+const apiRouter = await import("../api/index.js");
+const requiredApiRoutes = [
+  "/api/admin/attachment","/api/admin/backups","/api/admin/content","/api/admin/document-link",
+  "/api/admin/document","/api/admin/documents","/api/admin/export","/api/admin/leads",
+  "/api/admin/password","/api/admin/restore","/api/admin/upload","/api/auth/login",
+  "/api/auth/session","/api/backup","/api/lead-attachment","/api/leads","/api/media",
+  "/api/requested-document","/api/site-content"
+];
+assert.equal(Object.keys(apiRouter.API_ROUTES).length, requiredApiRoutes.length, "Unexpected API route count");
+for (const route of requiredApiRoutes) assert.equal(typeof apiRouter.API_ROUTES[route], "function", "Missing route handler: " + route);
+const rewriteTests = [
   [{url:"/api?path=admin/leads",query:{path:"admin/leads"}}, "/api/admin/leads"],
   [{url:"/api?path=auth/session",query:{path:"auth/session"}}, "/api/auth/session"],
   [{url:"/api?path=site-content",query:{path:"site-content"}}, "/api/site-content"],
   [{url:"/api?path=media",query:{path:"media",pathname:"media/public/test.webp"}}, "/api/media"],
   [{url:"/api?path=lead-attachment",query:{path:"lead-attachment"}}, "/api/lead-attachment"]
 ];
-for(const [request,expected] of rewriteTests) assert.equal(apiRouter.resolveRoutePath(request),expected,'API rewrite did not resolve '+expected);
-const adminHtml=readFileSync('admin.html','utf8');
-const adminJs=readFileSync('admin.js','utf8');
-assert.ok(adminHtml.includes('data-tab="pages"')&&adminHtml.includes('id="pageEditorSelect"')&&adminHtml.includes('id="savePageFieldsButton"'),'Admin page editor UI is missing.');
-assert.ok(adminHtml.includes('data-section="leads"')&&adminHtml.includes('id="leadList"'),'Admin leads inbox UI is missing.');
-const cmsKeys=[...htmlByPage.values()].flatMap(html=>[...html.matchAll(/data-cms-field="([^"]+)"/g)].map(match=>match[1]));
-assert.equal(cmsKeys.length,new Set(cmsKeys).size,'CMS field keys must be unique across public pages.');
-const schemaSection=adminJs.slice(adminJs.indexOf('const PAGE_EDITORS'),adminJs.indexOf('async function api'));
-const editorKeys=[...schemaSection.matchAll(/\["([a-z][a-z0-9]*(?:\.[a-z][a-z0-9]*){1,3})","/g)].map(match=>match[1]);
-for(const key of cmsKeys) assert.ok(editorKeys.includes(key),'Page CMS field has no editor: '+key);
-for(const key of editorKeys) assert.ok(cmsKeys.includes(key),'Admin editor has no matching page field: '+key);
-assert.ok(sw.includes('Promise.allSettled(IMAGE_FILES.map((url) => cache.add(url)))'),'Image-cache failures must not block service-worker installation.');
-assert.ok(!sw.includes('si_consulting_image_01_hq.webp') && !sw.includes('si_consulting_image_12_hq.webp'),'Service worker still references deleted image names.');
-assert.ok(![...htmlByPage.values()].some(html=>html.includes('si_consulting_image_01_hq.webp')||html.includes('si_consulting_image_12_hq.webp')),'HTML contains deleted image names.');
-const manifest=JSON.parse(readFileSync('manifest.webmanifest','utf8'));
-assert.equal(manifest.display,'standalone');
-assert.equal(manifest.scope,'./');
-assert.ok(manifest.icons.some(icon=>icon.src==='./icon-192.svg'&&icon.sizes==='192x192'));
-assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length,'CSS braces must balance');
+for (const [request, expected] of rewriteTests) assert.equal(apiRouter.resolveRoutePath(request), expected, "API rewrite did not resolve " + expected);
 
-for (const [page, html] of Object.entries(htmlByPage)) {
-  for (const language of ['fr','en','de']) assert.ok(html.includes(`data-lang="${language}"`), `${page} is missing the ${language.toUpperCase()} language control.`);
+function mockResponse() {
+  return {
+    headers:{}, statusCode:0, body:"",
+    setHeader(name,value){this.headers[name]=value;},
+    status(code){this.statusCode=code;return this;},
+    send(value){this.body=String(value);return this;},
+    end(){return this;}
+  };
 }
-for (const language of ['fr','en','de']) {
-  assert.ok(translations[language].solIncineratorIntro, 'Incinerator product content is missing for '+language);
-  assert.ok(translations[language].incinFormIntro, 'Incinerator request form is missing for '+language);
-  assert.ok(translations[language].privacyUseText, 'Privacy server-storage notice is missing for '+language);
+const unauthenticatedResponse = mockResponse();
+await apiRouter.API_ROUTES["/api/admin/leads"]({method:"GET",headers:{}},unauthenticatedResponse);
+assert.equal(unauthenticatedResponse.statusCode,401,"Admin data must be unavailable without a valid session");
+const noOriginResponse = mockResponse();
+await apiRouter.API_ROUTES["/api/leads"]({method:"POST",url:"/api/leads",headers:{host:"example.test"},body:{}},noOriginResponse);
+assert.equal(noOriginResponse.statusCode,403,"Public lead submissions must reject requests without an Origin");
+const crossOriginResponse = mockResponse();
+await apiRouter.API_ROUTES["/api/leads"]({method:"POST",url:"/api/leads",headers:{host:"example.test",origin:"https://attacker.test"},body:{}},crossOriginResponse);
+assert.equal(crossOriginResponse.statusCode,403,"Public lead submissions must reject cross-origin requests");
+const invalidLeadResponse = mockResponse();
+await apiRouter.API_ROUTES["/api/leads"]({method:"POST",url:"/api/leads",headers:{host:"example.test",origin:"https://example.test"},body:{requestType:"contact"}},invalidLeadResponse);
+assert.equal(invalidLeadResponse.statusCode,400,"Lead endpoint must validate required fields server-side");
+const loginCsrfResponse = mockResponse();
+await apiRouter.API_ROUTES["/api/auth/login"]({method:"POST",headers:{host:"example.test",origin:"https://attacker.test"},body:{}},loginCsrfResponse);
+assert.equal(loginCsrfResponse.statusCode,403,"Admin login must reject cross-origin requests");
+
+const adminHtml = readFileSync("administration.html","utf8");
+const adminJs = readFileSync("admin.js","utf8");
+assert.ok(adminHtml.includes('data-tab="pages"') && adminHtml.includes('id="pageEditorSelect"') && adminHtml.includes('id="savePageFieldsButton"'), "Admin page editor UI is missing");
+assert.ok(adminHtml.includes('data-section="leads"') && adminHtml.includes('id="leadList"'), "Admin leads inbox UI is missing");
+for (const [value, label] of [["products","Produits"],["incinerator","Incinérateur"],["enterprise","Entreprise"],["documentation","Documentation"],["coordinates","Coordonnées"]]) {
+  assert.ok(adminHtml.includes('<option value="' + value + '">' + label + '</option>'), "Admin editor selector is missing " + label);
 }
-console.log('Site validation passed: public pages, multilingual content, CMS page editor, 19 API routes behind one Vercel function, admin inbox, local assets, links and PWA cache.');
+const cmsKeys = [...htmlByPage.values()].flatMap(html => [...html.matchAll(/data-cms-field="([^"]+)"/g)].map(match => match[1]));
+assert.equal(cmsKeys.length, new Set(cmsKeys).size, "CMS field keys must be unique across public pages");
+const schemaSection = adminJs.slice(adminJs.indexOf("const PAGE_EDITORS"), adminJs.indexOf("async function api"));
+const editorKeys = [...schemaSection.matchAll(/\["([a-z][a-z0-9]*(?:\.[a-z][a-z0-9]*){1,3})","/g)].map(match => match[1]);
+for (const key of cmsKeys) assert.ok(editorKeys.includes(key), "Page CMS field has no editor: " + key);
+for (const key of editorKeys) assert.ok(cmsKeys.includes(key), "Admin editor has no matching page field: " + key);
+for (const [value, path] of [["home","accueil.html"],["products","produits.html"],["incinerator","incinerateur.html"],["enterprise","entreprise.html"],["documentation","documentation.html"],["coordinates","coordonnees.html"]]) {
+  assert.ok(schemaSection.includes(value + ': {path:"' + path + '"'), "Admin editor is not mapped to " + path);
+}
+assert.ok(adminJs.includes('await refreshState();\n  $("#loginPanel").hidden=true'), "Admin dashboard must only be revealed after its private data loads");
+assert.ok(sw.includes("Promise.allSettled(IMAGE_FILES.map((url) => cache.add(url)))"));
+assert.ok(!/ALCARBON®®/.test([...htmlByPage.values()].join("\n")));
+assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length, "CSS braces must balance");
+assert.ok(css.includes("@media(min-width:901px) and (max-width:1280px)"), "Tablet and compact desktop navigation breakpoint is missing");
+assert.ok(readFileSync("vercel.json","utf8").includes("X-Content-Type-Options"), "Security headers must be configured at the edge");
+console.log("Site validation passed: exact seven-page menu, new URLs, FR/EN/DE translations, CMS editors, enquiry server-side validation, admin authentication, 19 API routes, local assets, responsive breakpoints and PWA cache.");
