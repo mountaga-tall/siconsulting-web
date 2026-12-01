@@ -85,6 +85,7 @@ for (const [page, html] of htmlByPage) {
     const [pathPart, hash] = href.split("#");
     const path = decodeURIComponent(pathPart.split("?")[0]).replace(/^\.\//, "");
     if (path.endsWith(".html")) {
+      assert.ok(!["solutions.html","fiches-techniques.html","expertise.html","contact.html","admin.html"].includes(path), page + ": obsolete local URL remains in " + href);
       assert.ok(existsSync(path), page + ": broken local page link " + href);
       if (hash && htmlByPage.has(path)) assert.ok(htmlByPage.get(path).includes('id="' + hash + '"'), page + ": broken anchor " + href);
     } else if (path) assert.ok(existsSync(path), page + ": missing local asset " + href);

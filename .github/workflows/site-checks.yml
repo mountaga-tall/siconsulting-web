@@ -30,8 +30,17 @@ jobs:
             import fs from "node:fs";
             const report = JSON.parse(fs.readFileSync("npm-audit.json", "utf8"));
             console.log("npm audit summary:", JSON.stringify(report.metadata?.vulnerabilities || {}));
+            console.log("Resolved dependency tree:");
+            for (const name of ["@vercel/blob","@vercel/oidc","@vercel/cli-config","zod"]) {
+              try {
+                const { stdout } = await import("node:child_process").then(({execSync}) => ({stdout:execSync("npm ls " + name + " --all --json",{encoding:"utf8",stdio:["ignore","pipe","ignore"]})}));
+                console.log("DEPENDENCY TREE:", name, stdout);
+              } catch (error) {
+                console.log("DEPENDENCY TREE:", name, error.stdout || error.message);
+              }
+            }
             for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
-              console.log("DEPENDENCY ADVISORY:", JSON.stringify({name, severity:item.severity, range:item.range, via:item.via, fixAvailable:item.fixAvailable}));
+              console.log("DEPENDENCY ADVISORY:", JSON.stringify({name, severity:item.severity, range:item.range, via:item.via, effects:item.effects, fixAvailable:item.fixAvailable}));
             }
           '
       - name: Check JavaScript syntax
