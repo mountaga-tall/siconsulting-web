@@ -8,7 +8,13 @@ export default async function handler(req,res) {
   try {
     const buffer = await readRawBody(req,3*1024*1024);
     const contentType = String(req.headers["x-file-type"] || "").toLowerCase();
-    const filename = safeBasename(decodeURIComponent(String(req.headers["x-file-name"] || "document")));
+    let decodedFilename;
+    try {
+      decodedFilename = decodeURIComponent(String(req.headers["x-file-name"] || "document"));
+    } catch {
+      return sendJson(res, 400, { error: "Nom de fichier invalide." });
+    }
+    const filename = safeBasename(decodedFilename);
     if (!allowedFileType("attachment",contentType,buffer)) return sendJson(res,415,{error:"Formats autorisés : PDF, DOCX et XLSX."});
     const blob = await put("incoming/"+Date.now()+"-"+filename,buffer,{access:"private",addRandomSuffix:true,contentType,cacheControlMaxAge:60});
     return sendJson(res,201,{ok:true,pathname:blob.pathname,filename,size:buffer.length});

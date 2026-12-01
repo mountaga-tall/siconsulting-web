@@ -1,8 +1,8 @@
-const CACHE_NAME = 'si-consulting-shell-v13';
+const CACHE_NAME = 'si-consulting-shell-v14';
 const APP_ROOT = new URL('./', self.registration.scope);
 const CORE_FILES = [
-  './','./index.html','./solutions.html','./fiches-techniques.html','./expertise.html',
-  './actualites.html','./contact.html','./mentions-legales.html','./confidentialite.html',
+  './accueil.html','./produits.html','./incinerateur.html','./entreprise.html','./documentation.html',
+  './actualites.html','./coordonnees.html','./mentions-legales.html','./confidentialite.html',
   './style.css','./script.js','./site-cms.js','./translations.js','./manifest.webmanifest',
   './icon.svg','./icon-192.svg','./icon-512.svg','./offline.html'
 ].map((path) => new URL(path, APP_ROOT).toString());

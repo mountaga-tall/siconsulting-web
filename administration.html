@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css"><script src="https://unpkg.com/lucide@latest" defer></script><script src="admin.js" defer></script>
 </head>
 <body class="admin-body">
-<header class="admin-topbar"><a class="admin-brand" href="index.html"><img src="icon-192.svg" alt="" width="42" height="42"><span><strong>SI CONSULTING</strong><small>ESPACE D’ADMINISTRATION</small></span></a>
-<div class="admin-top-actions"><a href="admin-guide.html" class="btn btn-glass btn-small">Guide de gestion</a><a href="index.html" class="btn btn-glass btn-small">Voir le site ↗</a><button id="logoutButton" class="btn btn-glass btn-small" hidden>Déconnexion</button></div></header>
+<header class="admin-topbar"><a class="admin-brand" href="accueil.html"><img src="icon-192.svg" alt="" width="42" height="42"><span><strong>SI CONSULTING</strong><small>ESPACE D’ADMINISTRATION</small></span></a>
+<div class="admin-top-actions"><a href="admin-guide.html" class="btn btn-glass btn-small">Guide de gestion</a><a href="accueil.html" class="btn btn-glass btn-small">Voir le site ↗</a><button id="logoutButton" class="btn btn-glass btn-small" hidden>Déconnexion</button></div></header>
 <main class="admin-shell">
 <section id="loginPanel" class="admin-login-panel">
 <div class="admin-login-art"><span class="eyebrow">ACCÈS RESTREINT</span><h1>Votre espace.<br><span class="gradient-text">Votre activité.</span></h1><p>Gérez les actualités, les coordonnées, les demandes commerciales et les documents techniques de SI Consulting.</p><div class="admin-security-note"><i data-lucide="shield-check"></i><span>Connexion protégée · session sécurisée · stockage privé Vercel</span></div></div>
@@ -49,7 +49,7 @@
 <section class="admin-section" data-section="pages">
 <article class="admin-card">
 <div class="admin-card-heading"><div><span class="eyebrow">ÉDITION DES PAGES</span><h2>Modifier les textes du site</h2><p>Sélectionnez une page, modifiez les titres et paragraphes proposés, puis publiez vos changements. Les champs restent du texte simple : aucune balise HTML ne sera exécutée.</p></div></div>
-<div class="admin-form-grid"><div><label for="pageEditorSelect">Page à modifier</label><select id="pageEditorSelect"><option value="home">Accueil</option><option value="solutions">Solutions</option><option value="technology">Fiches techniques</option><option value="expertise">Expertise</option><option value="news">Actualités</option><option value="contact">Contact</option></select></div></div>
+<div class="admin-form-grid"><div><label for="pageEditorSelect">Page à modifier</label><select id="pageEditorSelect"><option value="home">Accueil</option><option value="products">Produits</option><option value="incinerator">Incinérateur</option><option value="enterprise">Entreprise</option><option value="documentation">Documentation</option><option value="news">Actualités</option><option value="coordinates">Coordonnées</option></select></div></div>
 <div id="pageFieldsList" class="admin-page-fields"><p class="admin-muted">Chargement des textes de la page…</p></div>
 <div class="admin-form-footer"><span id="pageEditorStatus" class="admin-status" role="status" aria-live="polite"></span><button id="savePageFieldsButton" class="btn btn-primary" type="button">Enregistrer cette page</button></div>
 </article>
