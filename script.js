@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ogTitle && titleKey && dictionary[titleKey]) ogTitle.setAttribute('content', dictionary[titleKey]);
     const ogDescription = $('meta[property="og:description"]');
     if (ogDescription && descriptionKey && dictionary[descriptionKey]) ogDescription.setAttribute('content', dictionary[descriptionKey]);
-    const navKeys = {home:'navHome',solutions:'navSolutions',technology:'navTechnology',company:'navCompany',news:'navNews',contact:'navContact'};
+    const navKeys = {home:'navHome',products:'navProducts',incinerator:'navIncinerator',enterprise:'navEnterprise',documentation:'navDocumentation',administration:'navAdministration',coordinates:'navCoordinates'};
     $$('[data-nav]').forEach((link) => {
       if (link.dataset.nav === document.body.dataset.page) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
         menuToggle.focus();
       }
     });
-    window.addEventListener('resize', () => { if (window.innerWidth > 900) closeMenu(); }, {passive:true});
+    window.addEventListener('resize', () => { if (window.innerWidth > 1240) closeMenu(); }, {passive:true});
   }
 
   const wowSelector = [
@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const referenceField = $('#reference');
     if (referenceField) referenceField.required = requestType.value === 'datasheet';
     const message = $('#message');
-    if (message && requestType.value === 'datasheet') message.placeholder = 'Indiquez la référence exacte, l’application et les documents souhaités.';
+    if (message) { const dictionary = translations[currentLanguage] || translations.fr || {}; const placeholderKey = requestType.value === 'datasheet' ? 'datasheetMessagePlaceholder' : 'placeholderMessage'; message.placeholder = dictionary[placeholderKey] || ''; }
   };
   if (requestType) {
     const query = new URLSearchParams(window.location.search);

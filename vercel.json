@@ -5,6 +5,15 @@
       "schedule": "0 3 * * *"
     }
   ],
+  "redirects": [
+    {"source": "/", "destination": "/accueil.html", "permanent": true},
+    {"source": "/index.html", "destination": "/accueil.html", "permanent": true},
+    {"source": "/solutions.html", "destination": "/produits.html", "permanent": true},
+    {"source": "/fiches-techniques.html", "destination": "/documentation.html", "permanent": true},
+    {"source": "/expertise.html", "destination": "/entreprise.html", "permanent": true},
+    {"source": "/contact.html", "destination": "/coordonnees.html", "permanent": true},
+    {"source": "/admin.html", "destination": "/administration.html", "permanent": true}
+  ],
   "rewrites": [
     {
       "source": "/api/:path*",
