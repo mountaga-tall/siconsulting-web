@@ -87,30 +87,35 @@ function populateContent() {
 }
 async function renderPageEditor() {
   const pageId=$("#pageEditorSelect")?.value || "home";
+  const language=$("#pageEditorLanguage")?.value || "fr";
   const schema=PAGE_EDITORS[pageId];
   const host=$("#pageFieldsList");
   if(!schema||!host)return;
   host.innerHTML='<p class="admin-muted">Chargement des textes…</p>';
   let defaults={};
-  try {
-    const response=await fetch(schema.path,{credentials:"same-origin",cache:"no-store"});
-    if(response.ok) {
-      const source=await response.text();
-      const page=new DOMParser().parseFromString(source,"text/html");
-      page.querySelectorAll("[data-cms-field]").forEach(element=>{
-        defaults[element.dataset.cmsField]=element.textContent.trim();
-      });
-    }
-  } catch(error) { console.warn("Could not load source page copy",error); }
-  if($("#pageEditorSelect")?.value!==pageId)return;
+  if(language==="fr") {
+    try {
+      const response=await fetch(schema.path,{credentials:"same-origin",cache:"no-store"});
+      if(response.ok) {
+        const source=await response.text();
+        const page=new DOMParser().parseFromString(source,"text/html");
+        page.querySelectorAll("[data-cms-field]").forEach(element=>{
+          defaults[element.dataset.cmsField]=element.textContent.trim();
+        });
+      }
+    } catch(error) { console.warn("Could not load source page copy",error); }
+  }
+  if($("#pageEditorSelect")?.value!==pageId || ($("#pageEditorLanguage")?.value || "fr")!==language)return;
   host.innerHTML=schema.fields.map(([key,label],index)=>
     '<div class="admin-page-field"><label for="pageCopy_'+index+'">'+escapeHtml(label)+'</label><textarea id="pageCopy_'+index+'" data-page-field="'+escapeHtml(key)+'" rows="3" maxlength="3000"></textarea></div>'
   ).join("");
+  const localeValues=state.content?.pageTranslations?.[language] || {};
   schema.fields.forEach(([key],index)=>{
     const field=$("#pageCopy_"+index);
-    if(field)field.value=state.content?.pages?.[key] ?? defaults[key] ?? "";
+    if(field)field.value=localeValues[key] ?? (language==="fr" ? (state.content?.pages?.[key] ?? defaults[key] ?? "") : "");
   });
 }
+
 async function loadDashboard() {
   await refreshState();
   $("#loginPanel").hidden=true;$("#dashboardPanel").hidden=false;$("#logoutButton").hidden=false;
@@ -127,7 +132,9 @@ function renderOverview() {
 function statusLabel(status) {return status==="new"?"Nouvelle":status==="in_progress"?"En cours":"Clôturée";}
 function resetNewsForm() {
   $("#newsId").value="";$("#newsTitle").value="";$("#newsDate").value="";
-  $("#newsSummary").value="";$("#newsImage").value="";$("#newsImageFile").value="";
+  $("#newsSummary").value="";
+  ["newsTitleEn","newsDateEn","newsSummaryEn","newsTitleDe","newsDateDe","newsSummaryDe"].forEach(id=>{const field=$("#"+id);if(field)field.value="";});
+  $("#newsImage").value="";$("#newsImageFile").value="";
   $("#newsPublished").checked=true;$("#newsFormHeading").textContent="Ajouter une actualité";
   setStatus("newsStatus","");
 }
@@ -206,16 +213,25 @@ $("#contentForm").addEventListener("submit",async event=>{
 });
 
 $("#pageEditorSelect").addEventListener("change",()=>{renderPageEditor();});
+$("#pageEditorLanguage").addEventListener("change",()=>{renderPageEditor();});
 $("#savePageFieldsButton").addEventListener("click",async()=>{
   if(!state.content)return;
+  const language=$("#pageEditorLanguage").value || "fr";
   const pages={...(state.content.pages||{})};
-  $("#pageFieldsList [data-page-field]").forEach(field=>{pages[field.dataset.pageField]=field.value.trim();});
-  const content={...state.content,pages};
+  const pageTranslations={...(state.content.pageTranslations||{})};
+  pageTranslations[language]={...(pageTranslations[language]||{})};
+  $("#pageFieldsList [data-page-field]").forEach(field=>{
+    const key=field.dataset.pageField;
+    const value=field.value.trim();
+    pageTranslations[language][key]=value;
+    if(language==="fr")pages[key]=value;
+  });
+  const content={...state.content,pages,pageTranslations};
   try {
     setStatus("pageEditorStatus","Enregistrement en cours…");
     await api("/api/admin/content",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({content})});
     state.content=content;
-    setStatus("pageEditorStatus","Les textes de cette page ont été enregistrés.");
+    setStatus("pageEditorStatus","Les textes de cette page ("+language.toUpperCase()+") ont été enregistrés.");
   } catch(error) {setStatus("pageEditorStatus",error.message,true);}
 });
 
@@ -240,8 +256,14 @@ $("#uploadNewsImageButton").addEventListener("click",async()=>{
 });
 $("#newsForm").addEventListener("submit",async event=>{
   event.preventDefault();
-  const item={id:$("#newsId").value||("news-"+crypto.randomUUID()),title:$("#newsTitle").value.trim(),date:$("#newsDate").value.trim(),summary:$("#newsSummary").value.trim(),image:$("#newsImage").value.trim(),published:$("#newsPublished").checked};
-  if(!item.title||!item.date||!item.summary){setStatus("newsStatus","Titre, date et résumé requis.",true);return;}
+  const fr={title:$("#newsTitle").value.trim(),date:$("#newsDate").value.trim(),summary:$("#newsSummary").value.trim()};
+  const translations={
+    fr,
+    en:{title:$("#newsTitleEn").value.trim(),date:$("#newsDateEn").value.trim(),summary:$("#newsSummaryEn").value.trim()},
+    de:{title:$("#newsTitleDe").value.trim(),date:$("#newsDateDe").value.trim(),summary:$("#newsSummaryDe").value.trim()}
+  };
+  const item={id:$("#newsId").value||("news-"+crypto.randomUUID()),title:fr.title,date:fr.date,summary:fr.summary,translations,image:$("#newsImage").value.trim(),published:$("#newsPublished").checked};
+  if(!item.title||!item.date||!item.summary){setStatus("newsStatus","Titre, date et résumé en français requis.",true);return;}
   const list=state.content.news||[],index=list.findIndex(x=>x.id===item.id);
   if(index>=0)list[index]=item;else list.unshift(item);
   try {await api("/api/admin/content",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:state.content})});renderNews();renderOverview();resetNewsForm();setStatus("dashboardStatus","Actualité enregistrée.");}
@@ -252,7 +274,14 @@ $("#newsList").addEventListener("click",async event=>{
   const id=edit?.dataset.editNews||toggle?.dataset.toggleNews||remove?.dataset.deleteNews;
   if(!id)return;
   const item=(state.content.news||[]).find(x=>x.id===id);if(!item)return;
-  if(edit){$("#newsId").value=item.id;$("#newsTitle").value=item.title;$("#newsDate").value=item.date;$("#newsSummary").value=item.summary;$("#newsImage").value=item.image;$("#newsPublished").checked=item.published;$("#newsFormHeading").textContent="Modifier une actualité";switchTab("news");window.scrollTo({top:0,behavior:"smooth"});return;}
+  if(edit){
+    const translations=item.translations||{};
+    const fr=translations.fr||item,en=translations.en||{},de=translations.de||{};
+    $("#newsId").value=item.id;$("#newsTitle").value=fr.title||item.title||"";$("#newsDate").value=fr.date||item.date||"";$("#newsSummary").value=fr.summary||item.summary||"";
+    $("#newsTitleEn").value=en.title||"";$("#newsDateEn").value=en.date||"";$("#newsSummaryEn").value=en.summary||"";
+    $("#newsTitleDe").value=de.title||"";$("#newsDateDe").value=de.date||"";$("#newsSummaryDe").value=de.summary||"";
+    $("#newsImage").value=item.image||"";$("#newsPublished").checked=item.published;$("#newsFormHeading").textContent="Modifier une actualité";switchTab("news");window.scrollTo({top:0,behavior:"smooth"});return;
+  }
   if(toggle)item.published=!item.published;
   if(remove){if(!confirm("Supprimer cette actualité de la liste publiée ?"))return;state.content.news=state.content.news.filter(x=>x.id!==id);}
   try {await api("/api/admin/content",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:state.content})});renderNews();renderOverview();}
