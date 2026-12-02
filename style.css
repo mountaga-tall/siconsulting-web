@@ -716,7 +716,7 @@ html[data-theme="light"] :where(.solution-card, .tech-card, .method-card, .tech-
     max-height: 560px;
   }
   .eyebrow {
-    font-size: .98rem;
+    font-size: 1.035rem;
   }
 }
 @media (max-width: 450px) {
@@ -754,7 +754,13 @@ html[data-theme="light"] :where(.solution-card, .tech-card, .method-card, .tech-
     flex-basis: 40px;
   }
   .eyebrow {
-    font-size: .9rem;
+    font-size: 1.035rem;
     letter-spacing: .08em;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header .brand-copy {
+    display: none;
   }
 }
