@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     $$('[data-i18n-aria-label]').forEach((element) => { const key = element.dataset.i18nAriaLabel; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('aria-label', dictionary[key]); });
     $$('[data-i18n-title]').forEach((element) => { const key = element.dataset.i18nTitle; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('title', dictionary[key]); });
-    $('[data-lang]').forEach((button) => {
+    $$('[data-lang]').forEach((button) => {
       const selected = button.dataset.lang === language;
       button.classList.toggle('active', selected);
       button.setAttribute('aria-pressed', String(selected));
@@ -169,6 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
     watchRevealItems(items);
   };
   scanWowRoot();
+  document.body.classList.add('reveal-ready');
   if ('MutationObserver' in window && revealObserver) {
     const wowMutationObserver = new MutationObserver((records) => {
       records.forEach((record) => record.addedNodes.forEach((node) => {

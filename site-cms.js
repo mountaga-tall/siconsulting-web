@@ -30,7 +30,7 @@
         if (key==="address" && settings.address) element.textContent=settings.address;
         if (key==="manufacturerAddress" && settings.manufacturerAddress) element.textContent=settings.manufacturerAddress;
       });
-      $("[data-site-whatsapp]").forEach(element=>{
+      $$("[data-site-whatsapp]").forEach(element=>{
         const whatsappNumber = settings.phoneInternational || "+49 176 621 76 721";
         if(whatsappNumber)element.href="https://wa.me/"+String(whatsappNumber).replace(/\D/g,"")+"?text="+encodeURIComponent("Bonjour SI Consulting, je souhaite obtenir des renseignements.");
       });
@@ -71,7 +71,7 @@
       }
       const pageCopy=data.pages||{};
       if(document.documentElement.lang==="fr") {
-        $("[data-cms-field]").forEach(element=>{
+        $$("[data-cms-field]").forEach(element=>{
           const value=pageCopy[element.dataset.cmsField];
           if(typeof value==="string" && value.trim())element.textContent=value;
         });

@@ -124,10 +124,18 @@ for (const [language, brand] of [["fr","HYDRAFFIN®"],["en","HYDRAFFIN®"],["de"
   assert.equal(translations[language].waterTitle, brand, language + ": water brand spelling must be HYDRAFFIN®");
 }
 assert.ok(script.includes("products:'navProducts'") && script.includes("incinerator:'navIncinerator'"), "Current-page navigation labels must use the seven new page identities");
-assert.ok(script.includes("$('[data-lang]')"), "Language controls must update all three language buttons");
+assert.ok(script.includes("$$('[data-lang]').forEach"), "All language buttons must be updated as a collection");
+assert.ok(!script.includes("    $('[data-lang]').forEach"), "A single querySelector must never be used as a collection");
+assert.ok(script.indexOf("scanWowRoot();") < script.indexOf("classList.add('reveal-ready')"), "Reveal mode must only start after reveal initialization");
 assert.ok(script.includes("store.get('si-language')"), "Selected language must be restored on subsequent visits");
 assert.ok(css.includes(".site-header .language-switcher .language-flag"), "SVG language flags must have explicit responsive styling");
 for (const selector of ["$('[data-i18n-alt]')","$('[data-i18n-placeholder]')","$('[data-i18n-aria-label]')","$('[data-i18n-title]')"]) assert.ok(script.includes(selector), "All matching translated attributes must be updated: " + selector);
+const cmsSource = readFileSync("site-cms.js","utf8");
+assert.ok(cmsSource.includes('      $$("[data-site-whatsapp]").forEach'), "CMS must update all WhatsApp links");
+assert.ok(!cmsSource.includes('      $("[data-site-whatsapp]").forEach'), "CMS must not use one selector as a collection");
+assert.ok(cmsSource.includes('        $$("[data-cms-field]").forEach'), "CMS must update all page editor fields");
+assert.ok(!cmsSource.includes('        $("[data-cms-field]").forEach'), "CMS must not use one selector as a collection");
+assert.ok(css.includes(".reveal-ready .reveal"), "Page content must remain visible until reveal initialization succeeds");
 assert.ok(script.includes("placeholderDatasheetMessage"), "Datasheet placeholder must respect the selected language");
 assert.ok(script.includes("window.innerWidth > 1280"), "Menu must remain collapsed at tablet and compact-desktop widths");
 
