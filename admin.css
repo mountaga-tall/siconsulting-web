@@ -59,6 +59,9 @@
 .admin-form-grid>div{min-width:0}
 .admin-form-grid .wide{grid-column:1/-1}
 .admin-card hr{border:0;border-top:1px solid rgba(255,255,255,.1);margin:28px 0 22px}
+.admin-news-translation{margin:16px 0;padding:16px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.025)}
+.admin-news-translation .eyebrow{display:block;margin-bottom:10px;color:#e9bc62}
+.admin-news-translation textarea{min-height:92px;resize:vertical;line-height:1.6}
 .admin-form-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px}
 .admin-stat-grid{margin-bottom:18px}
 .admin-muted{font-size:.76rem;color:#7f8da2;line-height:1.6}
