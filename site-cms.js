@@ -8,19 +8,73 @@
     if (image.startsWith("media/public/")) return "/api/media?pathname="+encodeURIComponent(image);
     return "";
   }
-  function renderNews(container, items) {
+  let loadedContent = null;
+  function renderNews(container, items, language) {
     if (!container) return;
     container.innerHTML = items.slice(0,6).map(item => {
+      const localized=item.translations?.[language]||{};
+      const french=item.translations?.fr||{};
+      const title=localized.title||french.title||item.title||"";
+      const date=localized.date||french.date||item.date||"";
+      const summary=localized.summary||french.summary||item.summary||"";
       const image=normalizeImage(item.image);
       return '<article class="cms-news-card">'+(image?'<div class="cms-news-image"><img src="'+escapeHtml(image)+'" alt="" loading="lazy"></div>':'')+
-        '<div class="cms-news-copy"><span class="eyebrow">'+escapeHtml(item.date)+'</span><h3>'+escapeHtml(item.title)+'</h3><p>'+escapeHtml(item.summary)+'</p></div></article>';
+        '<div class="cms-news-copy"><span class="eyebrow">'+escapeHtml(date)+'</span><h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(summary)+'</p></div></article>';
     }).join("");
   }
+  function applyLocalizedContent(language) {
+    if(!loadedContent)return;
+    const activeLanguage=["fr","en","de"].includes(language)?language:"fr";
+    const data=loadedContent,products=data.products||{};
+    if(activeLanguage==="fr") {
+      $$("[data-site-home]").forEach(element=>{
+        const value=data.home?.[element.dataset.siteHome];
+        if(typeof value==="string" && value.trim()) {
+          if(element.matches("h1[data-site-home='headline']")) {
+            const spans=element.querySelectorAll(":scope > span[data-i18n]");
+            const match=value.match(/^(.+?[.!?])\\s+(.+)$/) || value.match(/^(Des solutions de charbon actif)\\s+(pour les mines et l’industrie en Afrique de l’Ouest)$/i);
+            if(spans.length>=2 && match) {spans[0].textContent=match[1];spans[1].textContent=match[2];}
+            else element.textContent=value;
+          } else element.textContent=value;
+        }
+      });
+      const summaries={
+        carbonSummary:products.carbon?.publicSummary,
+        waterSummary:products.water?.publicSummary,
+        airSummary:products.air?.publicSummary,
+        foodSummary:products.food?.publicSummary
+      };
+      $$("[data-site-content]").forEach(element=>{
+        const value=summaries[element.dataset.siteContent];
+        if(typeof value==="string" && value.trim())element.textContent=value;
+      });
+      const event=(Array.isArray(data.news)?data.news:[]).find(item=>item.id==="sirexe-2026");
+      if(event)$$("[data-site-event]").forEach(element=>{
+        const key=element.dataset.siteEvent;
+        if(key==="title")element.textContent=event.title;
+        else if(key==="date")element.textContent=event.date;
+        else if(key==="summary")element.textContent=event.summary;
+        else if(key==="image"){const image=normalizeImage(event.image);if(image)element.src=image;}
+      });
+    }
+    const pageCopy=data.pages||{};
+    const translatedCopy=data.pageTranslations?.[activeLanguage]||{};
+    $$("[data-cms-field]").forEach(element=>{
+      const key=element.dataset.cmsField;
+      const value=translatedCopy[key] || (activeLanguage==="fr" ? pageCopy[key] : "");
+      if(typeof value==="string" && value.trim())element.textContent=value;
+    });
+    const news=(Array.isArray(data.news)?data.news:[]).filter(item=>item.id!=="sirexe-2026");
+    renderNews($("#cmsNewsList"),news,activeLanguage);
+    const count=$("#cmsNewsCount");if(count)count.textContent=String(news.length);
+  }
+  window.SI_CMS_UPDATE_LANGUAGE = applyLocalizedContent;
   async function init() {
     try {
       const response=await fetch("/api/site-content",{headers:{"Accept":"application/json"},cache:"no-store"});
       if (!response.ok) return;
-      const data=await response.json(), settings=data.settings||{}, images=settings.images||{}, products=data.products||{};
+      const data=await response.json(), settings=data.settings||{}, images=settings.images||{};
+      loadedContent=data;
       $$("[data-site-contact]").forEach(element=>{
         const key=element.dataset.siteContact;
         if (key==="email" && settings.email) {element.textContent=settings.email;if(element.tagName==="A")element.href="mailto:"+settings.email;}
@@ -38,47 +92,7 @@
         const image=normalizeImage(images[element.dataset.siteImage]);
         if(image)element.src=image;
       });
-      if(document.documentElement.lang==="fr") {
-        $$("[data-site-home]").forEach(element=>{
-          const value=data.home?.[element.dataset.siteHome];
-          if(typeof value==="string" && value.trim()) {
-            if(element.matches("h1[data-site-home='headline']")) {
-              const spans=element.querySelectorAll(":scope > span[data-i18n]");
-              const match=value.match(/^(.+?[.!?])\\s+(.+)$/) || value.match(/^(Des solutions de charbon actif)\\s+(pour les mines et l’industrie en Afrique de l’Ouest)$/i);
-              if(spans.length>=2 && match) {spans[0].textContent=match[1];spans[1].textContent=match[2];}
-              else element.textContent=value;
-            } else element.textContent=value;
-          }
-        });
-        const summaries={
-          carbonSummary:products.carbon?.publicSummary,
-          waterSummary:products.water?.publicSummary,
-          airSummary:products.air?.publicSummary,
-          foodSummary:products.food?.publicSummary
-        };
-        $$("[data-site-content]").forEach(element=>{
-          const value=summaries[element.dataset.siteContent];
-          if(typeof value==="string" && value.trim())element.textContent=value;
-        });
-        const event=(Array.isArray(data.news)?data.news:[]).find(item=>item.id==="sirexe-2026");
-        if(event)$$("[data-site-event]").forEach(element=>{
-          const key=element.dataset.siteEvent;
-          if(key==="title")element.textContent=event.title;
-          else if(key==="date")element.textContent=event.date;
-          else if(key==="summary")element.textContent=event.summary;
-          else if(key==="image"){const image=normalizeImage(event.image);if(image)element.src=image;}
-        });
-      }
-      const pageCopy=data.pages||{};
-      if(document.documentElement.lang==="fr") {
-        $$("[data-cms-field]").forEach(element=>{
-          const value=pageCopy[element.dataset.cmsField];
-          if(typeof value==="string" && value.trim())element.textContent=value;
-        });
-      }
-      const news=(Array.isArray(data.news)?data.news:[]).filter(item=>item.id!=="sirexe-2026");
-      renderNews($("#cmsNewsList"),news);
-      const count=$("#cmsNewsCount");if(count)count.textContent=String(news.length);
+      applyLocalizedContent(document.documentElement.lang || "fr");
     } catch(error) {console.warn("Dynamic site content unavailable",error);}
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
