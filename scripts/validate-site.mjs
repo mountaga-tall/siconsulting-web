@@ -33,6 +33,11 @@ for (const legacy of ["solutions.html","fiches-techniques.html","expertise.html"
 }
 
 const htmlByPage = new Map(pages.map(path => [path, readFileSync(path, "utf8")]));
+for (const path of readdirSync(".").filter((name) => name.endsWith(".html"))) {
+  const html = readFileSync(path, "utf8");
+  const bodyTag = html.match(/<body\\b[^>]*>/i)?.[0] || "";
+  assert.ok(bodyTag && !bodyTag.slice(5, -1).includes("<"), path + ": malformed body opening tag; close <body> before page content");
+}
 const css = readFileSync("style.css", "utf8");
 const script = readFileSync("script.js", "utf8");
 const translationsSource = readFileSync("translations.js", "utf8");
