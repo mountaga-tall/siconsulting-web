@@ -143,6 +143,8 @@ assert.ok(cmsSource.includes('$$("[data-cms-field]").forEach'), "CMS must update
 assert.ok(!cmsSource.includes('        $("[data-cms-field]").forEach'), "CMS must not use one selector as a collection");
 assert.ok(cmsSource.includes("window.SI_CMS_UPDATE_LANGUAGE = applyLocalizedContent"), "CMS must expose a language refresh hook");
 assert.ok(cmsSource.includes("item.translations?.[language]"), "Dynamic news must select the active language");
+assert.ok(cmsSource.includes("event.translations?.[activeLanguage]"), "Featured SIREXE event must select the active language");
+assert.ok(cmsSource.includes('$$("[data-site-event]").forEach'), "Featured SIREXE event fields must be updated");
 assert.ok(cmsSource.includes("data.pageTranslations?.[activeLanguage]"), "CMS page copy must support all locales");
 const adminContentSource = readFileSync("backend/admin/content.js","utf8");
 const publicContentSource = readFileSync("backend/site-content.js","utf8");
