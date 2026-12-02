@@ -22,35 +22,22 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
-      - name: Install dependencies
-        run: npm install
+      - name: Install locked dependencies
+        run: npm ci
       - name: Inventory dependency advisories
         run: |
-          npm audit --json > npm-audit.json || true
+          npm audit --json > "$RUNNER_TEMP/npm-audit.json" || true
           node --input-type=module -e '
             import fs from "node:fs";
-            const report = JSON.parse(fs.readFileSync("npm-audit.json", "utf8"));
+            const report = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/npm-audit.json", "utf8"));
             console.log("npm audit summary:", JSON.stringify(report.metadata?.vulnerabilities || {}));
-            console.log("Resolved dependency tree:");
-            for (const name of ["@vercel/blob","@vercel/oidc","@vercel/cli-config","zod"]) {
-              try {
-                const { stdout } = await import("node:child_process").then(({execSync}) => ({stdout:execSync("npm ls " + name + " --all --json",{encoding:"utf8",stdio:["ignore","pipe","ignore"]})}));
-                console.log("DEPENDENCY TREE:", name, stdout);
-              } catch (error) {
-                console.log("DEPENDENCY TREE:", name, error.stdout || error.message);
-              }
-            }
             for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
-              console.log("DEPENDENCY ADVISORY:", JSON.stringify({name, severity:item.severity, range:item.range, via:item.via, effects:item.effects, fixAvailable:item.fixAvailable}));
+              console.log("DEPENDENCY ADVISORY:", JSON.stringify({
+                name, severity: item.severity, range: item.range,
+                effects: item.effects, fixAvailable: item.fixAvailable
+              }));
             }
           '
-      - name: Check JavaScript syntax
-        run: |
-          node --check script.js
-          node --check admin.js
-          node --check site-cms.js
-          node --check translations.js
-          node --check service-worker.js
-          find api backend -name '*.js' -print0 | xargs -0 -n1 node --check
-      - name: Validate pages, assets and security routes
-        run: node scripts/validate-site.mjs
+      - name: Enforce dependency security policy
+        run: npm audit --audit-level=high
+      - name: Check JavaScript and site int¶»§q«^
