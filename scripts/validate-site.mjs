@@ -75,6 +75,10 @@ for (const [page, html] of htmlByPage) {
   assert.match(html, /data-page=/, page + ": missing page identifier");
   assert.match(html, /<meta name="description"/, page + ": missing meta description");
   assert.match(html, /<title>/, page + ": missing title");
+  const mainContent = html.match(/<main\\b[\\s\\S]*?<\\/main>/i)?.[0] || "";
+  const mainText = mainContent.replace(/<script\\b[\\s\\S]*?<\\/script>/gi," ").replace(/<style\\b[\\s\\S]*?<\\/style>/gi," ").replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/g," ").replace(/\\s+/g," ").trim();
+  assert.ok(mainText.length > 500, page + ": main page content appears empty or incomplete");
+  assert.match(mainContent, /<h1\\b/i, page + ": main page heading is missing");
   for (const language of languages) assert.ok(html.includes('data-lang="' + language + '"'), page + ": missing " + language + " language control");
   const switcherStart = html.indexOf('<div class="language-switcher"');
   const switcherEnd = html.indexOf('</div>', switcherStart);
