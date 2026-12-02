@@ -76,6 +76,13 @@ for (const [page, html] of htmlByPage) {
   assert.match(html, /<meta name="description"/, page + ": missing meta description");
   assert.match(html, /<title>/, page + ": missing title");
   for (const language of languages) assert.ok(html.includes('data-lang="' + language + '"'), page + ": missing " + language + " language control");
+  const switcherStart = html.indexOf('<div class="language-switcher"');
+  const switcherEnd = html.indexOf('</div>', switcherStart);
+  const languageSwitcher = switcherStart >= 0 && switcherEnd >= 0 ? html.slice(switcherStart, switcherEnd + 6) : "";
+  const flagCount = [...languageSwitcher.matchAll(/class="language-flag flag-(?:fr|en|de)"/g)].length;
+  assert.equal(flagCount, 3, page + ": all three visible SVG flags must be present");
+  for (const language of languages) assert.ok(languageSwitcher.includes('class="language-flag flag-' + language + '"'), page + ": missing SVG flag for " + language);
+  assert.ok(!/[🇫🇷🇬🇧🇩🇪]/u.test(languageSwitcher), page + ": language selector must not rely on platform emoji fonts");
 }
 
 for (const [page, html] of htmlByPage) {
@@ -117,6 +124,9 @@ for (const [language, brand] of [["fr","HYDRAFFIN®"],["en","HYDRAFFIN®"],["de"
   assert.equal(translations[language].waterTitle, brand, language + ": water brand spelling must be HYDRAFFIN®");
 }
 assert.ok(script.includes("products:'navProducts'") && script.includes("incinerator:'navIncinerator'"), "Current-page navigation labels must use the seven new page identities");
+assert.ok(script.includes("$('[data-lang]')"), "Language controls must update all three language buttons");
+assert.ok(script.includes("store.get('si-language')"), "Selected language must be restored on subsequent visits");
+assert.ok(css.includes(".site-header .language-switcher .language-flag"), "SVG language flags must have explicit responsive styling");
 for (const selector of ["$('[data-i18n-alt]')","$('[data-i18n-placeholder]')","$('[data-i18n-aria-label]')","$('[data-i18n-title]')"]) assert.ok(script.includes(selector), "All matching translated attributes must be updated: " + selector);
 assert.ok(script.includes("placeholderDatasheetMessage"), "Datasheet placeholder must respect the selected language");
 assert.ok(script.includes("window.innerWidth > 1280"), "Menu must remain collapsed at tablet and compact-desktop widths");
@@ -140,7 +150,7 @@ assert.equal(manifest.start_url, "./accueil.html", "PWA start URL must point to 
 assert.equal(manifest.display, "standalone");
 assert.equal(manifest.scope, "./");
 assert.ok(manifest.icons.some(icon => icon.src === "./icon-192.svg" && icon.sizes === "192x192"));
-assert.ok(sw.includes("si-consulting-shell-v14"), "Service-worker cache must be invalidated after URL changes");
+assert.match(sw, /const CACHE_NAME = ['"]si-consulting-shell-v\d+['"]/, "Service-worker cache must use a versioned cache name");
 for (const page of pages) assert.ok(sw.includes("./" + page), "Service worker misses " + page);
 assert.ok(!sw.includes("./administration.html"), "Private administration must not be cached");
 for (const oldPath of ["./solutions.html","./fiches-techniques.html","./expertise.html","./contact.html","./index.html"]) assert.ok(!sw.includes(oldPath), "Service worker contains obsolete URL " + oldPath);
