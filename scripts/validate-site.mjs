@@ -141,6 +141,14 @@ assert.ok(cmsSource.includes('      $$("[data-site-whatsapp]").forEach'), "CMS m
 assert.ok(!cmsSource.includes('      $("[data-site-whatsapp]").forEach'), "CMS must not use one selector as a collection");
 assert.ok(cmsSource.includes('        $$("[data-cms-field]").forEach'), "CMS must update all page editor fields");
 assert.ok(!cmsSource.includes('        $("[data-cms-field]").forEach'), "CMS must not use one selector as a collection");
+assert.ok(cmsSource.includes("window.SI_CMS_UPDATE_LANGUAGE = applyLocalizedContent"), "CMS must expose a language refresh hook");
+assert.ok(cmsSource.includes("item.translations?.[language]"), "Dynamic news must select the active language");
+assert.ok(cmsSource.includes("data.pageTranslations?.[activeLanguage]"), "CMS page copy must support all locales");
+const adminContentSource = readFileSync("backend/admin/content.js","utf8");
+const publicContentSource = readFileSync("backend/site-content.js","utf8");
+assert.ok(adminContentSource.includes("safePageTranslations"), "CMS API must validate translated page fields");
+assert.ok(adminContentSource.includes("translations[language]"), "CMS API must validate translated news fields");
+assert.ok(publicContentSource.includes("pageTranslations:content.pageTranslations || {}"), "Public CMS API must expose translated page content");
 assert.ok(css.includes(".reveal-ready .reveal"), "Page content must remain visible until reveal initialization succeeds");
 assert.ok(script.includes("placeholderDatasheetMessage"), "Datasheet placeholder must respect the selected language");
 assert.ok(script.includes("window.innerWidth > 1280"), "Menu must remain collapsed at tablet and compact-desktop widths");
