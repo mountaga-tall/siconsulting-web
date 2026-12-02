@@ -86,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateMenuControl($('#menuToggle')?.getAttribute('aria-expanded') === 'true');
     if (persist) store.set('si-language', language);
     refreshIcons();
+    if (typeof window.SI_CMS_UPDATE_LANGUAGE === 'function') window.SI_CMS_UPDATE_LANGUAGE(language);
   };
   $$('[data-lang]').forEach((button) => button.addEventListener('click', () => applyLanguage(button.dataset.lang)));
 
