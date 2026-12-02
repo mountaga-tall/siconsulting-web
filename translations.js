@@ -1,5 +1,8 @@
 window.SI_TRANSLATIONS = {
 fr: {
+  expertiseManufacturerEyebrow:"FABRICANT ALLEMAND",
+  expertiseManufacturerTitle:"Donau Carbon GmbH",
+  expertiseManufacturerText:"Donau Carbon GmbH est le fabricant et fournisseur allemand des gammes de charbon actif présentées ici. SI Consulting SARL accompagne commercialement ces solutions dans sa zone d’intervention en Afrique de l’Ouest. Les deux sociétés sont des entités juridiquement distinctes.",
   mainNavigation:"Navigation principale",navProducts:"Produits",navIncinerator:"Incinérateur",navEnterprise:"Entreprise",navDocumentation:"Documentation",navAdministration:"Administration",navCoordinates:"Coordonnées",
 titleProducts:"Produits | SI Consulting SARL",descProducts:"Découvrez les familles de charbons actifs et les solutions de traitement proposées par SI Consulting.",
 titleIncinerator:"Incinérateur sur demande | SI Consulting SARL",descIncinerator:"Étude au cas par cas d’une solution de traitement du charbon actif usagé, sur demande.",
@@ -164,6 +167,9 @@ placeholderDesiredDate:"Ex. Dès que possible / T2 2027",placeholderDatasheetMes
   themeLight:"Activer le thème clair",themeDark:"Activer le thème sombre",menuOpen:"Ouvrir le menu",menuClose:"Fermer le menu",installReady:"Application prête à être installée.",installFail:"L’installation n’est pas disponible sur ce navigateur.",whatsappOpening:"Ouverture de WhatsApp avec votre demande…",emailOpening:"Ouverture de votre messagerie…",formError:"Vérifiez les informations obligatoires du formulaire.",offline:"Vous êtes hors connexion. Les pages déjà consultées restent disponibles.",backTop:"Retour en haut"
 },
 en: {
+  expertiseManufacturerEyebrow:"GERMAN MANUFACTURER",
+  expertiseManufacturerTitle:"Donau Carbon GmbH",
+  expertiseManufacturerText:"Donau Carbon GmbH is the German manufacturer and supplier of the activated carbon ranges presented here. SI Consulting SARL provides commercial support for these solutions within its West African territory. The two companies are legally separate entities.",
   mainNavigation:"Main navigation",navProducts:"Products",navIncinerator:"Incinerator",navEnterprise:"Company",navDocumentation:"Documentation",navAdministration:"Administration",navCoordinates:"Contact",
 titleProducts:"Products | SI Consulting SARL",descProducts:"Explore activated carbon product families and treatment solutions offered by SI Consulting.",
 titleIncinerator:"Incinerator on request | SI Consulting SARL",descIncinerator:"Case-by-case assessment of a solution for spent activated carbon treatment, upon request.",
@@ -328,6 +334,9 @@ placeholderDesiredDate:"e.g. As soon as possible / Q2 2027",placeholderDatasheet
   themeLight:"Switch to light theme",themeDark:"Switch to dark theme",menuOpen:"Open menu",menuClose:"Close menu",installReady:"App is ready to install.",installFail:"Installation is not available in this browser.",whatsappOpening:"Opening WhatsApp with your enquiry…",emailOpening:"Opening your email application…",formError:"Please check the required form fields.",offline:"You are offline. Pages you have already visited remain available.",backTop:"Back to top"
 },
 de: {
+  expertiseManufacturerEyebrow:"DEUTSCHER HERSTELLER",
+  expertiseManufacturerTitle:"Donau Carbon GmbH",
+  expertiseManufacturerText:"Donau Carbon GmbH ist der deutsche Hersteller und Lieferant der hier vorgestellten Aktivkohleprodukte. SI Consulting SARL unterstützt diese Lösungen kaufmännisch in ihrem Vertriebsgebiet in Westafrika. Die beiden Unternehmen sind rechtlich eigenständige Gesellschaften.",
   mainNavigation:"Hauptnavigation",navProducts:"Produkte",navIncinerator:"Verbrennungsanlage",navEnterprise:"Unternehmen",navDocumentation:"Dokumentation",navAdministration:"Administration",navCoordinates:"Kontakt",
 titleProducts:"Produkte | SI Consulting SARL",descProducts:"Entdecken Sie Aktivkohle-Produktgruppen und Behandlungslösungen von SI Consulting.",
 titleIncinerator:"Verbrennungsanlage auf Anfrage | SI Consulting SARL",descIncinerator:"Individuelle Prüfung einer Lösung zur Behandlung gebrauchter Aktivkohle auf Anfrage.",
