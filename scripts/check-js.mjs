@@ -1,5 +1,5 @@
 import { readdirSync } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const ignoredDirectories = new Set([".git", "node_modules", ".vercel", "coverage", "dist"]);
@@ -9,9 +9,7 @@ function collectJavaScriptFiles(directory) {
   const files = [];
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     if (entry.isDirectory()) {
-      if (!ignoredDirectories.has(entry.name)) {
-        files.push(...collectJavaScriptFiles(join(directory, entry.name)));
-      }
+      if (!ignoredDirectories.has(entry.name)) files.push(...collectJavaScriptFiles(join(directory, entry.name)));
       continue;
     }
     const extension = entry.name.slice(entry.name.lastIndexOf("."));
@@ -30,4 +28,4 @@ for (const file of files) {
   }
 }
 if (failed) process.exitCode = 1;
-else console.log(`JavaScript syntax OK: ${files.map((file) => relative(".", file).split(sep).join("/")).length} files checked.`);
+else console.log(`JavaScript syntax OK: ${files.length} files checked.`);

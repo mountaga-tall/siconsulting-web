@@ -40,4 +40,5 @@ jobs:
           '
       - name: Enforce dependency security policy
         run: npm audit --audit-level=high
-      - name: Check JavaScript and site int¶»§q«^
+      - name: Check JavaScript and site integrity
+        run: npm run check
