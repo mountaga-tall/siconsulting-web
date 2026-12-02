@@ -174,6 +174,8 @@ assert.ok(leadSource.includes("assertSameOrigin(req)"), "Public leads route must
 assert.ok(readFileSync("backend/lead-attachment.js","utf8").includes("Nom de fichier invalide"), "Malformed upload filenames must be rejected");
 assert.ok(readFileSync("backend/auth/login.js","utf8").includes("assertSameOrigin(req)"), "Admin login must enforce same-origin requests");
 
+assert.ok(css.includes(".reveal-ready .reveal{opacity:1;transform:none"), "Page content must remain visible even if the reveal observer fails");
+assert.ok(!css.includes(".reveal-ready .reveal{opacity:0"), "Reveal animations must never hide the page content");
 const manifest = JSON.parse(readFileSync("manifest.webmanifest","utf8"));
 assert.equal(manifest.start_url, "./accueil.html", "PWA start URL must point to the new home page");
 assert.equal(manifest.display, "standalone");
