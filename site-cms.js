@@ -48,12 +48,17 @@
         const value=summaries[element.dataset.siteContent];
         if(typeof value==="string" && value.trim())element.textContent=value;
       });
-      const event=(Array.isArray(data.news)?data.news:[]).find(item=>item.id==="sirexe-2026");
-      if(event)$$("[data-site-event]").forEach(element=>{
+
+    }
+    const event=(Array.isArray(data.news)?data.news:[]).find(item=>item.id==="sirexe-2026");
+    if(event) {
+      const localized=event.translations?.[activeLanguage]||{};
+      const french=event.translations?.fr||{};
+      $$("[data-site-event]").forEach(element=>{
         const key=element.dataset.siteEvent;
-        if(key==="title")element.textContent=event.title;
-        else if(key==="date")element.textContent=event.date;
-        else if(key==="summary")element.textContent=event.summary;
+        if(key==="title")element.textContent=localized.title||french.title||event.title;
+        else if(key==="date")element.textContent=localized.date||french.date||event.date;
+        else if(key==="summary")element.textContent=localized.summary||french.summary||event.summary;
         else if(key==="image"){const image=normalizeImage(event.image);if(image)element.src=image;}
       });
     }
