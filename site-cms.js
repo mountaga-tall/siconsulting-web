@@ -56,9 +56,9 @@
       const french=event.translations?.fr||{};
       $$("[data-site-event]").forEach(element=>{
         const key=element.dataset.siteEvent;
-        if(key==="title")element.textContent=localized.title||french.title||event.title;
-        else if(key==="date")element.textContent=localized.date||french.date||event.date;
-        else if(key==="summary")element.textContent=localized.summary||french.summary||event.summary;
+        if(key==="title") {const value=localized.title||(activeLanguage==="fr"?(french.title||event.title):"");if(value)element.textContent=value;}
+        else if(key==="date") {const value=localized.date||(activeLanguage==="fr"?(french.date||event.date):"");if(value)element.textContent=value;}
+        else if(key==="summary") {const value=localized.summary||(activeLanguage==="fr"?(french.summary||event.summary):"");if(value)element.textContent=value;}
         else if(key==="image"){const image=normalizeImage(event.image);if(image)element.src=image;}
       });
     }
