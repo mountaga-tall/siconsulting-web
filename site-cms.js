@@ -20,7 +20,8 @@
       const date=localized.date||(featured?dictionary.newsEventDate:"");
       const summary=localized.summary||(featured?dictionary.homeNewsEventText:"");
       const image=normalizeImage(item.image);
-      if(!title&&!date&&!summary)return "";\n      return '<article class="cms-news-card">'+(image?'<div class="cms-news-image"><img src="'+escapeHtml(image)+'" alt="" loading="lazy"></div>':'')+
+      if(!title&&!date&&!summary)return "";
+      return '<article class="cms-news-card">'+(image?'<div class="cms-news-image"><img src="'+escapeHtml(image)+'" alt="" loading="lazy"></div>':'')+
         '<div class="cms-news-copy"><span class="eyebrow">'+escapeHtml(date)+'</span><h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(summary)+'</p></div></article>';
     }).join("");
   }
