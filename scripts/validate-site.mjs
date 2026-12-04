@@ -52,10 +52,12 @@ for (const language of languages) assert.ok(translations[language], "Missing lan
 for (const [page, html] of htmlByPage) {
   assert.match(html, /^<!doctype html>/i, page + ": missing doctype");
   assert.match(html, /<\/body>\s*<\/html>\s*$/i, page + ": document is not closed");
-  for (const required of ['id="main-content"','href="manifest.webmanifest"','href="icon-192.svg"','src="icon-192.svg"','src="translations.js"','src="script.js"','data-lang="fr"','id="themeToggle"','id="menuToggle"']) {
+  for (const required of ['id="main-content"','href="manifest.webmanifest"','href="icon-192.svg"','src="icon-192.svg"','data-lang="fr"','id="themeToggle"','id="menuToggle"']) {
     assert.ok(html.includes(required), page + ": missing " + required);
   }
   const scriptSources = [...html.matchAll(/<script\b[^>]*src="([^"]+)"[^>]*>/gi)].map(match => match[1]);
+  assert.ok(scriptSources.some(source => /^translations\.js(?:\?v=\d+)?$/.test(source)), page + ": missing translations.js");
+  assert.ok(scriptSources.some(source => /^script\.js(?:\?v=\d+)?$/.test(source)), page + ": missing script.js");
   assert.equal(scriptSources.length, new Set(scriptSources).size, page + ": duplicate script includes");
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids.length, new Set(ids).size, page + ": duplicate IDs");
