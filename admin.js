@@ -37,7 +37,7 @@ const PAGE_EDITORS = {
     ["news.contact.title","Titre — contact"]
   ]},
   coordinates: {path:"coordonnees.html",fields:[
-    ["contact.hero.lead","Introduction de la page"],["contact.aside.title","Titre du bloc contact"],["contact.aside.lead","Texte du bloc contact"],
+    ["contact.hero.lead","Introduction de la page"],["contact.asipt.title","Titre du bloc contact"],["contact.aside.lead","Texte du bloc contact"],
     ["contact.form.title","Titre du formulaire"],["contact.form.lead","Introduction du formulaire"]
   ]}
 };
@@ -133,7 +133,7 @@ function statusLabel(status) {return status==="new"?"Nouvelle":status==="in_prog
 function resetNewsForm() {
   $("#newsId").value="";$("#newsTitle").value="";$("#newsDate").value="";
   $("#newsSummary").value="";
-  ["newsTitleEn","newsDateEn","newsSummaryEn","newsTitleDe","newsDateDe","newsSummaryDe"].forEach(id=>{const field=$("#"+id);if(field)field.value="";});
+  ["newsTitleEn","newsDateEn","newsSummaryEn","newsTitlePt","newsDatePt","newsSummaryPt"].forEach(id=>{const field=$("#"+id);if(field)field.value="";});
   $("#newsImage").value="";$("#newsImageFile").value="";
   $("#newsPublished").checked=true;$("#newsFormHeading").textContent="Ajouter une actualité";
   setStatus("newsStatus","");
@@ -260,7 +260,7 @@ $("#newsForm").addEventListener("submit",async event=>{
   const translations={
     fr,
     en:{title:$("#newsTitleEn").value.trim(),date:$("#newsDateEn").value.trim(),summary:$("#newsSummaryEn").value.trim()},
-    de:{title:$("#newsTitleDe").value.trim(),date:$("#newsDateDe").value.trim(),summary:$("#newsSummaryDe").value.trim()}
+    pt:{title:$("#newsTitlePt").value.trim(),date:$("#newsDatePt").value.trim(),summary:$("#newsSummaryPt").value.trim()}
   };
   const item={id:$("#newsId").value||("news-"+crypto.randomUUID()),title:fr.title,date:fr.date,summary:fr.summary,translations,image:$("#newsImage").value.trim(),published:$("#newsPublished").checked};
   if(!item.title||!item.date||!item.summary){setStatus("newsStatus","Titre, date et résumé en français requis.",true);return;}
@@ -276,10 +276,10 @@ $("#newsList").addEventListener("click",async event=>{
   const item=(state.content.news||[]).find(x=>x.id===id);if(!item)return;
   if(edit){
     const translations=item.translations||{};
-    const fr=translations.fr||item,en=translations.en||{},de=translations.de||{};
+    const fr=translations.fr||item,en=translations.en||{},pt=translations.pt||{};
     $("#newsId").value=item.id;$("#newsTitle").value=fr.title||item.title||"";$("#newsDate").value=fr.date||item.date||"";$("#newsSummary").value=fr.summary||item.summary||"";
     $("#newsTitleEn").value=en.title||"";$("#newsDateEn").value=en.date||"";$("#newsSummaryEn").value=en.summary||"";
-    $("#newsTitleDe").value=de.title||"";$("#newsDateDe").value=de.date||"";$("#newsSummaryDe").value=de.summary||"";
+    $("#newsTitlePt").value=pt.title||"";$("#newsDatePt").value=pt.date||"";$("#newsSummaryPt").value=pt.summary||"";
     $("#newsImage").value=item.image||"";$("#newsPublished").checked=item.published;$("#newsFormHeading").textContent="Modifier une actualité";switchTab("news");window.scrollTo({top:0,behavior:"smooth"});return;
   }
   if(toggle)item.published=!item.published;
