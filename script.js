@@ -10,10 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.classList.add('js-enabled');
   const languageFromBrowser = () => {
     const browserLanguage = (navigator.language || 'fr').slice(0, 2).toLowerCase();
-    return browserLanguage === 'en' ? 'en' : 'fr';
+    return ['en', 'pt'].includes(browserLanguage) ? browserLanguage : 'fr';
   };
   const savedLanguage = store.get('si-language');
-  let currentLanguage = ['fr', 'en'].includes(savedLanguage) ? savedLanguage : languageFromBrowser();
+  let currentLanguage = ['fr', 'en', 'pt'].includes(savedLanguage) ? savedLanguage : languageFromBrowser();
   const refreshIcons = () => {
     if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
   };
