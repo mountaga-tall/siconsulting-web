@@ -86,9 +86,19 @@ document.addEventListener('DOMContentLoaded', () => {
     updateMenuControl($('#menuToggle')?.getAttribute('aria-expanded') === 'true');
     if (persist) store.set('si-language', language);
     refreshIcons();
-    if (typeof window.SI_CMS_UPDATE_LANGUAGE === 'function') window.SI_CMS_UPDATE_LANGUAGE(language);
+    if (typeof window.SI_CMS_UPDATE_LANGUAGE === 'function') { try { window.SI_CMS_UPDATE_LANGUAGE(language); } catch (error) { console.warn('CMS language refresh failed:', error); } }
   };
-  $$('[data-lang]').forEach((button) => button.addEventListener('click', () => applyLanguage(button.dataset.lang)));
+  // Delegated capture handler: remains reliable even when CMS or UI layers are re-rendered.
+  document.addEventListener('click', (event) => {
+    const button = event.target instanceof Element ? event.target.closest('.language-switcher [data-lang]') : null;
+    if (!button || !translations[button.dataset.lang]) return;
+    event.preventDefault();
+    applyLanguage(button.dataset.lang);
+  }, true);
+  window.SI_SET_LANGUAGE = (language) => applyLanguage(language);
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'si-language' && translations[event.newValue]) applyLanguage(event.newValue, false);
+  });
 
   const savedTheme = store.get('si-theme');
   const theme = ['light','dark'].includes(savedTheme) ? savedTheme : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
@@ -181,6 +191,45 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
+
+
+  // Seamless, accessible, infinitely looping card rails.
+  const initInfiniteCarousel = (selector, cardSelector, speed = 42) => {
+    $(selector).forEach((container) => {
+      if (container.dataset.infiniteCarousel === 'ready') return;
+      const originals = Array.from(container.children).filter((item) => item.matches(cardSelector));
+      if (originals.length < 2) return;
+      container.dataset.infiniteCarousel = 'ready';
+      container.classList.add('infinite-carousel');
+      const track = document.createElement('div');
+      track.className = 'infinite-carousel-track';
+      originals.forEach((item) => track.appendChild(item));
+      const originalWidth = originals.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0);
+      originals.forEach((item) => {
+        const clone = item.cloneNode(true);
+        clone.classList.add('carousel-clone');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('a,button,input,select,textarea,[tabindex]').forEach((control) => control.setAttribute('tabindex', '-1'));
+        track.appendChild(clone);
+      });
+      container.appendChild(track);
+      const measure = () => {
+        const halfWidth = track.scrollWidth / 2;
+        track.style.setProperty('--carousel-distance', halfWidth + 'px');
+        track.style.setProperty('--carousel-duration', Math.max(18, halfWidth / speed) + 's');
+      };
+      measure();
+      if ('ResizeObserver' in window) {
+        const resizeObserver = new ResizeObserver(measure);
+        originals.forEach((item) => resizeObserver.observe(item));
+      } else window.addEventListener('resize', measure, {passive:true});
+      if (prefersReducedMotion) container.classList.add('motion-reduced');
+    });
+  };
+  initInfiniteCarousel('.solution-grid', '.solution-card', 34);
+  initInfiniteCarousel('.news-gallery-featured', '.news-photo', 24);
+  initInfiniteCarousel('.tech-family-cards', '.tech-family-card', 30);
+  initInfiniteCarousel('.method-grid', '.method-card', 30);
 
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion) {
     $$('.solution-card, .tech-card, .method-card').forEach((card) => {
