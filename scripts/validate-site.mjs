@@ -46,7 +46,7 @@ const translationsContext = { window: {} };
 vm.runInNewContext(translationsSource, translationsContext);
 const translations = translationsContext.window.SI_TRANSLATIONS;
 assert.ok(translations, "Translation dictionary is unavailable.");
-const languages = ["fr", "en"];
+const languages = ["fr", "en", "pt"];
 for (const language of languages) assert.ok(translations[language], "Missing language dictionary: " + language);
 
 for (const [page, html] of htmlByPage) {
@@ -90,10 +90,10 @@ for (const [page, html] of htmlByPage) {
   const switcherStart = html.indexOf('<div class="language-switcher"');
   const switcherEnd = html.indexOf('</div>', switcherStart);
   const languageSwitcher = switcherStart >= 0 && switcherEnd >= 0 ? html.slice(switcherStart, switcherEnd + 6) : "";
-  const flagCount = [...languageSwitcher.matchAll(/class="language-flag flag-(?:fr|en)"/g)].length;
+  const flagCount = [...languageSwitcher.matchAll(/class="language-flag flag-(?:fr|en|pt)"/g)].length;
   assert.equal(flagCount, 3, page + ": all three visible SVG flags must be present");
   for (const language of languages) assert.ok(languageSwitcher.includes('class="language-flag flag-' + language + '"'), page + ": missing SVG flag for " + language);
-  assert.ok(!/[🇫🇷🇬🇧🇩🇪]/u.test(languageSwitcher), page + ": language selector must not rely on platform emoji fonts");
+  assert.ok(!/[🇫🇷🇬🇧🇵🇹]/u.test(languageSwitcher), page + ": language selector must not rely on platform emoji fonts");
 }
 
 for (const [page, html] of htmlByPage) {
@@ -131,7 +131,7 @@ for (const language of languages) for (const key of requiredNavKeys) {
 for (const key of ["titleProducts","titleIncinerator","titleEnterprise","titleDocumentation","titleCoordinates","descProducts","descIncinerator","descEnterprise","descDocumentation","descCoordinates","placeholderDesiredDate","placeholderDatasheetMessage","incineratorPageTitle","incineratorPageLead"]) {
   for (const language of languages) assert.ok(translations[language][key], "Missing " + language + " page/form translation: " + key);
 }
-for (const [language, brand] of [["fr","HYDRAFFIN®"],["en","HYDRAFFIN®"]]) {
+for (const [language, brand] of [["fr","HYDRAFFIN®"],["en","HYDRAFFIN®"],["pt","HYDRAFFIN®"]]) {
   assert.equal(translations[language].waterTitle, brand, language + ": water brand spelling must be HYDRAFFIN®");
 }
 assert.ok(script.includes("products:'navProducts'") && script.includes("incinerator:'navIncinerator'"), "Current-page navigation labels must use the seven new page identities");
@@ -149,7 +149,7 @@ assert.ok(!cmsSource.includes('        $("[data-cms-field]").forEach'), "CMS mus
 assert.ok(cmsSource.includes("window.SI_CMS_UPDATE_LANGUAGE = applyLocalizedContent"), "CMS must expose a language refresh hook");
 assert.ok(cmsSource.includes("item.translations?.[language]"), "Dynamic news must select the active language");
 assert.ok(cmsSource.includes("event.translations?.[activeLanguage]"), "Featured SIREXE event must select the active language");
-assert.ok(cmsSource.includes('activeLanguage==="fr"?(french.title||event.title):""'), "Missing SIREXE translations must retain the built-in English and German copy");
+assert.ok(cmsSource.includes('activeLanguage==="fr"?(french.title||event.title):""'), "Missing SIREXE translations must retain the built-in English and Portuguese copy");
 assert.ok(cmsSource.includes('$$("[data-site-event]").forEach'), "Featured SIREXE event fields must be updated");
 assert.ok(cmsSource.includes("data.pageTranslations?.[activeLanguage]"), "CMS page copy must support all locales");
 const adminContentSource = readFileSync("backend/admin/content.js","utf8");
@@ -157,8 +157,8 @@ const publicContentSource = readFileSync("backend/site-content.js","utf8");
 assert.ok(adminContentSource.includes("safePageTranslations"), "CMS API must validate translated page fields");
 assert.ok(adminContentSource.includes("translations[language]"), "CMS API must validate translated news fields");
 assert.ok(publicContentSource.includes("pageTranslations:content.pageTranslations || {}"), "Public CMS API must expose translated page content");
-assert.ok(readFileSync("administration.html","utf8").includes('id="pageEditorLanguage"'), "Admin must expose a FR/EN/DE page editor");
-for (const id of ["newsTitleEn","newsDateEn","newsSummaryEn","newsTitleDe","newsDateDe","newsSummaryDe"]) assert.ok(readFileSync("administration.html","utf8").includes('id="'+id+'"'), "Admin news editor is missing "+id);
+assert.ok(readFileSync("administration.html","utf8").includes('id="pageEditorLanguage"'), "Admin must expose a FR/EN/PT page editor");
+for (const id of ["newsTitleEn","newsDateEn","newsSummaryEn","newsTitlePt","newsDatePt","newsSummaryPt"]) assert.ok(readFileSync("administration.html","utf8").includes('id="'+id+'"'), "Admin news editor is missing "+id);
 assert.ok(readFileSync("admin.js","utf8").includes("pageTranslations[language]"), "Admin must save locale-specific page copy");
 assert.ok(readFileSync("admin.js","utf8").includes("translations.en"), "Admin must save localized news content");
 assert.ok(css.includes(".reveal-ready .reveal"), "Page content must remain visible until reveal initialization succeeds");
@@ -273,4 +273,4 @@ assert.ok(!/ALCARBON®®/.test([...htmlByPage.values()].join("\n")));
 assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length, "CSS braces must balance");
 assert.ok(css.includes("@media(min-width:901px) and (max-width:1280px)"), "Tablet and compact desktop navigation breakpoint is missing");
 assert.ok(readFileSync("vercel.json","utf8").includes("X-Content-Type-Options"), "Security headers must be configured at the edge");
-console.log("Site validation passed: exact seven-page menu, new URLs, FR/EN/DE translations, CMS editors, enquiry server-side validation, admin authentication, 19 API routes, local assets, responsive breakpoints and PWA cache.");
+console.log("Site validation passed: exact seven-page menu, new URLs, FR/EN/PT translations, CMS editors, enquiry server-side validation, admin authentication, 19 API routes, local assets, responsive breakpoints and PWA cache.");
