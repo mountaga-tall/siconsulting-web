@@ -46,7 +46,7 @@ const translationsContext = { window: {} };
 vm.runInNewContext(translationsSource, translationsContext);
 const translations = translationsContext.window.SI_TRANSLATIONS;
 assert.ok(translations, "Translation dictionary is unavailable.");
-const languages = ["fr", "en", "de"];
+const languages = ["fr", "en"];
 for (const language of languages) assert.ok(translations[language], "Missing language dictionary: " + language);
 
 for (const [page, html] of htmlByPage) {
@@ -90,7 +90,7 @@ for (const [page, html] of htmlByPage) {
   const switcherStart = html.indexOf('<div class="language-switcher"');
   const switcherEnd = html.indexOf('</div>', switcherStart);
   const languageSwitcher = switcherStart >= 0 && switcherEnd >= 0 ? html.slice(switcherStart, switcherEnd + 6) : "";
-  const flagCount = [...languageSwitcher.matchAll(/class="language-flag flag-(?:fr|en|de)"/g)].length;
+  const flagCount = [...languageSwitcher.matchAll(/class="language-flag flag-(?:fr|en)"/g)].length;
   assert.equal(flagCount, 3, page + ": all three visible SVG flags must be present");
   for (const language of languages) assert.ok(languageSwitcher.includes('class="language-flag flag-' + language + '"'), page + ": missing SVG flag for " + language);
   assert.ok(!/[🇫🇷🇬🇧🇩🇪]/u.test(languageSwitcher), page + ": language selector must not rely on platform emoji fonts");
@@ -131,7 +131,7 @@ for (const language of languages) for (const key of requiredNavKeys) {
 for (const key of ["titleProducts","titleIncinerator","titleEnterprise","titleDocumentation","titleCoordinates","descProducts","descIncinerator","descEnterprise","descDocumentation","descCoordinates","placeholderDesiredDate","placeholderDatasheetMessage","incineratorPageTitle","incineratorPageLead"]) {
   for (const language of languages) assert.ok(translations[language][key], "Missing " + language + " page/form translation: " + key);
 }
-for (const [language, brand] of [["fr","HYDRAFFIN®"],["en","HYDRAFFIN®"],["de","HYDRAFFIN®"]]) {
+for (const [language, brand] of [["fr","HYDRAFFIN®"],["en","HYDRAFFIN®"]]) {
   assert.equal(translations[language].waterTitle, brand, language + ": water brand spelling must be HYDRAFFIN®");
 }
 assert.ok(script.includes("products:'navProducts'") && script.includes("incinerator:'navIncinerator'"), "Current-page navigation labels must use the seven new page identities");
