@@ -419,3 +419,4 @@ Object.assign(window.SI_TRANSLATIONS.pt, {
 Object.assign(window.SI_TRANSLATIONS.fr, {homeGoldRecoveryTitle:"récupération de l’or.",emailCommercial:"E-MAIL COMMERCIAL",managerBamako:"GÉRANT · BAMAKO"});
 Object.assign(window.SI_TRANSLATIONS.en, {homeGoldRecoveryTitle:"gold recovery.",emailCommercial:"BUSINESS EMAIL",managerBamako:"MANAGER · BAMAKO"});
 Object.assign(window.SI_TRANSLATIONS.pt, {homeGoldRecoveryTitle:"recuperação de ouro.",emailCommercial:"E-MAIL COMERCIAL",managerBamako:"GERENTE · BAMAKO"});
+Object.assign(window.SI_TRANSLATIONS.pt, {languageSelector:"Escolher idioma",languageFr:"Francês",languageEn:"Inglês",languagePt:"Português"});
