@@ -60,9 +60,9 @@
       const dictionary=window.SI_TRANSLATIONS?.[activeLanguage]||{};
       $$("[data-site-event]").forEach(element=>{
         const key=element.dataset.siteEvent;
-        if(key==="title") {const value=localized.title||dictionary.newsEventTitle||"";if(value)element.textContent=value;}
-        else if(key==="date") {const value=localized.date||dictionary.newsEventDate||"";if(value)element.textContent=value;}
-        else if(key==="summary") {const value=localized.summary||dictionary.homeNewsEventText||"";if(value)element.textContent=value;}
+        if(key==="title") {const value=localized.title||dictionary.newsEventTitle||french.title||event.title||"";if(value)element.textContent=value;}
+        else if(key==="date") {const value=localized.date||dictionary.newsEventDate||french.date||event.date||"";if(value)element.textContent=value;}
+        else if(key==="summary") {const value=localized.summary||dictionary.homeNewsEventText||french.summary||event.summary||"";if(value)element.textContent=value;}
         else if(key==="image"){const image=normalizeImage(event.image);if(image)element.src=image;}
       });
     }
