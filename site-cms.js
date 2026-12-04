@@ -13,14 +13,14 @@
     if (!container) return;
     container.innerHTML = items.slice(0,6).map(item => {
       const localized=item.translations?.[language]||{};
-      const french=item.translations?.fr||{};
+      
       const dictionary=window.SI_TRANSLATIONS?.[language]||{};
       const featured=item.id==="sirexe-2026";
-      const title=localized.title||(featured?dictionary.newsEventTitle:"")||french.title||item.title||"";
-      const date=localized.date||(featured?dictionary.newsEventDate:"")||french.date||item.date||"";
-      const summary=localized.summary||(featured?dictionary.homeNewsEventText:"")||french.summary||item.summary||"";
+      const title=localized.title||(featured?dictionary.newsEventTitle:"");
+      const date=localized.date||(featured?dictionary.newsEventDate:"");
+      const summary=localized.summary||(featured?dictionary.homeNewsEventText:"");
       const image=normalizeImage(item.image);
-      return '<article class="cms-news-card">'+(image?'<div class="cms-news-image"><img src="'+escapeHtml(image)+'" alt="" loading="lazy"></div>':'')+
+      if(!title&&!date&&!summary)return "";\n      return '<article class="cms-news-card">'+(image?'<div class="cms-news-image"><img src="'+escapeHtml(image)+'" alt="" loading="lazy"></div>':'')+
         '<div class="cms-news-copy"><span class="eyebrow">'+escapeHtml(date)+'</span><h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(summary)+'</p></div></article>';
     }).join("");
   }
@@ -55,13 +55,13 @@
     const event=(Array.isArray(data.news)?data.news:[]).find(item=>item.id==="sirexe-2026");
     if(event) {
       const localized=event.translations?.[activeLanguage]||{};
-      const french=event.translations?.fr||{};
+      
       const dictionary=window.SI_TRANSLATIONS?.[activeLanguage]||{};
       $$("[data-site-event]").forEach(element=>{
         const key=element.dataset.siteEvent;
-        if(key==="title") {const value=localized.title||dictionary.newsEventTitle||french.title||event.title||"";if(value)element.textContent=value;}
-        else if(key==="date") {const value=localized.date||dictionary.newsEventDate||french.date||event.date||"";if(value)element.textContent=value;}
-        else if(key==="summary") {const value=localized.summary||dictionary.homeNewsEventText||french.summary||event.summary||"";if(value)element.textContent=value;}
+        if(key==="title") {const value=localized.title||dictionary.newsEventTitle||"";if(value)element.textContent=value;}
+        else if(key==="date") {const value=localized.date||dictionary.newsEventDate||"";if(value)element.textContent=value;}
+        else if(key==="summary") {const value=localized.summary||dictionary.homeNewsEventText||"";if(value)element.textContent=value;}
         else if(key==="image"){const image=normalizeImage(event.image);if(image)element.src=image;}
       });
     }
@@ -69,7 +69,7 @@
     const translatedCopy=data.pageTranslations?.[activeLanguage]||{};
     $$("[data-cms-field]").forEach(element=>{
       const key=element.dataset.cmsField;
-      const value=translatedCopy[key] || pageCopy[key] || "";
+      const value=translatedCopy[key] || (activeLanguage === "fr" ? pageCopy[key] : "");
       if(typeof value==="string" && value.trim())element.textContent=value;
     });
     const news=(Array.isArray(data.news)?data.news:[]).filter(item=>item.id!=="sirexe-2026");
