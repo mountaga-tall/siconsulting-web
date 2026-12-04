@@ -24,7 +24,7 @@
   }
   function applyLocalizedContent(language) {
     if(!loadedContent)return;
-    const activeLanguage=["fr","en","de"].includes(language)?language:"fr";
+    const activeLanguage=["fr","en","pt"].includes(language)?language:"fr";
     const data=loadedContent,products=data.products||{};
     if(activeLanguage==="fr") {
       $$("[data-site-home]").forEach(element=>{
