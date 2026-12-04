@@ -392,7 +392,7 @@ Object.assign(window.SI_TRANSLATIONS.fr, {
   companyBrandImageAlt:"Identité visuelle de Donau Carbon GmbH",contactIndustryImageAlt:"Installation industrielle"
 });
 Object.assign(window.SI_TRANSLATIONS.en, {
-  brandRegion:"SARL · WEST AFRICA",brandHomeLabel:"SI Consulting – Home",whatsappLabel:"Contact SI Consulting on WhatsApp",dismissLabel:"Close",
+  brandRegion:"Ltd · WEST AFRICA",brandHomeLabel:"SI Consulting – Home",whatsappLabel:"Contact SI Consulting on WhatsApp",dismissLabel:"Close",
   homeImageNote:"Conceptual presentation illustration; not a photograph and not attributable to a customer site.",homeIndustrialLabel:"Industry and liquid purification",homeTargetedHeadline:"Targeted solutions.",homeQuoteButton:"Request a quotation",homeClosingHeadline:"Let’s build the right solution.",
   productsGlobalHeadline:"End-to-end support.",productsGoldEyebrow:"GOLD RECOVERY",productsWaterEyebrow:"WATER & ENVIRONMENT",productsImageNoteCarbon:"Illustrative image. Do not associate it with a specific IC grade without manufacturer confirmation.",productsImageNoteWater:"Presentation image. Publication rights must be confirmed before use.",productsImageNoteAir:"Presentation image. Usage rights must be confirmed before use.",productsSupplyHeadline:"An enquiry tailored to your site and process.",
   companyTitleSuffix:"for your operations.",companyServicesSuffix:"at every stage.",companyServicesDisclaimer:"Additional services must be validated before publication.",companyMethodSuffix:"to the right configuration.",companyHeadOffice:"Head office: Kalabancoura, Rue 571, Door 987, Bamako, Mali.",countryCoteIvoire:"Côte d’Ivoire",
@@ -403,7 +403,7 @@ Object.assign(window.SI_TRANSLATIONS.en, {
   companyBrandImageAlt:"Donau Carbon GmbH visual identity",contactIndustryImageAlt:"Industrial installation"
 });
 Object.assign(window.SI_TRANSLATIONS.pt, {
-  brandRegion:"SARL · ÁFRICA OCIDENTAL",brandHomeLabel:"SI Consulting – Início",whatsappLabel:"Contactar a SI Consulting pelo WhatsApp",dismissLabel:"Fechar",
+  brandRegion:"Lda. · ÁFRICA OCIDENTAL",brandHomeLabel:"SI Consulting – Início",whatsappLabel:"Contactar a SI Consulting pelo WhatsApp",dismissLabel:"Fechar",
   homeImageNote:"Ilustração conceptual de apresentação; não é uma fotografia nem representa uma instalação de cliente.",homeIndustrialLabel:"Indústria e purificação de líquidos",homeTargetedHeadline:"Respostas direcionadas.",homeQuoteButton:"Solicitar uma cotação",homeClosingHeadline:"Vamos construir a solução certa.",
   productsGlobalHeadline:"Acompanhamento integrado.",productsGoldEyebrow:"RECUPERAÇÃO DE OURO",productsWaterEyebrow:"ÁGUA E AMBIENTE",productsImageNoteCarbon:"Imagem ilustrativa. Não a associe a uma referência IC específica sem confirmação do fabricante.",productsImageNoteWater:"Imagem de apresentação. Os direitos de publicação devem ser confirmados antes da utilização.",productsImageNoteAir:"Imagem de apresentação. Os direitos de utilização devem ser confirmados antes da publicação.",productsSupplyHeadline:"Um pedido preparado de acordo com a sua instalação e o seu processo.",
   companyTitleSuffix:"ao serviço das suas operações.",companyServicesSuffix:"em cada etapa.",companyServicesDisclaimer:"Os serviços complementares devem ser validados antes da publicação.",companyMethodSuffix:"à configuração adequada.",companyHeadOffice:"Sede: Kalabancoura, Rue 571, Porta 987, Bamako, Mali.",countryCoteIvoire:"Costa do Marfim",
