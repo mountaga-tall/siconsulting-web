@@ -37,7 +37,7 @@ const PAGE_EDITORS = {
     ["news.contact.title","Titre — contact"]
   ]},
   coordinates: {path:"coordonnees.html",fields:[
-    ["contact.hero.lead","Introduction de la page"],["contact.asipt.title","Titre du bloc contact"],["contact.aside.lead","Texte du bloc contact"],
+    ["contact.hero.lead","Introduction de la page"],["contact.aside.title","Titre du bloc contact"],["contact.aside.lead","Texte du bloc contact"],
     ["contact.form.title","Titre du formulaire"],["contact.form.lead","Introduction du formulaire"]
   ]}
 };
