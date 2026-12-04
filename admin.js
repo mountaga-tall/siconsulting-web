@@ -27,7 +27,6 @@ const PAGE_EDITORS = {
   enterprise: {path:"entreprise.html",fields:[
     ["expertise.hero.lead","Introduction de la page"],["expertise.statement.title","Titre — notre approche"],["expertise.statement.text1","Présentation — paragraphe 1"],
     ["expertise.statement.text2","Présentation — paragraphe 2"],["expertise.approach.lead","Introduction de l’accompagnement"],
-    ["expertise.manufacturer.title","Titre fabricant"],["expertise.manufacturer.lead","Présentation du fabricant"],
     ["expertise.local.title","Titre — présence régionale"],["expertise.local.lead","Texte — présence régionale"],
     ["expertise.region.title","Titre — échanges et coordination"],["expertise.region.lead","Texte — échanges et coordination"]
   ]},
