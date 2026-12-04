@@ -163,6 +163,15 @@ const publicContentSource = readFileSync("backend/site-content.js","utf8");
 assert.ok(adminContentSource.includes("safePageTranslations"), "CMS API must validate translated page fields");
 assert.ok(adminContentSource.includes("translations[language]"), "CMS API must validate translated news fields");
 assert.ok(publicContentSource.includes("pageTranslations:content.pageTranslations || {}"), "Public CMS API must expose translated page content");
+assert.ok(publicContentSource.includes("settings.whatsapp = getWhatsAppNumber(settings)"), "Public CMS API must expose the canonical company WhatsApp value");
+const serverSource = readFileSync("lib/server.js", "utf8");
+assert.ok(serverSource.includes('whatsapp: "4917662176721"'), "Default company WhatsApp must be the official +49 number");
+assert.ok(serverSource.includes("configured !== local") && serverSource.includes("international"), "Legacy WhatsApp equal to the Mali number must resolve to the international contact");
+assert.ok(readFileSync("admin.js","utf8").includes("settingWhatsapp:officialWhatsapp"), "CMS editor must show the migrated official WhatsApp setting");
+assert.ok(readFileSync("administration.html","utf8").includes("WhatsApp officiel SI Consulting (+49)"), "CMS must identify the official +49 contact");
+assert.ok(readFileSync("backend/leads.js","utf8").includes("getWhatsAppNumber"), "Lead confirmation must use the official company WhatsApp setting");
+assert.ok(script.includes("result.whatsapp || '4917662176721'"), "Lead confirmation fallback must be the +49 company number");
+
 assert.ok(readFileSync("administration.html","utf8").includes('id="pageEditorLanguage"'), "Admin must expose a FR/EN/PT page editor");
 for (const id of ["newsTitleEn","newsDateEn","newsSummaryEn","newsTitlePt","newsDatePt","newsSummaryPt"]) assert.ok(readFileSync("administration.html","utf8").includes('id="'+id+'"'), "Admin news editor is missing "+id);
 assert.ok(readFileSync("admin.js","utf8").includes("pageTranslations[language]"), "Admin must save locale-specific page copy");
@@ -283,7 +292,7 @@ assert.match(script, /const initInfiniteCarousel[\s\S]*?\$\$\s*\(selector\)\.for
 assert.ok(script.includes("initInfiniteCarousel('.solution-grid'") && script.includes("initInfiniteCarousel('.method-grid'"), "Carousel initializers are missing");
 for (const page of pages) {
   const html = htmlByPage.get(page);
-  assert.match(html, /data-site-whatsapp[^>]*href="https:\/\/wa\.me\/22377198080/, page + ": WhatsApp must use the configured Mali number");
+  assert.match(html, /data-site-whatsapp[^>]*href="https:\/\/wa\.me\/4917662176721/, page + ": WhatsApp fallback must use the official company +49 number");
   assert.ok(html.includes('class="whatsapp-logo"'), page + ": WhatsApp logo must be an inline SVG");
 }
 assert.match(css, /\.btn\{[^}]*border-radius:999px;/, "Main action buttons must be rounded");
@@ -296,4 +305,5 @@ for (const [name, source] of [["script.js", script], ["style.css", css], ["trans
   assert.ok(!/\n[ \t]*\n[ \t]*\n/.test(source), name + ": redundant blank lines remain");
 }
 
-console.log("Site validation passed: exact seven-page menu, new URLs, FR/EN/PT translations, CMS editors, enquiry server-side validation, admin authentication, 19 API routes, local assets, responsive breakpoints and PWA cache.");
+assert.ok(translations.fr.contactGermany === "INTERNATIONAL" && translations.en.contactGermany === "INTERNATIONAL" && translations.pt.contactGermany === "INTERNACIONAL", "International number must be labelled as SI Consulting international contact in all locales");
+console.log("Site validation passed: exact seven-page menu, new URLs, FR/EN/PT translations, official +49 WhatsApp routing, enquiry server-side validation, admin authentication, 19 API routes, local assets, responsive breakpoints and PWA cache.");
