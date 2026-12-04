@@ -190,12 +190,9 @@ document.addEventListener('DOMContentLoaded', () => {
     wowMutationObserver.observe($('#main-content') || document.body, {childList:true, subtree:true});
   }
 
-
-
-
   // Seamless, accessible, infinitely looping card rails.
   const initInfiniteCarousel = (selector, cardSelector, speed = 42) => {
-    $(selector).forEach((container) => {
+    $$(selector).forEach((container) => {
       if (container.dataset.infiniteCarousel === 'ready') return;
       const originals = Array.from(container.children).filter((item) => item.matches(cardSelector));
       if (originals.length < 2) return;
@@ -220,6 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
         track.style.setProperty('--carousel-duration', Math.max(18, halfWidth / speed) + 's');
       };
       measure();
+      window.requestAnimationFrame(measure);
       if ('ResizeObserver' in window) {
         const resizeObserver = new ResizeObserver(measure);
         originals.forEach((item) => resizeObserver.observe(item));

@@ -275,4 +275,21 @@ assert.ok(!/ALCARBON®®/.test([...htmlByPage.values()].join("\n")));
 assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length, "CSS braces must balance");
 assert.ok(css.includes("@media(min-width:901px) and (max-width:1280px)"), "Tablet and compact desktop navigation breakpoint is missing");
 assert.ok(readFileSync("vercel.json","utf8").includes("X-Content-Type-Options"), "Security headers must be configured at the edge");
+assert.match(script, /const initInfiniteCarousel[\s\S]*?\$\$\s*\(selector\)\.forEach/, "Infinite carousels must iterate over every matching container");
+assert.ok(script.includes("initInfiniteCarousel('.solution-grid'") && script.includes("initInfiniteCarousel('.method-grid'"), "Carousel initializers are missing");
+for (const page of pages) {
+  const html = htmlByPage.get(page);
+  assert.match(html, /data-site-whatsapp[^>]*href="https:\/\/wa\.me\/22377198080/, page + ": WhatsApp must use the configured Mali number");
+  assert.ok(html.includes('class="whatsapp-logo"'), page + ": WhatsApp logo must be an inline SVG");
+}
+assert.match(css, /\.btn\{[^}]*border-radius:999px;/, "Main action buttons must be rounded");
+assert.match(css, /\.floating-contact\{[^}]*width:60px;height:60px;[^}]*border-radius:50%;/, "Desktop WhatsApp control must be circular");
+assert.ok(css.includes("@media(max-width:650px)") && css.includes(".floating-contact{right:15px;bottom:15px;width:56px;height:56px"), "Mobile WhatsApp control must remain circular");
+for (const jsonPath of ["package.json", "vercel.json", "manifest.webmanifest"]) {
+  assert.doesNotThrow(() => JSON.parse(readFileSync(jsonPath, "utf8")), jsonPath + ": invalid JSON");
+}
+for (const [name, source] of [["script.js", script], ["style.css", css], ["translations.js", translationsSource]]) {
+  assert.ok(!/\n[ \t]*\n[ \t]*\n/.test(source), name + ": redundant blank lines remain");
+}
+
 console.log("Site validation passed: exact seven-page menu, new URLs, FR/EN/PT translations, CMS editors, enquiry server-side validation, admin authentication, 19 API routes, local assets, responsive breakpoints and PWA cache.");
