@@ -204,7 +204,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const track = document.createElement('div');
       track.className = 'infinite-carousel-track';
       originals.forEach((item) => track.appendChild(item));
-      const originalWidth = originals.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0);
       originals.forEach((item) => {
         const clone = item.cloneNode(true);
         clone.classList.add('carousel-clone');
@@ -214,7 +213,8 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       container.appendChild(track);
       const measure = () => {
-        const halfWidth = track.scrollWidth / 2;
+        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 18;
+        const halfWidth = originals.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0) + gap * originals.length;
         track.style.setProperty('--carousel-distance', halfWidth + 'px');
         track.style.setProperty('--carousel-offset', (-halfWidth) + 'px');
         track.style.setProperty('--carousel-duration', Math.max(18, halfWidth / speed) + 's');
