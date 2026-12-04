@@ -415,3 +415,7 @@ Object.assign(window.SI_TRANSLATIONS.pt, {
   productCarbonImageAlt:"Ilustração de carvão ativado granulado",productWaterImageAlt:"Ilustração do tratamento e da filtração de água",productAirImageAlt:"Ilustração da filtração industrial do ar e dos gases",productFoodImageAlt:"Ilustração da purificação e filtração de líquidos",
   companyBrandImageAlt:"Identidade visual da Donau Carbon GmbH",contactIndustryImageAlt:"Instalação industrial"
 });
+
+Object.assign(window.SI_TRANSLATIONS.fr, {homeGoldRecoveryTitle:"récupération de l’or.",emailCommercial:"E-MAIL COMMERCIAL",managerBamako:"GÉRANT · BAMAKO"});
+Object.assign(window.SI_TRANSLATIONS.en, {homeGoldRecoveryTitle:"gold recovery.",emailCommercial:"BUSINESS EMAIL",managerBamako:"MANAGER · BAMAKO"});
+Object.assign(window.SI_TRANSLATIONS.pt, {homeGoldRecoveryTitle:"recuperação de ouro.",emailCommercial:"E-MAIL COMERCIAL",managerBamako:"GERENTE · BAMAKO"});
