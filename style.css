@@ -798,7 +798,7 @@ html[data-theme="light"] :where(.solution-card, .tech-card, .method-card, .tech-
 .infinite-carousel .news-photo:hover img{transform:scale(1.06);filter:saturate(1.12)}
 .infinite-carousel .tech-family-card,.infinite-carousel .method-card{height:100%;min-height:225px}
 .infinite-carousel .carousel-clone{pointer-events:none}
-@keyframes si-carousel-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-1 * var(--carousel-distance, 50%)),0,0)}}
+@keyframes si-carousel-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--carousel-offset, -50%),0,0)}}
 .solution-card:before,.tech-card:before,.method-card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(245,189,82,.13),transparent 68%);transition:opacity .35s}
 .solution-card:hover:before,.tech-card:hover:before,.method-card:hover:before{opacity:1}
 .solution-card,.tech-card,.method-card{transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));}
