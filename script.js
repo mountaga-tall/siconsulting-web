@@ -216,6 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const measure = () => {
         const halfWidth = track.scrollWidth / 2;
         track.style.setProperty('--carousel-distance', halfWidth + 'px');
+        track.style.setProperty('--carousel-offset', (-halfWidth) + 'px');
         track.style.setProperty('--carousel-duration', Math.max(18, halfWidth / speed) + 's');
       };
       measure();
