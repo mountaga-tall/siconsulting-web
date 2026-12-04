@@ -20,7 +20,7 @@ export default async function handler(req,res) {
     const incomingPageTranslations=content.pageTranslations===undefined?{}:content.pageTranslations;
     if(!incomingPageTranslations || typeof incomingPageTranslations!=="object" || Array.isArray(incomingPageTranslations)) return sendJson(res,400,{error:"Traductions de pages invalides."});
     const safePageTranslations={};
-    for(const language of ["fr","en","de"]) {
+    for(const language of ["fr","en","pt"]) {
       const values=incomingPageTranslations[language] || {};
       if(!values || typeof values!=="object" || Array.isArray(values)) return sendJson(res,400,{error:"Un dictionnaire de traduction est invalide."});
       const entries=Object.entries(values);
@@ -36,7 +36,7 @@ export default async function handler(req,res) {
       const item=raw && typeof raw==="object" && !Array.isArray(raw)?raw:{};
       const incoming=item.translations && typeof item.translations==="object" && !Array.isArray(item.translations)?item.translations:{};
       const translations={};
-      for(const language of ["fr","en","de"]) {
+      for(const language of ["fr","en","pt"]) {
         const value=incoming[language] && typeof incoming[language]==="object" && !Array.isArray(incoming[language])?incoming[language]:{};
         translations[language]={
           title:String(value.title||"").slice(0,180),
