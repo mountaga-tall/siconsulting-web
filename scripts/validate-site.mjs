@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import vm from "node:vm";
+import { getWhatsAppNumber } from "../lib/server.js";
 
 const pages = [
   "accueil.html", "produits.html", "incinerateur.html", "entreprise.html",
@@ -48,6 +49,9 @@ const translations = translationsContext.window.SI_TRANSLATIONS;
 assert.ok(translations, "Translation dictionary is unavailable.");
 const languages = ["fr", "en", "pt"];
 for (const language of languages) assert.ok(translations[language], "Missing language dictionary: " + language);
+assert.equal(getWhatsAppNumber({phone:"+223 77 19 80 80",phoneInternational:"+49 176 621 76 721",whatsapp:"22377198080"}),"4917662176721","Legacy WhatsApp value must resolve to the official international company number");
+assert.equal(getWhatsAppNumber({phone:"+223 77 19 80 80",phoneInternational:"+49 176 621 76 721",whatsapp:"4917662176721"}),"4917662176721","Configured official WhatsApp value must be preserved");
+
 
 for (const [page, html] of htmlByPage) {
   assert.match(html, /^<!doctype html>/i, page + ": missing doctype");

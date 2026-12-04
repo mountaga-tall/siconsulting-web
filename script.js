@@ -368,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const dictionary = translations[currentLanguage] || translations.fr;
         if (status) status.textContent = dictionary.formSubmitted || ('Votre demande a été enregistrée. Référence : ' + result.id);
         if (whatsappAfterSubmit) {
-          whatsappAfterSubmit.href = 'https://wa.me/' + (result.whatsapp || '22377198080') + '?text=' + encodeURIComponent('Bonjour SI Consulting, je viens de soumettre une demande (' + result.id + ').');
+          whatsappAfterSubmit.href = 'https://wa.me/' + (result.whatsapp || '4917662176721') + '?text=' + encodeURIComponent('Bonjour SI Consulting, je viens de soumettre une demande (' + result.id + ').');
           whatsappAfterSubmit.hidden = false;
         }
         form.reset();

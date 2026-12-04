@@ -1,4 +1,4 @@
-import { assertSameOrigin, checkRateLimit, getClientIp, getJsonBody, newId, sendJson, writePrivateJson } from "../lib/server.js";
+import { assertSameOrigin, checkRateLimit, getClientIp, getJsonBody, getSiteContent, getWhatsAppNumber, newId, sendJson, writePrivateJson } from "../lib/server.js";
 
 const clean = (value, max = 500) => String(value ?? "").trim().slice(0, max);
 const REQUEST_TYPES = new Set(["contact", "quote", "order", "datasheet"]);
@@ -58,9 +58,11 @@ export default async function handler(req, res) {
   const date = new Date();
   const pathname = "leads/" + date.getUTCFullYear() + "/" + String(date.getUTCMonth() + 1).padStart(2, "0") + "/" + Date.now() + "-" + lead.id + ".json";
   await writePrivateJson(pathname, lead);
+  let whatsapp = "4917662176721";
+  try { whatsapp = getWhatsAppNumber((await getSiteContent()).settings); } catch { /* Use the verified company WhatsApp contact as fallback. */ }
   return sendJson(res, 201, {
     ok: true, id: lead.id,
     message: "Votre demande a été enregistrée. Elle est disponible dans l’espace de gestion SI Consulting.",
-    whatsapp: process.env.CONTACT_WHATSAPP || "22377198080"
+    whatsapp
   });
 }

@@ -94,8 +94,8 @@
         if (key==="manufacturerAddress" && settings.manufacturerAddress) element.textContent=settings.manufacturerAddress;
       });
       $$("[data-site-whatsapp]").forEach(element=>{
-        const whatsappNumber = settings.phoneInternational || "+49 176 621 76 721";
-        if(whatsappNumber)element.href="https://wa.me/"+String(whatsappNumber).replace(/\D/g,"")+"?text="+encodeURIComponent("Bonjour SI Consulting, je souhaite obtenir des renseignements.");
+        const whatsappNumber = settings.whatsapp || "4917662176721";
+        element.href="https://wa.me/"+String(whatsappNumber).replace(/\D/g,"")+"?text="+encodeURIComponent("Bonjour SI Consulting, je souhaite obtenir des renseignements.");
       });
       $$("[data-site-image]").forEach(element=>{
         const image=normalizeImage(images[element.dataset.siteImage]);

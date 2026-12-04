@@ -69,9 +69,12 @@ async function refreshState() {
 }
 function populateContent() {
   const settings=state.content.settings||{}, home=state.content.home||{};
+  const whatsapp=String(settings.whatsapp||"").replace(/\D/g,"");
+  const maliPhone=String(settings.phone||"").replace(/\D/g,"");
+  const officialWhatsapp=whatsapp && whatsapp!==maliPhone ? whatsapp : (String(settings.phoneInternational||"").replace(/\D/g,"") || "4917662176721");
   const values={
     settingEmail:settings.email,settingManagerEmail:settings.managerEmail,settingPhone:settings.phone,
-    settingPhoneInternational:settings.phoneInternational,settingWhatsapp:settings.whatsapp,
+    settingPhoneInternational:settings.phoneInternational,settingWhatsapp:officialWhatsapp,
     settingCompany:settings.companyName,settingAddress:settings.address,
     settingManufacturerAddress:settings.manufacturerAddress,settingCoverage:(settings.coverage||[]).join(", "),
     homeHeadline:home.headline,homeLead:home.lead,homePriority:home.priority,
