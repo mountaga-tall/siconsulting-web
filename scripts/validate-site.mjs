@@ -189,8 +189,6 @@ assert.ok(serverSource.includes("configured !== local") && serverSource.includes
 assert.ok(readFileSync("admin.js","utf8").includes("settingWhatsapp:officialWhatsapp"), "CMS editor must show the migrated official WhatsApp setting");
 const leadsAdminSource=readFileSync("backend/admin/leads.js","utf8");
 for(const stage of ["new","qualified","in_progress","quote_sent","won","lost","closed"]) assert.ok(leadsAdminSource.includes('"'+stage+'"'), "CRM backend is missing pipeline stage "+stage);
-assert.ok(adminJs.includes("data-lead-assignee") && adminJs.includes("data-lead-followup") && adminJs.includes("data-lead-notes"), "CRM lead cards must support assignment, follow-up and internal notes");
-assert.ok(adminHtml.includes('id="statFollowUps"') && adminHtml.includes('value="follow_up"'), "Dashboard must display overdue follow-ups");
 assert.ok(readFileSync("administration.html","utf8").includes("WhatsApp officiel SI Consulting (+49)"), "CMS must identify the official +49 contact");
 assert.ok(readFileSync("backend/leads.js","utf8").includes("getWhatsAppNumber"), "Lead confirmation must use the official company WhatsApp setting");
 assert.ok(script.includes("result.whatsapp || '4917662176721'"), "Lead confirmation fallback must be the +49 company number");
@@ -305,6 +303,9 @@ assert.equal(loginCsrfResponse.statusCode,403,"Admin login must reject cross-ori
 
 const adminHtml = readFileSync("administration.html","utf8");
 const adminJs = readFileSync("admin.js","utf8");
+assert.ok(adminJs.includes("data-lead-assignee") && adminJs.includes("data-lead-followup") && adminJs.includes("data-lead-notes"), "CRM lead cards must support assignment, follow-up and internal notes");
+assert.ok(adminHtml.includes('id="statFollowUps"') && adminHtml.includes('value="follow_up"'), "Dashboard must display overdue follow-ups");
+
 assert.ok(adminHtml.includes('data-tab="pages"') && adminHtml.includes('id="pageEditorSelect"') && adminHtml.includes('id="savePageFieldsButton"'), "Admin page editor UI is missing");
 assert.ok(adminHtml.includes('data-section="leads"') && adminHtml.includes('id="leadList"'), "Admin leads inbox UI is missing");
 assert.ok(adminHtml.includes('data-section="quotes"') && adminHtml.includes('id="quoteForm"') && adminHtml.includes('id="quoteList"'), "Admin quote module UI is missing");
