@@ -1,4 +1,4 @@
-import { getJsonBody, readPrivateJson, requireAdmin, sendJson, writePrivateJson } from "../../lib/server.js";
+import { getJsonBody, readPrivateJson, requireAdmin, sendJson, writeAuditEvent, writePrivateJson } from "../../lib/server.js";
 const META_PATH = "cms/documents.json";
 export default async function handler(req,res) {
   if (!(await requireAdmin(req,res))) return;
@@ -11,6 +11,7 @@ export default async function handler(req,res) {
     if (!entry.title || !entry.product || !entry.reference || !entry.version) return sendJson(res,400,{error:"Renseignez le titre, le produit, la référence et la version du document."});
     docs.unshift(entry);
     await writePrivateJson(META_PATH,docs.slice(0,500));
+    await writeAuditEvent("create","document",entry.id,"Fiche fabricant ajoutée : "+entry.title+" / "+entry.reference);
     return sendJson(res,201,{ok:true,document:entry});
   }
   if (req.method === "PATCH" || req.method === "DELETE") {
@@ -20,6 +21,7 @@ export default async function handler(req,res) {
     entry.updatedAt = new Date().toISOString();
     if (req.method==="DELETE") entry.archivedAt = new Date().toISOString();
     await writePrivateJson(META_PATH,docs);
+    await writeAuditEvent(req.method==="DELETE"?"archive":"update","document",entry.id,"Fiche documentaire modifiée : "+entry.title);
     return sendJson(res,200,{ok:true,archived:req.method==="DELETE"});
   }
   return sendJson(res,405,{error:"Méthode non autorisée."});

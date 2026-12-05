@@ -786,3 +786,40 @@ Object.assign(window.SI_TRANSLATIONS.pt, {
   "privacyHostingHeading": "Infraestrutura Vercel",
   "privacyHostingText": "As funções de servidor e o armazenamento privado do site são alojados pela Vercel. Os pedidos e documentos confidenciais são guardados num espaço privado, acessível apenas aos administradores autorizados da SI Consulting. Os registos técnicos e a segurança da plataforma também estão sujeitos às condições da Vercel."
 });
+
+Object.assign(window.SI_TRANSLATIONS.fr, {
+  goldCircuitEyebrow:"RÉCUPÉRATION AURIFÈRE",
+  goldCircuitTitle:"Comprendre les circuits CIP, CIL et CIC.",
+  goldCircuitLead:"Trois configurations de procédé dans lesquelles le charbon actif peut intervenir. Le choix dépend du schéma de traitement et des paramètres réels de l’installation.",
+  goldCipStage1:"Lixiviation",goldCipStage2:"Adsorption",goldCipTitle:"Carbon in Pulp",
+  goldCipText:"Le charbon actif intervient après l’étape de lixiviation, dans la pulpe contenant l’or dissous.",
+  goldCilStage1:"Lixiviation",goldCilStage2:"Adsorption",goldCilTitle:"Carbon in Leach",
+  goldCilText:"La lixiviation et l’adsorption sur charbon actif se déroulent simultanément dans les mêmes étapes de cuves prévues à cet effet.",
+  goldCicStage1:"Solution aurifère",goldCicStage2:"Colonnes de charbon",goldCicTitle:"Carbon in Column",
+  goldCicText:"La solution contenant l’or dissous traverse des colonnes remplies de charbon actif, selon la conception de l’installation.",
+  goldCircuitDisclaimer:"Schémas pédagogiques simplifiés, non contractuels. Les étapes, capacités, paramètres opératoires et performances doivent être validés par l’équipe technique et le fabricant pour chaque projet."
+});
+Object.assign(window.SI_TRANSLATIONS.en, {
+  goldCircuitEyebrow:"GOLD RECOVERY",
+  goldCircuitTitle:"Understanding CIP, CIL and CIC circuits.",
+  goldCircuitLead:"Three process configurations in which activated carbon may be used. The appropriate choice depends on the plant flowsheet and actual operating conditions.",
+  goldCipStage1:"Leaching",goldCipStage2:"Adsorption",goldCipTitle:"Carbon in Pulp",
+  goldCipText:"Activated carbon is introduced after the leaching stage, into the pulp containing dissolved gold.",
+  goldCilStage1:"Leaching",goldCilStage2:"Adsorption",goldCilTitle:"Carbon in Leach",
+  goldCilText:"Leaching and adsorption onto activated carbon take place simultaneously in the designated tank stages.",
+  goldCicStage1:"Gold-bearing solution",goldCicStage2:"Carbon columns",goldCicTitle:"Carbon in Column",
+  goldCicText:"The solution containing dissolved gold passes through columns filled with activated carbon, according to the plant design.",
+  goldCircuitDisclaimer:"Simplified educational diagrams, not contractual process designs. Stages, capacities, operating parameters and performance must be validated by the technical team and manufacturer for each project."
+});
+Object.assign(window.SI_TRANSLATIONS.pt, {
+  goldCircuitEyebrow:"RECUPERAÇÃO DE OURO",
+  goldCircuitTitle:"Compreender os circuitos CIP, CIL e CIC.",
+  goldCircuitLead:"Três configurações de processo nas quais o carvão ativado pode ser utilizado. A escolha depende do fluxograma e das condições reais da instalação.",
+  goldCipStage1:"Lixiviação",goldCipStage2:"Adsorção",goldCipTitle:"Carbon in Pulp",
+  goldCipText:"O carvão ativado é introduzido após a etapa de lixiviação, na polpa que contém ouro dissolvido.",
+  goldCilStage1:"Lixiviação",goldCilStage2:"Adsorção",goldCilTitle:"Carbon in Leach",
+  goldCilText:"A lixiviação e a adsorção no carvão ativado decorrem em simultâneo nas etapas de tanques previstas para esse efeito.",
+  goldCicStage1:"Solução aurífera",goldCicStage2:"Colunas de carvão",goldCicTitle:"Carbon in Column",
+  goldCicText:"A solução com ouro dissolvido atravessa colunas preenchidas com carvão ativado, de acordo com o projeto da instalação.",
+  goldCircuitDisclaimer:"Esquemas pedagógicos simplificados e não contratuais. As etapas, capacidades, parâmetros operacionais e desempenho devem ser validados pela equipa técnica e pelo fabricante para cada projeto."
+});

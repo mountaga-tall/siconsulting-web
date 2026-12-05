@@ -1,5 +1,7 @@
 import { sendJson } from "../lib/server.js";
 import adminAttachment from "../backend/admin/attachment.js";
+import adminAudit from "../backend/admin/audit.js";
+import adminQuotes from "../backend/admin/quotes.js";
 import adminBackups from "../backend/admin/backups.js";
 import adminContent from "../backend/admin/content.js";
 import adminDocumentLink from "../backend/admin/document-link.js";
@@ -23,6 +25,8 @@ export const config = { api: { bodyParser: false } };
 
 export const API_ROUTES = {
   "/api/admin/attachment": adminAttachment,
+  "/api/admin/audit": adminAudit,
+  "/api/admin/quotes": adminQuotes,
   "/api/admin/backups": adminBackups,
   "/api/admin/content": adminContent,
   "/api/admin/document-link": adminDocumentLink,

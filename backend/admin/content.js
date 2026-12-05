@@ -1,4 +1,4 @@
-import { getJsonBody, getSiteContent, requireAdmin, saveSiteContent, sendJson } from "../../lib/server.js";
+import { getJsonBody, getSiteContent, requireAdmin, saveSiteContent, sendJson, writeAuditEvent } from "../../lib/server.js";
 export default async function handler(req,res) {
   if (!(await requireAdmin(req,res))) return;
   if (req.method === "GET") return sendJson(res,200,{content:await getSiteContent()});
@@ -59,6 +59,7 @@ export default async function handler(req,res) {
     content.settings.whatsapp = String(content.settings.whatsapp || "").replace(/\D/g,"").slice(0,20);
     content.updatedAt = new Date().toISOString();
     await saveSiteContent(content);
+    await writeAuditEvent("update","site-content","site","Coordonnées, textes, traductions, images et actualités modifiés.");
     return sendJson(res,200,{ok:true,updatedAt:content.updatedAt});
   }
   return sendJson(res,405,{error:"Méthode non autorisée."});

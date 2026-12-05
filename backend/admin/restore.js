@@ -1,4 +1,4 @@
-import { getJsonBody, requireAdmin, readPrivateJson, sendJson, writePrivateJson } from "../../lib/server.js";
+import { getJsonBody, requireAdmin, readPrivateJson, sendJson, writeAuditEvent, writePrivateJson } from "../../lib/server.js";
 export default async function handler(req,res) {
   if (!(await requireAdmin(req,res))) return;
   if (req.method !== "POST") return sendJson(res,405,{error:"Méthode non autorisée."});
@@ -16,5 +16,6 @@ export default async function handler(req,res) {
       if (!existing) { const copy = {...lead}; delete copy.storagePath; await writePrivateJson(lead.storagePath,copy); }
     }
   }
+  await writeAuditEvent("restore","backup",pathname,"Sauvegarde restaurée.");
   return sendJson(res,200,{ok:true,restored:pathname});
 }

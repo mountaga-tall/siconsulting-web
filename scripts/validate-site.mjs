@@ -14,7 +14,6 @@ const menu = [
   ['incinerateur.html','incinerator','navIncinerator'],
   ['entreprise.html','enterprise','navEnterprise'],
   ['documentation.html','documentation','navDocumentation'],
-  ['administration.html','administration','navAdministration'],
   ['coordonnees.html','coordinates','navCoordinates']
 ];
 const assets = [
@@ -55,6 +54,9 @@ assert.equal(getWhatsAppNumber({phone:"+223 77 19 80 80",phoneInternational:"+49
 
 for (const [page, html] of htmlByPage) {
   assert.match(html, /^<!doctype html>/i, page + ": missing doctype");
+  assert.ok(html.includes('rel="canonical"') && html.includes('hreflang="fr"') && html.includes('hreflang="en"') && html.includes('hreflang="pt"'), page + ": static canonical and hreflang links are missing");
+  assert.ok(!html.includes('data-nav="administration"'), page + ": private Administration must not appear in public navigation");
+  assert.ok(html.includes('data-i18n="brandRegion"'), page + ": company regional label must be localized in the page shell");
   assert.match(html, /<\/body>\s*<\/html>\s*$/i, page + ": document is not closed");
   for (const required of ['id="main-content"','href="manifest.webmanifest"','href="icon-192.svg"','src="icon-192.svg"','data-lang="fr"','id="themeToggle"','id="menuToggle"']) {
     assert.ok(html.includes(required), page + ": missing " + required);
@@ -127,24 +129,41 @@ assert.ok(readFileSync("index.html","utf8").includes("accueil.html"), "Root inde
 assert.ok(readFileSync("administration.html","utf8").includes('name="robots" content="noindex,nofollow,noarchive"'), "Administration must remain noindex");
 assert.ok(readFileSync("admin-guide.html","utf8").includes("administration.html"), "Admin guide must link to the new administration URL");
 assert.ok(readFileSync("robots.txt","utf8").includes("Disallow: /administration.html"), "Robots must exclude the private administration URL");
-assert.ok(readFileSync("sitemap.xml","utf8").includes("/incinerateur.html"), "Sitemap must include the dedicated incinerator page");
+assert.ok(readFileSync("sitemap.xml","utf8").includes("/fr/incinerateur.html"), "Sitemap must include the French incinerator URL");
+const sitemapSource=readFileSync("sitemap.xml","utf8");
+assert.equal((sitemapSource.match(/<loc>/g)||[]).length,27,"Sitemap must list all 9 public pages in 3 languages");
+for(const language of languages) assert.ok(sitemapSource.includes("https://www.siconsultingsarl.com/"+language+"/accueil.html"),"Sitemap is missing "+language+" localized URLs");
+assert.ok(sitemapSource.includes('hreflang="x-default"'),"Sitemap must include x-default alternates");
+const vercelConfig=JSON.parse(readFileSync("vercel.json","utf8"));
+for(const language of languages) {
+  assert.ok(vercelConfig.redirects.some(route=>route.source==="/"+language+"/"&&route.destination==="/"+language+"/accueil.html"),"Locale root redirect missing for "+language);
+  assert.ok(vercelConfig.rewrites.some(route=>route.source==="/"+language+"/:path*"),"Locale path rewrite missing for "+language);
+}
+assert.ok(readFileSync("accueil.html","utf8").includes('"@type":"Organization"'), "Home page must expose Organization structured data");
 assert.ok(!readFileSync("sitemap.xml","utf8").includes("administration.html"), "Private administration must not be indexed");
 
-const requiredNavKeys = ["mainNavigation","navHome","navProducts","navIncinerator","navEnterprise","navDocumentation","navAdministration","navCoordinates"];
+const requiredNavKeys = ["mainNavigation","navHome","navProducts","navIncinerator","navEnterprise","navDocumentation","navCoordinates"];
 for (const language of languages) for (const key of requiredNavKeys) {
   assert.ok(translations[language][key], "Missing " + language + " navigation translation: " + key);
 }
 for (const key of ["titleProducts","titleIncinerator","titleEnterprise","titleDocumentation","titleCoordinates","descProducts","descIncinerator","descEnterprise","descDocumentation","descCoordinates","placeholderDesiredDate","placeholderDatasheetMessage","incineratorPageTitle","incineratorPageLead"]) {
   for (const language of languages) assert.ok(translations[language][key], "Missing " + language + " page/form translation: " + key);
 }
+for (const key of ["goldCircuitTitle","goldCircuitLead","goldCipTitle","goldCilTitle","goldCicTitle","goldCircuitDisclaimer"]) {
+  for (const language of languages) assert.ok(translations[language][key], "Missing "+language+" gold recovery circuit copy: "+key);
+}
 for (const [language, brand] of [["fr","HYDRAFFIN®"],["en","HYDRAFFIN®"],["pt","HYDRAFFIN®"]]) {
   assert.equal(translations[language].waterTitle, brand, language + ": water brand spelling must be HYDRAFFIN®");
 }
-assert.ok(script.includes("products:'navProducts'") && script.includes("incinerator:'navIncinerator'"), "Current-page navigation labels must use the seven new page identities");
+assert.ok(script.includes("products:'navProducts'") && script.includes("incinerator:'navIncinerator'") && !script.includes("administration:'navAdministration'"), "Current-page labels must cover only public site sections");
 assert.ok(script.includes("$$('[data-lang]').forEach"), "All language buttons must be updated as a collection");
 assert.ok(!script.includes("    $('[data-lang]').forEach"), "A single querySelector must never be used as a collection");
 assert.ok(script.indexOf("scanWowRoot();") < script.indexOf("classList.add('reveal-ready')"), "Reveal mode must only start after reveal initialization");
 assert.ok(script.includes("store.get('si-language')"), "Selected language must be restored on subsequent visits");
+assert.ok(script.includes("routeLanguage") && script.includes("localizedPath"), "Locale-specific URLs must drive the active site language");
+assert.ok(script.includes("hreflang") && script.includes('rel="canonical"'), "Language switching must update canonical and hreflang metadata");
+assert.ok(script.includes("isLegacyPublicUrl") && script.includes("window.location.replace(localizedPath(currentLanguage)"), "Legacy unprefixed page URLs must redirect to the selected locale");
+assert.ok(script.includes("hreflang") && script.includes("rel=\"canonical\""), "Canonical and hreflang tags must be generated for every locale");
 assert.ok(css.includes(".site-header .language-switcher .language-flag"), "SVG language flags must have explicit responsive styling");
 for (const selector of ["$('[data-i18n-alt]')","$('[data-i18n-placeholder]')","$('[data-i18n-aria-label]')","$('[data-i18n-title]')"]) assert.ok(script.includes(selector), "All matching translated attributes must be updated: " + selector);
 const cmsSource = readFileSync("site-cms.js","utf8");
@@ -168,9 +187,25 @@ const serverSource = readFileSync("lib/server.js", "utf8");
 assert.ok(serverSource.includes('whatsapp: "4917662176721"'), "Default company WhatsApp must be the official +49 number");
 assert.ok(serverSource.includes("configured !== local") && serverSource.includes("international"), "Legacy WhatsApp equal to the Mali number must resolve to the international contact");
 assert.ok(readFileSync("admin.js","utf8").includes("settingWhatsapp:officialWhatsapp"), "CMS editor must show the migrated official WhatsApp setting");
+const leadsAdminSource=readFileSync("backend/admin/leads.js","utf8");
+for(const stage of ["new","qualified","in_progress","quote_sent","won","lost","closed"]) assert.ok(leadsAdminSource.includes('"'+stage+'"'), "CRM backend is missing pipeline stage "+stage);
+assert.ok(adminJs.includes("data-lead-assignee") && adminJs.includes("data-lead-followup") && adminJs.includes("data-lead-notes"), "CRM lead cards must support assignment, follow-up and internal notes");
+assert.ok(adminHtml.includes('id="statFollowUps"') && adminHtml.includes('value="follow_up"'), "Dashboard must display overdue follow-ups");
 assert.ok(readFileSync("administration.html","utf8").includes("WhatsApp officiel SI Consulting (+49)"), "CMS must identify the official +49 contact");
 assert.ok(readFileSync("backend/leads.js","utf8").includes("getWhatsAppNumber"), "Lead confirmation must use the official company WhatsApp setting");
 assert.ok(script.includes("result.whatsapp || '4917662176721'"), "Lead confirmation fallback must be the +49 company number");
+const quoteBackend=readFileSync("backend/admin/quotes.js","utf8");
+for(const field of ["clientName","company","email","product","reference","quantity","unitPrice","packaging","destination","validity"]) assert.ok(quoteBackend.includes(field),"Quote backend missing "+field);
+assert.ok(quoteBackend.includes("quote.total") && quoteBackend.includes("writePrivateJson"),"Quotes must be calculated and stored privately");
+assert.ok(quoteBackend.includes("quotePrefix") && quoteBackend.includes("nextSequence"),"Quote numbers must remain sequential within the calendar year");
+const auditSource=readFileSync("backend/admin/audit.js","utf8");
+assert.ok(auditSource.includes("requireAdmin") && auditSource.includes("audit-log.json"), "Audit journal must require authentication and use private storage");
+for(const path of ["backend/admin/content.js","backend/admin/leads.js","backend/admin/quotes.js","backend/admin/documents.js","backend/admin/password.js","backend/admin/restore.js"]) assert.ok(readFileSync(path,"utf8").includes("writeAuditEvent"),"Missing admin audit event in "+path);
+
+assert.ok(!quoteBackend.includes(String.raw`\\s`) && !quoteBackend.includes(String.raw`\\d`),"Quote validators must use standard single-backslash regex classes");
+const auditSources=["lib/server.js","backend/admin/content.js","backend/admin/leads.js","backend/admin/quotes.js","backend/admin/documents.js","backend/admin/password.js","backend/admin/restore.js"].map(path=>readFileSync(path,"utf8"));
+assert.ok(auditSources.every(source=>source.includes("writeAuditEvent") || source.includes("export async function writeAuditEvent")), "Admin mutations must write to the audit journal");
+assert.ok(readFileSync("backend/admin/audit.js","utf8").includes("requireAdmin"), "Audit journal must remain protected by admin authentication");
 
 assert.ok(readFileSync("administration.html","utf8").includes('id="pageEditorLanguage"'), "Admin must expose a FR/EN/PT page editor");
 for (const id of ["newsTitleEn","newsDateEn","newsSummaryEn","newsTitlePt","newsDatePt","newsSummaryPt"]) assert.ok(readFileSync("administration.html","utf8").includes('id="'+id+'"'), "Admin news editor is missing "+id);
@@ -210,12 +245,12 @@ assert.ok(sw.includes("requestUrl.pathname.startsWith('/api/')"), "Service worke
 
 const apiEntrypoints = readdirSync("api",{withFileTypes:true}).filter(item => item.isFile() && item.name.endsWith(".js")).map(item => item.name);
 assert.deepEqual(apiEntrypoints, ["index.js"], "Vercel must expose one API function to stay within the Hobby function limit");
-for (const path of ["api/index.js","backend/leads.js","backend/site-content.js","backend/admin/content.js","backend/admin/leads.js","backend/admin/document-link.js","backend/requested-document.js","backend/backup.js"]) {
+for (const path of ["api/index.js","backend/leads.js","backend/site-content.js","backend/admin/content.js","backend/admin/leads.js","backend/admin/quotes.js","backend/admin/audit.js","backend/admin/documents.js","backend/admin/password.js","backend/admin/restore.js","backend/admin/document-link.js","backend/requested-document.js","backend/backup.js"]) {
   assert.ok(existsSync(path), "Missing consolidated API module: " + path);
 }
 const apiRouter = await import("../api/index.js");
 const requiredApiRoutes = [
-  "/api/admin/attachment","/api/admin/backups","/api/admin/content","/api/admin/document-link",
+  "/api/admin/attachment","/api/admin/audit","/api/admin/backups","/api/admin/content","/api/admin/quotes","/api/admin/document-link",
   "/api/admin/document","/api/admin/documents","/api/admin/export","/api/admin/leads",
   "/api/admin/password","/api/admin/restore","/api/admin/upload","/api/auth/login",
   "/api/auth/session","/api/backup","/api/lead-attachment","/api/leads","/api/media",
@@ -227,6 +262,8 @@ const rewriteTests = [
   [{url:"/api?path=admin/leads",query:{path:"admin/leads"}}, "/api/admin/leads"],
   [{url:"/api?path=auth/session",query:{path:"auth/session"}}, "/api/auth/session"],
   [{url:"/api?path=site-content",query:{path:"site-content"}}, "/api/site-content"],
+  [{url:"/api?path=admin/audit",query:{path:"admin/audit"}}, "/api/admin/audit"],
+  [{url:"/api?path=admin/quotes",query:{path:"admin/quotes"}}, "/api/admin/quotes"],
   [{url:"/api?path=media",query:{path:"media",pathname:"media/public/test.webp"}}, "/api/media"],
   [{url:"/api?path=lead-attachment",query:{path:"lead-attachment"}}, "/api/lead-attachment"]
 ];
@@ -270,6 +307,10 @@ const adminHtml = readFileSync("administration.html","utf8");
 const adminJs = readFileSync("admin.js","utf8");
 assert.ok(adminHtml.includes('data-tab="pages"') && adminHtml.includes('id="pageEditorSelect"') && adminHtml.includes('id="savePageFieldsButton"'), "Admin page editor UI is missing");
 assert.ok(adminHtml.includes('data-section="leads"') && adminHtml.includes('id="leadList"'), "Admin leads inbox UI is missing");
+assert.ok(adminHtml.includes('data-section="quotes"') && adminHtml.includes('id="quoteForm"') && adminHtml.includes('id="quoteList"'), "Admin quote module UI is missing");
+assert.ok(adminHtml.includes('id="auditList"') && adminHtml.includes('id="refreshAuditButton"'), "Admin audit history UI is missing");
+assert.ok(adminJs.includes("/api/admin/audit") && adminJs.includes("renderAudit"), "Admin must load the private audit journal");
+assert.ok(adminJs.includes("/api/admin/quotes") && adminJs.includes("window.print()"), "Admin must save quotes privately and support browser PDF printing");
 for (const [value, label] of [["products","Produits"],["incinerator","Incinérateur"],["enterprise","Entreprise"],["documentation","Documentation"],["coordinates","Coordonnées"]]) {
   assert.ok(adminHtml.includes('<option value="' + value + '">' + label + '</option>'), "Admin editor selector is missing " + label);
 }
@@ -306,4 +347,4 @@ for (const [name, source] of [["script.js", script], ["style.css", css], ["trans
 }
 
 assert.ok(translations.fr.contactGermany === "INTERNATIONAL" && translations.en.contactGermany === "INTERNATIONAL" && translations.pt.contactGermany === "INTERNACIONAL", "International number must be labelled as SI Consulting international contact in all locales");
-console.log("Site validation passed: exact seven-page menu, new URLs, FR/EN/PT translations, official +49 WhatsApp routing, enquiry server-side validation, admin authentication, 19 API routes, local assets, responsive breakpoints and PWA cache.");
+console.log("Site validation passed: public navigation, FR/EN/PT localized URLs and translations, SEO metadata, official +49 WhatsApp routing, CRM pipeline, private quotes and audit history, enquiry validation, admin authentication, API routes, local assets, responsive breakpoints and PWA cache.");

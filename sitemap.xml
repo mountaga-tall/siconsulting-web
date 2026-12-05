@@ -1,12 +1,192 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.siconsultingsarl.com/accueil.html</loc></url>
-  <url><loc>https://www.siconsultingsarl.com/produits.html</loc></url>
-  <url><loc>https://www.siconsultingsarl.com/incinerateur.html</loc></url>
-  <url><loc>https://www.siconsultingsarl.com/entreprise.html</loc></url>
-  <url><loc>https://www.siconsultingsarl.com/documentation.html</loc></url>
-  <url><loc>https://www.siconsultingsarl.com/coordonnees.html</loc></url>
-  <url><loc>https://www.siconsultingsarl.com/actualites.html</loc></url>
-  <url><loc>https://www.siconsultingsarl.com/mentions-legales.html</loc></url>
-  <url><loc>https://www.siconsultingsarl.com/confidentialite.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.siconsultingsarl.com/fr/accueil.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/accueil.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/accueil.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/accueil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/accueil.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/en/accueil.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/accueil.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/accueil.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/accueil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/accueil.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/pt/accueil.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/accueil.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/accueil.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/accueil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/accueil.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/fr/produits.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/produits.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/en/produits.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/produits.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/pt/produits.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/produits.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/produits.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/fr/incinerateur.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/incinerateur.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/incinerateur.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/incinerateur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/incinerateur.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/en/incinerateur.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/incinerateur.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/incinerateur.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/incinerateur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/incinerateur.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/pt/incinerateur.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/incinerateur.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/incinerateur.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/incinerateur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/incinerateur.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/fr/entreprise.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/entreprise.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/entreprise.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/entreprise.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/entreprise.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/en/entreprise.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/entreprise.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/entreprise.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/entreprise.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/entreprise.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/pt/entreprise.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/entreprise.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/entreprise.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/entreprise.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/entreprise.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/fr/documentation.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/documentation.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/en/documentation.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/documentation.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/pt/documentation.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/documentation.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/fr/coordonnees.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/coordonnees.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/coordonnees.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/coordonnees.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/coordonnees.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/en/coordonnees.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/coordonnees.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/coordonnees.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/coordonnees.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/coordonnees.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/pt/coordonnees.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/coordonnees.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/coordonnees.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/coordonnees.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/coordonnees.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/fr/actualites.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/actualites.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/en/actualites.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/actualites.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/pt/actualites.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/actualites.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/fr/mentions-legales.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/en/mentions-legales.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/pt/mentions-legales.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/fr/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/en/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://www.siconsultingsarl.com/pt/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.siconsultingsarl.com/pt/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.siconsultingsarl.com/fr/confidentialite.html"/>
+  </url>
 </urlset>

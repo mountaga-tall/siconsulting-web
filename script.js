@@ -12,8 +12,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const browserLanguage = (navigator.language || 'fr').slice(0, 2).toLowerCase();
     return ['en', 'pt'].includes(browserLanguage) ? browserLanguage : 'fr';
   };
+  const routeLanguage = window.location.pathname.match(/^\/(fr|en|pt)(?:\/|$)/)?.[1] || null;
   const savedLanguage = store.get('si-language');
-  let currentLanguage = ['fr', 'en', 'pt'].includes(savedLanguage) ? savedLanguage : languageFromBrowser();
+  let currentLanguage = routeLanguage || (['fr', 'en', 'pt'].includes(savedLanguage) ? savedLanguage : languageFromBrowser());
+  const localizedPath = (language) => {
+    const path = window.location.pathname.replace(/^\/(?:fr|en|pt)(?=\/|$)/, '') || '/accueil.html';
+    return '/' + language + (path.startsWith('/') ? path : '/' + path);
+  };
+  const isLegacyPublicUrl = /^\/(?:accueil|produits|incinerateur|entreprise|documentation|coordonnees|actualites|mentions-legales|confidentialite)\.html$/.test(window.location.pathname);
+  if (!routeLanguage && isLegacyPublicUrl) {
+    window.location.replace(localizedPath(currentLanguage) + window.location.search + window.location.hash);
+  }
+  const updateLocalizedSeo = (language) => {
+    const canonicalUrl = window.location.origin + localizedPath(language);
+    let canonical = $('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.append(canonical); }
+    canonical.href = canonicalUrl;
+    ['fr','en','pt'].forEach((locale) => {
+      let alternate = $('link[rel="alternate"][hreflang="' + locale + '"]');
+      if (!alternate) { alternate = document.createElement('link'); alternate.rel = 'alternate'; alternate.hreflang = locale; document.head.append(alternate); }
+      alternate.href = window.location.origin + localizedPath(locale);
+    });
+    let defaultAlternate = $('link[rel="alternate"][hreflang="x-default"]');
+    if (!defaultAlternate) { defaultAlternate = document.createElement('link'); defaultAlternate.rel = 'alternate'; defaultAlternate.hreflang = 'x-default'; document.head.append(defaultAlternate); }
+    defaultAlternate.href = window.location.origin + localizedPath('fr');
+    const ogUrl = $('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = canonicalUrl;
+    let ogLocale = $('meta[property="og:locale"]');
+    if (!ogLocale) { ogLocale = document.createElement('meta'); ogLocale.setAttribute('property','og:locale'); document.head.append(ogLocale); }
+    ogLocale.content = ({fr:'fr_FR',en:'en_GB',pt:'pt_PT'})[language] || 'fr_FR';
+  };
   const refreshIcons = () => {
     if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
   };
@@ -76,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ogTitle && titleKey && dictionary[titleKey]) ogTitle.setAttribute('content', dictionary[titleKey]);
     const ogDescription = $('meta[property="og:description"]');
     if (ogDescription && descriptionKey && dictionary[descriptionKey]) ogDescription.setAttribute('content', dictionary[descriptionKey]);
-    const navKeys = {home:'navHome',products:'navProducts',incinerator:'navIncinerator',enterprise:'navEnterprise',documentation:'navDocumentation',administration:'navAdministration',coordinates:'navCoordinates'};
+    const navKeys = {home:'navHome',products:'navProducts',incinerator:'navIncinerator',enterprise:'navEnterprise',documentation:'navDocumentation',coordinates:'navCoordinates'};
     $$('[data-nav]').forEach((link) => {
       if (link.dataset.nav === document.body.dataset.page) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -85,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateThemeControl(document.documentElement.dataset.theme || 'dark');
     updateMenuControl($('#menuToggle')?.getAttribute('aria-expanded') === 'true');
     if (persist) store.set('si-language', language);
+    updateLocalizedSeo(language);
     refreshIcons();
     if (typeof window.SI_CMS_UPDATE_LANGUAGE === 'function') { try { window.SI_CMS_UPDATE_LANGUAGE(language); } catch (error) { console.warn('CMS language refresh failed:', error); } }
   };
@@ -93,7 +122,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const button = event.target instanceof Element ? event.target.closest('.language-switcher [data-lang]') : null;
     if (!button || !translations[button.dataset.lang]) return;
     event.preventDefault();
-    applyLanguage(button.dataset.lang);
+    const target = localizedPath(button.dataset.lang) + window.location.search + window.location.hash;
+    if (target !== window.location.pathname + window.location.search + window.location.hash) window.location.assign(target);
+    else applyLanguage(button.dataset.lang);
   }, true);
   window.SI_SET_LANGUAGE = (language) => applyLanguage(language);
   window.addEventListener('storage', (event) => {

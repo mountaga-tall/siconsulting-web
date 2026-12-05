@@ -7,6 +7,18 @@
   ],
   "rewrites": [
     {
+      "source": "/fr/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/pt/:path*",
+      "destination": "/:path*"
+    },
+    {
       "source": "/api/:path*",
       "destination": "/api?path=:path*"
     }
@@ -58,6 +70,38 @@
           "value": "noindex, nofollow, noarchive"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/fr",
+      "destination": "/fr/accueil.html",
+      "permanent": true
+    },
+    {
+      "source": "/fr/",
+      "destination": "/fr/accueil.html",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/en/accueil.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "destination": "/en/accueil.html",
+      "permanent": true
+    },
+    {
+      "source": "/pt",
+      "destination": "/pt/accueil.html",
+      "permanent": true
+    },
+    {
+      "source": "/pt/",
+      "destination": "/pt/accueil.html",
+      "permanent": true
     }
   ]
 }
