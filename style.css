@@ -778,6 +778,12 @@ html[data-theme="light"] :where(.solution-card, .tech-card, .method-card, .tech-
 .infinite-carousel:before,.infinite-carousel:after{content:"";position:absolute;z-index:2;top:0;bottom:16px;width:8%;pointer-events:none}
 .infinite-carousel:before{left:0;background:linear-gradient(90deg,var(--page),transparent)}
 .infinite-carousel:after{right:0;background:linear-gradient(270deg,var(--page),transparent)}
+.carousel-controls{position:absolute;z-index:4;inset:0 5% 16px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.carousel-arrow{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid var(--line-strong);border-radius:50%;background:var(--surface-strong);color:var(--text);box-shadow:var(--shadow-soft);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);cursor:pointer;pointer-events:auto;transition:transform .2s,border-color .2s,background .2s}
+.carousel-arrow svg{width:20px;height:20px}
+.carousel-arrow:hover{transform:scale(1.08);border-color:var(--gold);background:var(--surface)}
+.carousel-arrow:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.carousel-manual .infinite-carousel-track{animation:none!important;transform:translate3d(var(--carousel-manual-offset,0px),0,0);transition:transform .48s cubic-bezier(.2,.7,.2,1)}
 .infinite-carousel-track{display:flex!important;align-items:stretch;gap:18px;width:max-content;min-width:max-content;animation:si-carousel-marquee var(--carousel-duration,32s) linear infinite;will-change:transform}
 .infinite-carousel:hover .infinite-carousel-track,.infinite-carousel:focus-within .infinite-carousel-track{animation-play-state:paused}
 .infinite-carousel-track>*{flex:0 0 clamp(265px,29vw,370px);width:clamp(265px,29vw,370px);min-width:0;max-width:none}
@@ -786,15 +792,15 @@ html[data-theme="light"] :where(.solution-card, .tech-card, .method-card, .tech-
 .infinite-carousel .news-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s}
 .infinite-carousel .news-photo:hover img{transform:scale(1.06);filter:saturate(1.12)}
 .infinite-carousel .tech-family-card,.infinite-carousel .method-card{height:100%;min-height:225px}
-.infinite-carousel .carousel-clone{pointer-events:none}
+.infinite-carousel .carousel-clone{pointer-events:auto}
 @keyframes si-carousel-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--carousel-offset, -50%),0,0)}}
 .solution-card:before,.tech-card:before,.method-card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(245,189,82,.13),transparent 68%);transition:opacity .35s}
 .solution-card:hover:before,.tech-card:hover:before,.method-card:hover:before{opacity:1}
 .solution-card,.tech-card,.method-card{transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));}
 .header-tools,.language-switcher{position:relative;z-index:5;pointer-events:auto}
 .language-switcher button{position:relative;z-index:6;pointer-events:auto;touch-action:manipulation}
-@media(max-width:900px){.infinite-carousel-track>*{flex-basis:clamp(245px,72vw,330px);width:clamp(245px,72vw,330px)}.infinite-carousel{mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%)}}
-@media(prefers-reduced-motion:reduce){.infinite-carousel-track{animation:none!important;transform:none!important}.infinite-carousel{overflow-x:auto;mask-image:none;scrollbar-width:thin}.infinite-carousel:before,.infinite-carousel:after{display:none}.infinite-carousel-track{width:max-content}}
+@media(max-width:900px){.infinite-carousel-track>*{flex-basis:clamp(245px,72vw,330px);width:clamp(245px,72vw,330px)}.infinite-carousel{mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%)}.carousel-arrow{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.infinite-carousel-track{animation:none!important;transform:none!important}.infinite-carousel{overflow-x:auto;mask-image:none;scrollbar-width:thin}.infinite-carousel:before,.infinite-carousel:after{display:none}.infinite-carousel-track{width:max-content}.infinite-carousel.carousel-manual .infinite-carousel-track{transform:translate3d(var(--carousel-manual-offset,0px),0,0)!important;transition:none!important}}
 
 .gold-circuit-section{position:relative}
 .gold-circuit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
