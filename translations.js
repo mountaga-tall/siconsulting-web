@@ -823,3 +823,6 @@ Object.assign(window.SI_TRANSLATIONS.pt, {
   goldCicText:"A solução com ouro dissolvido atravessa colunas preenchidas com carvão ativado, de acordo com o projeto da instalação.",
   goldCircuitDisclaimer:"Esquemas pedagógicos simplificados e não contratuais. As etapas, capacidades, parâmetros operacionais e desempenho devem ser validados pela equipa técnica e pelo fabricante para cada projeto."
 });
+Object.assign(window.SI_TRANSLATIONS.fr, {carouselNavigation:"Navigation du carrousel",carouselPrevious:"Faire défiler vers la gauche",carouselNext:"Faire défiler vers la droite"});
+Object.assign(window.SI_TRANSLATIONS.en, {carouselNavigation:"Carousel navigation",carouselPrevious:"Scroll left",carouselNext:"Scroll right"});
+Object.assign(window.SI_TRANSLATIONS.pt, {carouselNavigation:"Navegação do carrossel",carouselPrevious:"Deslizar para a esquerda",carouselNext:"Deslizar para a direita"});
