@@ -332,6 +332,18 @@ assert.ok(css.includes("@media(min-width:901px) and (max-width:1280px)"), "Table
 assert.ok(readFileSync("vercel.json","utf8").includes("X-Content-Type-Options"), "Security headers must be configured at the edge");
 assert.match(script, /const initInfiniteCarousel[\s\S]*?\$\$\s*\(selector\)\.forEach/, "Infinite carousels must iterate over every matching container");
 assert.ok(script.includes("initInfiniteCarousel('.solution-grid'") && script.includes("initInfiniteCarousel('.method-grid'"), "Carousel initializers are missing");
+assert.ok(script.includes("carousel-controls") && script.includes("carousel-arrow") && script.includes("carousel-manual"), "Carousels must expose working two-way navigation controls");
+assert.ok(css.includes(".infinite-carousel .carousel-clone{pointer-events:auto}"), "Visible duplicated cards must keep their links clickable");
+for (const language of languages) {
+  assert.ok(translations[language].carouselNavigation && translations[language].carouselPrevious && translations[language].carouselNext, "Carousel controls must be translated for " + language);
+}
+const homeSolutionLinks = [...htmlByPage.get("accueil.html").matchAll(/<a class="solution-card[^\"]*" href="([^\"]+)"/g)].map(match => match[1]);
+assert.ok(homeSolutionLinks.includes("produits.html#gold"), "Mining activated-carbon card must link to its product section");
+for (const href of homeSolutionLinks) {
+  const [path, hash] = href.split("#");
+  assert.ok(htmlByPage.has(path), "Home solution card points to a missing page: " + href);
+  if (hash) assert.ok(htmlByPage.get(path).includes('id="' + hash + '"'), "Home solution card points to a missing section: " + href);
+}
 for (const page of pages) {
   const html = htmlByPage.get(page);
   assert.match(html, /data-site-whatsapp[^>]*href="https:\/\/wa\.me\/4917662176721/, page + ": WhatsApp fallback must use the official company +49 number");
