@@ -317,6 +317,26 @@ for (const [value, label] of [["products","Produits"],["incinerator","Incinérat
 }
 const cmsKeys = [...htmlByPage.values()].flatMap(html => [...html.matchAll(/data-cms-field="([^"]+)"/g)].map(match => match[1]));
 assert.equal(cmsKeys.length, new Set(cmsKeys).size, "CMS field keys must be unique across public pages");
+
+const sirexePage = htmlByPage.get("actualites.html");
+assert.ok(sirexePage.includes('data-cms-field="news.gallery.title"'), "SIREXE gallery heading must remain editable in the CMS");
+assert.ok(sirexePage.includes('data-cms-field="news.gallery.lead"'), "SIREXE gallery introduction must remain editable in the CMS");
+assert.ok(!sirexePage.includes('class="news-feature'), "The old SIREXE event feature block must be removed");
+assert.ok(!sirexePage.includes("Retour en images.") && !sirexePage.includes("news-gallery-featured"), "The duplicate SIREXE photo section must be removed");
+const sirexeCards = [...sirexePage.matchAll(/<figure class="news-photo reveal">[\\s\\S]*?data-lightbox="sirexe"[\\s\\S]*?<\\/figure>/g)];
+assert.equal(sirexeCards.length, 44, "The consolidated SIREXE gallery must contain 44 unique photographs");
+const sirexePaths = sirexeCards.map(match => match[0].match(/data-lightbox="sirexe"><img src="([^"]+)"/)?.[1]).filter(Boolean);
+assert.equal(sirexePaths.length, 44, "Every SIREXE gallery card must contain a linked image");
+assert.equal(new Set(sirexePaths).size, 44, "The SIREXE gallery must not show duplicate image paths");
+for (const [index, card] of sirexeCards.entries()) {
+  for (const language of languages) assert.ok(card[0].includes('data-locale="' + language + '"'), "SIREXE caption " + (index+1) + " is missing " + language);
+  assert.ok(card[0].includes('data-i18n-alt="sirexeGalleryPhotoAlt"'), "SIREXE photo " + (index+1) + " is missing its localized alternative text");
+}
+for (const language of languages) {
+  assert.ok(translations[language].newsGalleryEyebrow && translations[language].newsGalleryTitle && translations[language].newsGalleryLead, "SIREXE gallery heading is not translated for " + language);
+  assert.ok(translations[language].sirexeGalleryPhotoAlt, "SIREXE gallery alternative text is not translated for " + language);
+}
+
 const schemaSection = adminJs.slice(adminJs.indexOf("const PAGE_EDITORS"), adminJs.indexOf("async function api"));
 const editorKeys = [...schemaSection.matchAll(/\["([a-z][a-z0-9]*(?:\.[a-z][a-z0-9]*){1,3})","/g)].map(match => match[1]);
 for (const key of cmsKeys) assert.ok(editorKeys.includes(key), "Page CMS field has no editor: " + key);
