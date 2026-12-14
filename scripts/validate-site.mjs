@@ -323,7 +323,7 @@ assert.ok(sirexePage.includes('data-cms-field="news.gallery.title"'), "SIREXE ga
 assert.ok(sirexePage.includes('data-cms-field="news.gallery.lead"'), "SIREXE gallery introduction must remain editable in the CMS");
 assert.ok(!sirexePage.includes('class="news-feature'), "The old SIREXE event feature block must be removed");
 assert.ok(!sirexePage.includes("Retour en images.") && !sirexePage.includes("news-gallery-featured"), "The duplicate SIREXE photo section must be removed");
-const sirexeCards = [...sirexePage.matchAll(/<figure class="news-photo reveal">[\\s\\S]*?data-lightbox="sirexe"[\\s\\S]*?<\\/figure>/g)];
+const sirexeCards = [...sirexePage.matchAll(/<figure class="news-photo reveal">.*?<\/figure>/g)].filter(match => match[0].includes('data-lightbox="sirexe"'));
 assert.equal(sirexeCards.length, 44, "The consolidated SIREXE gallery must contain 44 unique photographs");
 const sirexePaths = sirexeCards.map(match => match[0].match(/data-lightbox="sirexe"><img src="([^"]+)"/)?.[1]).filter(Boolean);
 assert.equal(sirexePaths.length, 44, "Every SIREXE gallery card must contain a linked image");
