@@ -491,5 +491,55 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast((translations[currentLanguage] || translations.fr).installReady || 'App installed.');
   });
   window.addEventListener('offline', () => showToast((translations[currentLanguage] || translations.fr).offline || 'You are offline.'));
+  // Accessible full-size viewer for the provided SIREXE and Gold Recovery images.
+  const lightbox = document.createElement('div');
+  lightbox.className = 'media-lightbox';
+  lightbox.hidden = true;
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  const lightboxClose = document.createElement('button');
+  lightboxClose.className = 'media-lightbox-close';
+  lightboxClose.type = 'button';
+  lightboxClose.textContent = '×';
+  lightboxClose.setAttribute('data-lightbox-close', '');
+  const lightboxFigure = document.createElement('figure');
+  const lightboxImage = document.createElement('img');
+  const lightboxCaption = document.createElement('figcaption');
+  lightboxFigure.append(lightboxImage, lightboxCaption);
+  lightbox.append(lightboxClose, lightboxFigure);
+  document.body.appendChild(lightbox);
+  let lightboxReturnFocus = null;
+  const closeMediaLightbox = () => {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove('media-lightbox-open');
+    lightboxImage.removeAttribute('src');
+    lightboxReturnFocus?.focus();
+  };
+  document.addEventListener('click', (event) => {
+    const trigger = event.target instanceof Element ? event.target.closest('[data-lightbox]') : null;
+    if (trigger) {
+      const preview = trigger.querySelector('img') || trigger;
+      const source = trigger.getAttribute('href') || preview.currentSrc || preview.src;
+      if (!source) return;
+      event.preventDefault();
+      lightboxReturnFocus = trigger;
+      lightboxImage.src = source;
+      lightboxImage.alt = preview.alt || '';
+      lightboxCaption.textContent = preview.alt || '';
+      const labels = { fr: 'Fermer', en: 'Close', pt: 'Fechar' };
+      lightboxClose.setAttribute('aria-label', labels[document.documentElement.lang] || 'Close');
+      lightbox.setAttribute('aria-label', preview.alt || 'Image preview');
+      lightbox.hidden = false;
+      document.body.classList.add('media-lightbox-open');
+      lightboxClose.focus();
+      return;
+    }
+    if (event.target === lightbox || (event.target instanceof Element && event.target.closest('[data-lightbox-close]'))) closeMediaLightbox();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMediaLightbox();
+  });
+  lightboxClose.addEventListener('click', closeMediaLightbox);
   applyLanguage(currentLanguage, false);
 });
