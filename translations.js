@@ -826,3 +826,18 @@ Object.assign(window.SI_TRANSLATIONS.pt, {
 Object.assign(window.SI_TRANSLATIONS.fr, {carouselNavigation:"Navigation du carrousel",carouselPrevious:"Faire défiler vers la gauche",carouselNext:"Faire défiler vers la droite"});
 Object.assign(window.SI_TRANSLATIONS.en, {carouselNavigation:"Carousel navigation",carouselPrevious:"Scroll left",carouselNext:"Scroll right"});
 Object.assign(window.SI_TRANSLATIONS.pt, {carouselNavigation:"Navegação do carrossel",carouselPrevious:"Deslizar para a esquerda",carouselNext:"Deslizar para a direita"});
+Object.assign(window.SI_TRANSLATIONS.fr, {
+  newsGalleryTitle:"Toutes les photos du salon.",
+  newsGalleryLead:"Toutes les photographies du SIREXE 2026 réunies dans une seule galerie.",
+  sirexeGalleryPhotoAlt:"Photographie du SIREXE 2026"
+});
+Object.assign(window.SI_TRANSLATIONS.en, {
+  newsGalleryTitle:"All photos from the event.",
+  newsGalleryLead:"All photographs from SIREXE 2026, brought together in one gallery.",
+  sirexeGalleryPhotoAlt:"SIREXE 2026 photograph"
+});
+Object.assign(window.SI_TRANSLATIONS.pt, {
+  newsGalleryTitle:"Todas as fotografias do evento.",
+  newsGalleryLead:"Todas as fotografias da SIREXE 2026 reunidas numa única galeria.",
+  sirexeGalleryPhotoAlt:"Fotografia da SIREXE 2026"
+});
