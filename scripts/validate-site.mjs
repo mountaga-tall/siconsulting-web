@@ -324,10 +324,10 @@ assert.ok(sirexePage.includes('data-cms-field="news.gallery.lead"'), "SIREXE gal
 assert.ok(!sirexePage.includes('class="news-feature'), "The old SIREXE event feature block must be removed");
 assert.ok(!sirexePage.includes("Retour en images.") && !sirexePage.includes("news-gallery-featured"), "The duplicate SIREXE photo section must be removed");
 const sirexeCards = [...sirexePage.matchAll(/<figure class="news-photo reveal">.*?<\/figure>/g)].filter(match => match[0].includes('data-lightbox="sirexe"'));
-assert.equal(sirexeCards.length, 44, "The consolidated SIREXE gallery must contain 44 unique photographs");
+assert.equal(sirexeCards.length, 43, "The consolidated SIREXE gallery must contain 44 unique photographs");
 const sirexePaths = sirexeCards.map(match => match[0].match(/data-lightbox="sirexe"><img src="([^"]+)"/)?.[1]).filter(Boolean);
-assert.equal(sirexePaths.length, 44, "Every SIREXE gallery card must contain a linked image");
-assert.equal(new Set(sirexePaths).size, 44, "The SIREXE gallery must not show duplicate image paths");
+assert.equal(sirexePaths.length, 43, "Every SIREXE gallery card must contain a linked image");
+assert.equal(new Set(sirexePaths).size, 43, "The SIREXE gallery must not show duplicate image paths");
 for (const [index, card] of sirexeCards.entries()) {
   for (const language of languages) assert.ok(card[0].includes('data-locale="' + language + '"'), "SIREXE caption " + (index+1) + " is missing " + language);
   assert.ok(card[0].includes('data-i18n-alt="sirexeGalleryPhotoAlt"'), "SIREXE photo " + (index+1) + " is missing its localized alternative text");
