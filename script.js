@@ -221,8 +221,9 @@ document.addEventListener('DOMContentLoaded', () => {
     wowMutationObserver.observe($('#main-content') || document.body, {childList:true, subtree:true});
   }
 
-  // Seamless, accessible, infinitely looping card rails.
+  // Seamless, accessible card rails with infinite looping and manual two-way navigation.
   const initInfiniteCarousel = (selector, cardSelector, speed = 42) => {
+    const labels = translations[currentLanguage] || translations.fr || {};
     $$(selector).forEach((container) => {
       if (container.dataset.infiniteCarousel === 'ready') return;
       const originals = Array.from(container.children).filter((item) => item.matches(cardSelector));
@@ -231,6 +232,9 @@ document.addEventListener('DOMContentLoaded', () => {
       container.classList.add('infinite-carousel');
       const track = document.createElement('div');
       track.className = 'infinite-carousel-track';
+      let loopWidth = 0;
+      let itemStep = 0;
+      let manualOffset = null;
       originals.forEach((item) => track.appendChild(item));
       originals.forEach((item) => {
         const clone = item.cloneNode(true);
@@ -239,13 +243,56 @@ document.addEventListener('DOMContentLoaded', () => {
         clone.querySelectorAll('a,button,input,select,textarea,[tabindex]').forEach((control) => control.setAttribute('tabindex', '-1'));
         track.appendChild(clone);
       });
-      container.appendChild(track);
+      const normalizeOffset = (offset) => {
+        if (!loopWidth) return 0;
+        while (offset <= -loopWidth) offset += loopWidth;
+        while (offset > 0) offset -= loopWidth;
+        return offset;
+      };
+      const activateManualNavigation = () => {
+        if (manualOffset !== null) return;
+        const trackRect = track.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
+        manualOffset = normalizeOffset(trackRect.left - containerRect.left - track.offsetLeft);
+        container.classList.add('carousel-manual');
+        track.style.setProperty('--carousel-manual-offset', manualOffset + 'px');
+      };
+      const createArrowButton = (direction, iconName, label) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'carousel-arrow carousel-arrow-' + direction;
+        button.setAttribute('aria-label', label);
+        button.setAttribute('title', label);
+        button.innerHTML = '<i data-lucide="' + iconName + '" aria-hidden="true"></i>' ;
+        button.addEventListener('click', () => {
+          if (!itemStep) measure();
+          activateManualNavigation();
+          manualOffset = normalizeOffset(manualOffset + (direction === 'next' ? -itemStep : itemStep));
+          track.style.setProperty('--carousel-manual-offset', manualOffset + 'px');
+        });
+        return button;
+      };
+      const controls = document.createElement('div');
+      controls.className = 'carousel-controls';
+      controls.setAttribute('role', 'group');
+      controls.setAttribute('aria-label', labels.carouselNavigation || 'Carousel navigation');
+      controls.append(
+        createArrowButton('previous', 'chevron-left', labels.carouselPrevious || 'Scroll left'),
+        createArrowButton('next', 'chevron-right', labels.carouselNext || 'Scroll right')
+      );
+      container.append(track, controls);
       const measure = () => {
-        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 18;
-        const halfWidth = originals.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0) + gap * originals.length;
-        track.style.setProperty('--carousel-distance', halfWidth + 'px');
-        track.style.setProperty('--carousel-offset', (-halfWidth) + 'px');
-        track.style.setProperty('--carousel-duration', Math.max(18, halfWidth / speed) + 's');
+        const styles = getComputedStyle(track);
+        const gap = parseFloat(styles.columnGap || styles.gap) || 18;
+        loopWidth = originals.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0) + gap * originals.length;
+        itemStep = originals[0].getBoundingClientRect().width + gap;
+        track.style.setProperty('--carousel-distance', loopWidth + 'px');
+        track.style.setProperty('--carousel-offset', (-loopWidth) + 'px');
+        track.style.setProperty('--carousel-duration', Math.max(18, loopWidth / speed) + 's');
+        if (manualOffset !== null) {
+          manualOffset = normalizeOffset(manualOffset);
+          track.style.setProperty('--carousel-manual-offset', manualOffset + 'px');
+        }
       };
       measure();
       window.requestAnimationFrame(measure);
@@ -254,13 +301,13 @@ document.addEventListener('DOMContentLoaded', () => {
         originals.forEach((item) => resizeObserver.observe(item));
       } else window.addEventListener('resize', measure, {passive:true});
       if (prefersReducedMotion) container.classList.add('motion-reduced');
+      refreshIcons();
     });
   };
   initInfiniteCarousel('.solution-grid', '.solution-card', 34);
   initInfiniteCarousel('.news-gallery-featured', '.news-photo', 24);
   initInfiniteCarousel('.tech-family-cards', '.tech-family-card', 30);
   initInfiniteCarousel('.method-grid', '.method-card', 30);
-
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion) {
     $$('.solution-card, .tech-card, .method-card').forEach((card) => {
       card.addEventListener('pointermove', (event) => {
