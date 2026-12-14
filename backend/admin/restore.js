@@ -8,6 +8,8 @@ export default async function handler(req,res) {
   if (!snapshot) return sendJson(res,404,{error:"Sauvegarde introuvable."});
   if (snapshot.content) await writePrivateJson("cms/site-content.json",snapshot.content);
   if (Array.isArray(snapshot.documents)) await writePrivateJson("cms/documents.json",snapshot.documents);
+  if (Array.isArray(snapshot.quotes)) await writePrivateJson("cms/quotes.json",snapshot.quotes);
+  if (Array.isArray(snapshot.audit)) await writePrivateJson("cms/audit-log.json",snapshot.audit);
   // Merges existing records and never deletes current leads.
   if (Array.isArray(snapshot.leads)) {
     for (const lead of snapshot.leads) {

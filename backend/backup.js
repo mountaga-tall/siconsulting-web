@@ -9,6 +9,8 @@ export default async function handler(req,res) {
       createdAt:new Date().toISOString(),
       content:await readPrivateJson("cms/site-content.json",null),
       documents:await readPrivateJson("cms/documents.json",[]),
+      quotes:await readPrivateJson("cms/quotes.json",[]),
+      audit:await readPrivateJson("cms/audit-log.json",[]),
       auth:await readPrivateJson("cms/admin-auth.json",null),
       leads:await readAllJsonBlobs("leads/",5000)
     };

@@ -337,6 +337,24 @@ for (const language of languages) {
   assert.ok(translations[language].sirexeGalleryPhotoAlt, "SIREXE gallery alternative text is not translated for " + language);
 }
 
+
+const packageConfig = JSON.parse(readFileSync("package.json","utf8"));
+const packageLock = JSON.parse(readFileSync("package-lock.json","utf8"));
+assert.equal(packageConfig.engines.node,"22.x","Runtime Node version must be pinned to the tested major release");
+assert.equal(packageLock.packages[""].engines.node,"22.x","Lockfile runtime must match package.json");
+assert.ok(sw.includes("request.headers.has('range')"),"Service worker must bypass partial media requests");
+assert.ok(sw.includes("/images/03_Videos_Recuperation_Or_CIP_CIL/"),"Service worker must leave large CIP/CIL videos to the network");
+assert.ok(css.includes(".sirexe-gallery .news-photo img{width:100%;height:auto;aspect-ratio:auto;max-height:420px;object-fit:contain}"),"SIREXE gallery must preserve complete photographs without cropping");
+const scheduledBackupSource = readFileSync("backend/backup.js","utf8");
+const restoreSource = readFileSync("backend/admin/restore.js","utf8");
+const exportSource = readFileSync("backend/admin/export.js","utf8");
+for (const source of [scheduledBackupSource,exportSource]) {
+  assert.ok(source.includes("cms/quotes.json"),"Backups and exports must include private quotations");
+  assert.ok(source.includes("cms/audit-log.json"),"Backups and exports must include the audit journal");
+}
+assert.ok(restoreSource.includes("snapshot.quotes") && restoreSource.includes("cms/quotes.json"),"Restore must recover private quotations");
+assert.ok(restoreSource.includes("snapshot.audit") && restoreSource.includes("cms/audit-log.json"),"Restore must recover the audit journal");
+
 const schemaSection = adminJs.slice(adminJs.indexOf("const PAGE_EDITORS"), adminJs.indexOf("async function api"));
 const editorKeys = [...schemaSection.matchAll(/\["([a-z][a-z0-9]*(?:\.[a-z][a-z0-9]*){1,3})","/g)].map(match => match[1]);
 for (const key of cmsKeys) assert.ok(editorKeys.includes(key), "Page CMS field has no editor: " + key);
