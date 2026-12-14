@@ -908,3 +908,46 @@ html[data-theme="light"] :where(.solution-card, .tech-card, .method-card, .tech-
     overflow-wrap: anywhere;
   }
 }
+
+/* SI Consulting media additions — SIREXE album, localized videos and diagrams, image viewer */
+.photo-zoom-link{display:block;cursor:zoom-in;outline-offset:4px}
+.photo-zoom-link img{display:block}
+.sirexe-album-heading{margin-top:54px}
+.sirexe-gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sirexe-gallery .news-photo{min-width:0}
+.sirexe-gallery .news-photo img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.gold-video-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.gold-video-panel{display:none;min-width:0;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow-soft)}
+.gold-video-panel h3{margin:0 0 18px;line-height:1.45}
+.gold-video-panel video{display:block;width:100%;max-height:78vh;aspect-ratio:16/9;object-fit:contain;background:#05080d;border:1px solid var(--line);border-radius:16px}
+.incinerator-visual .incinerator-image-link{position:absolute;inset:0;display:grid;place-items:center}
+.incinerator-visual img{width:100%;height:100%;object-fit:contain!important}
+.incinerator-schematics-section{padding-top:18px}
+.incinerator-schematic-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.incinerator-schematic{display:none;margin:0;padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow-soft)}
+.incinerator-schematic img{display:block;width:100%;max-height:78vh;object-fit:contain;border-radius:12px}
+.incinerator-schematic figcaption{padding:12px 4px 0;color:var(--muted);font-size:.85rem}
+[data-locale]{display:none!important}
+html[lang="fr"] [data-locale="fr"],
+html[lang="en"] [data-locale="en"],
+html[lang="pt"] [data-locale="pt"]{display:block!important}
+html[lang="fr"] .eyebrow[data-locale="fr"],
+html[lang="en"] .eyebrow[data-locale="en"],
+html[lang="pt"] .eyebrow[data-locale="pt"]{display:inline-flex!important}
+html[lang="fr"] .gold-video-panel[data-locale="fr"],
+html[lang="en"] .gold-video-panel[data-locale="en"],
+html[lang="pt"] .gold-video-panel[data-locale="pt"],
+html[lang="fr"] .incinerator-schematic[data-locale="fr"],
+html[lang="en"] .incinerator-schematic[data-locale="en"],
+html[lang="pt"] .incinerator-schematic[data-locale="pt"]{display:block!important}
+.media-lightbox{position:fixed;z-index:2000;inset:0;display:grid;place-items:center;padding:clamp(16px,4vw,44px);background:rgba(3,7,13,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.media-lightbox[hidden]{display:none}
+.media-lightbox figure{display:grid;place-items:center;gap:12px;width:100%;height:100%;margin:0}
+.media-lightbox img{display:block;max-width:100%;max-height:calc(100svh - 100px);width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.media-lightbox figcaption{max-width:min(900px,100%);color:#fff;text-align:center;font-size:.9rem;line-height:1.5}
+.media-lightbox-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.38);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.7rem;cursor:pointer}
+body.media-lightbox-open{overflow:hidden}
+@media(max-width:1000px){.sirexe-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.sirexe-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gold-video-panel{padding:14px}.gold-video-panel h3{font-size:1rem}.incinerator-schematic{padding:10px}}
+@media(max-width:420px){.sirexe-gallery{grid-template-columns:1fr}.media-lightbox{padding:12px}.media-lightbox img{max-height:calc(100svh - 78px)}}
+@media(prefers-reduced-motion:reduce){.photo-zoom-link img{transition:none!important}}
