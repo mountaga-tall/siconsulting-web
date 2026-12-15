@@ -966,3 +966,8 @@ body.media-lightbox-open{overflow:hidden}
 @media(max-width:1000px){.sirexe-gallery{column-count:3}.cms-news-grid{column-count:2}}
 @media(max-width:650px){.sirexe-gallery{column-count:2;column-gap:12px}.sirexe-gallery .news-photo{margin-bottom:12px}.cms-news-grid{column-count:1}}
 @media(max-width:420px){.sirexe-gallery{column-count:1}}
+
+/* Direct SIREXE gallery access from navigation and homepage. */
+.hero-actions .btn{white-space:normal}
+.main-nav a[data-nav="news"]{white-space:normal}
+#galerie-sirexe{scroll-margin-top:110px}
