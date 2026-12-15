@@ -20,9 +20,7 @@ import leads from "../backend/leads.js";
 import media from "../backend/media.js";
 import requestedDocument from "../backend/requested-document.js";
 import siteContent from "../backend/site-content.js";
-
 export const config = { api: { bodyParser: false } };
-
 export const API_ROUTES = {
   "/api/admin/attachment": adminAttachment,
   "/api/admin/audit": adminAudit,
@@ -46,19 +44,16 @@ export const API_ROUTES = {
   "/api/requested-document": requestedDocument,
   "/api/site-content": siteContent
 };
-
 async function parseJsonBody(req, res) {
   if (req.body !== undefined && req.body !== null) return true;
   const contentType = String(req.headers["content-type"] || "");
   if (!/^application\/(?:[a-z0-9.-]+\+)?json(?:\s*;|$)/i.test(contentType)) return true;
-
   const maxBytes = 512 * 1024;
   const declaredLength = Number(req.headers["content-length"] || 0);
   if (declaredLength > maxBytes) {
     sendJson(res, 413, { error: "La requête dépasse la taille autorisée." });
     return false;
   }
-
   const chunks = [];
   let size = 0;
   try {
@@ -88,24 +83,20 @@ async function parseJsonBody(req, res) {
     return false;
   }
 }
-
 export function resolveRoutePath(req) {
   try {
     const pathname = new URL(String(req.url || "/"), "https://router.invalid").pathname.replace(/\/+$/, "") || "/";
     if (API_ROUTES[pathname]) return pathname;
   } catch { /* use the catch-all route parameter below */ }
-
   const wildcard = req.query?.path;
   const parts = Array.isArray(wildcard) ? wildcard : (wildcard ? [wildcard] : []);
   const fallback = "/api/" + parts.map(String).join("/");
   return API_ROUTES[fallback] ? fallback : "";
 }
-
 export default async function handler(req, res) {
   const routePath = resolveRoutePath(req);
   const routeHandler = API_ROUTES[routePath];
   if (!routeHandler) return sendJson(res, 404, { error: "Route API introuvable." });
-
   if (!await parseJsonBody(req, res)) return;
   try {
     return await routeHandler(req, res);
