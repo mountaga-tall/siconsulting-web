@@ -340,8 +340,10 @@ for (const [page,html] of htmlByPage) {
   const mainStart=html.indexOf("<main");
   const heroStart=html.indexOf("<section",mainStart);
   const heroClose=html.indexOf("</section>",heroStart);
-  const latestStart=html.lastIndexOf("<section",html.indexOf('id="latestContentSection"'));
-  const nextSection=html.indexOf("<section",heroClose+"</section>".length+heroClose);
+  const heroEnd=heroClose+"</section>".length;
+  const latestId=html.indexOf('id="latestContentSection"');
+  const latestStart=html.lastIndexOf("<section",latestId);
+  const nextSection=html.indexOf("<section",heroEnd);
   assert.ok(latestStart===nextSection, page + ": latest publications must be the first section immediately after the page hero");
 }
 
