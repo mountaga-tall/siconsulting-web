@@ -322,8 +322,7 @@ assert.equal(cmsKeys.length, new Set(cmsKeys).size, "CMS field keys must be uniq
 
 for (const [page,html] of htmlByPage) {
   assert.ok(html.includes('id="latestContentSection"') && html.includes('id="cmsLatestContent"'), page + ": the latest-published-content block must appear near the top of the page");
-  const pageScripts=[...html.matchAll(/<script\\b[^>]*src="([^"]+)"[^>]*>/gi)].map(match=>match[1]);
-  assert.ok(pageScripts.some(source=>/^site-cms\\.js(?:\\?v=\\d+)?$/.test(source)), page + ": latest content renderer site-cms.js is missing");
+  assert.ok(html.includes('src="site-cms.js?v=32"'), page + ": latest content renderer site-cms.js is missing");
 }
 for (const language of languages) {
   assert.ok(translations[language].latestContentEyebrow && translations[language].latestContentTitle && translations[language].latestContentLead, "Latest-content heading must be translated for " + language);
