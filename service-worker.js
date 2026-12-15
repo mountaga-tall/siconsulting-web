@@ -13,7 +13,6 @@ const IMAGE_FILES = [
   './images/sirexe_2026_photo_01_max_quality.webp','./images/sirexe_2026_photo_02_max_quality.webp',
   './images/sirexe_2026_photo_03_max_quality.webp','./images/sirexe_2026_photo_04_max_quality.webp'
 ].map((path) => new URL(path, APP_ROOT).toString());
-
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
