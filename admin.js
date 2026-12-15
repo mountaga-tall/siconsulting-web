@@ -21,7 +21,6 @@ const PAGE_EDITORS = {
     ["technology.incinerator.title","Titre — incinérateur sur demande"],["technology.incinerator.lead","Texte — incinérateur sur demande"],
     ["technology.air.title","Titre air et gaz"],["technology.air.lead","Texte air et gaz"],
     ["technology.food.title","Titre agroalimentaire et chimie"],["technology.food.lead","Texte agroalimentaire et chimie"],
-    ["technology.disclaimer","Mention technique"]
   ]},
   enterprise: {path:"entreprise.html",fields:[
     ["expertise.hero.lead","Introduction de la page"],["expertise.statement.title","Titre — notre approche"],["expertise.statement.text1","Présentation — paragraphe 1"],
