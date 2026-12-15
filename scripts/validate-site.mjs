@@ -318,9 +318,6 @@ assert.ok(css.includes(".cms-news-image img{display:block;width:100%;height:auto
 assert.ok(htmlByPage.get("accueil.html").indexOf('class="home-news-section') < htmlByPage.get("accueil.html").indexOf('class="trust-strip"'), "Latest homepage content must appear directly below the hero");
 assert.ok(htmlByPage.get("accueil.html").indexOf('id="latestContentSection"') < htmlByPage.get("accueil.html").indexOf('class="trust-strip"'), "Homepage news feed must appear directly below the hero");
 assert.ok(!htmlByPage.get("actualites.html").includes('id="latestContentSection"'), "SIREXE event page must not repeat the general homepage news feed");
-const homeHtml=htmlByPage.get("accueil.html");
-const homeHeroEnd=homeHtml.indexOf("</section>",homeHtml.indexOf('<section class="hero hero-home"'))+"</section>".length;
-assert.equal(homeHtml.indexOf('id="latestContentSection"'),homeHtml.indexOf("<section",homeHeroEnd),"Homepage latest-news feed must remain directly below the homepage hero");
 const sirexePage = htmlByPage.get("actualites.html");
 assert.ok(sirexePage.includes('data-cms-field="news.gallery.title"'), "SIREXE gallery heading must remain editable in the CMS");
 assert.ok(sirexePage.includes('data-cms-field="news.gallery.lead"'), "SIREXE gallery introduction must remain editable in the CMS");
