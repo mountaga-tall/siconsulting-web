@@ -1,4 +1,4 @@
-const CACHE_NAME = 'si-consulting-shell-v38';
+const CACHE_NAME = 'si-consulting-shell-v39';
 const APP_ROOT = new URL('./', self.registration.scope);
 const CORE_FILES = [
   './accueil.html','./produits.html','./incinerateur.html','./entreprise.html','./documentation.html',
