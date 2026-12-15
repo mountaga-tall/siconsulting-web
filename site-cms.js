@@ -9,9 +9,53 @@
     return "";
   }
   let loadedContent = null;
-  function renderNews(container, items, language) {
+  const NEWS_MONTHS = {
+    january:0,jan:0,janeiro:0,janvier:0,
+    february:1,feb:1,fevereiro:1,fevrier:1,
+    march:2,mar:2,marco:2,mars:2,
+    april:3,apr:3,abril:3,avril:3,
+    may:4,mai:4,
+    june:5,jun:5,junho:5,juin:5,
+    july:6,jul:6,julho:6,juillet:6,
+    august:7,aug:7,agosto:7,aout:7,
+    september:8,sep:8,setembro:8,septembre:8,
+    october:9,oct:9,outubro:9,octobre:9,
+    november:10,nov:10,novembro:10,novembre:10,
+    december:11,dec:11,dezembro:11,decembre:11
+  };
+  const NEWS_MONTH_PATTERN = Object.keys(NEWS_MONTHS).sort((a,b)=>b.length-a.length).join("|");
+  function parseNewsDate(value) {
+    const normalized=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim();
+    let match=normalized.match(/\\b(20\\d{2})[-/](\\d{1,2})[-/](\\d{1,2})\\b/);
+    if(match)return Date.UTC(Number(match[1]),Number(match[2])-1,Number(match[3]));
+    match=normalized.match(/\\b(\\d{1,2})[/.](\\d{1,2})[/.](20\\d{2})\\b/);
+    if(match)return Date.UTC(Number(match[3]),Number(match[2])-1,Number(match[1]));
+    match=normalized.match(new RegExp('\\\\b(\\\\d{1,2})(?:\\\\s*(?:-|–|—|au|to)\\\\s*\\\\d{1,2})?\\\\s+(?:de\\\\s+)?('+NEWS_MONTH_PATTERN+')\\\\s+(?:de\\\\s+)?(20\\\\d{2})\\\\b','i'));
+    if(match)return Date.UTC(Number(match[3]),NEWS_MONTHS[match[2]],Number(match[1]));
+    match=normalized.match(new RegExp('\\\\b('+NEWS_MONTH_PATTERN+')\\\\s+(\\\\d{1,2})(?:st|nd|rd|th)?(?:\\\\s*(?:-|–|—|to)\\\\s*\\\\d{1,2})?,?\\\\s+(20\\\\d{2})\\\\b','i'));
+    if(match)return Date.UTC(Number(match[3]),NEWS_MONTHS[match[1]],Number(match[2]));
+    match=normalized.match(new RegExp('\\\\b('+NEWS_MONTH_PATTERN+')\\\\s+(20\\\\d{2})\\\\b','i'));
+    if(match)return Date.UTC(Number(match[2]),NEWS_MONTHS[match[1]],1);
+    const parsed=Date.parse(value);
+    return Number.isFinite(parsed)?parsed:0;
+  }
+  function newsTimestamp(item) {
+    const dateText=item?.translations?.fr?.date || item?.date || item?.translations?.en?.date || item?.translations?.pt?.date || "";
+    const fromDate=parseNewsDate(dateText);
+    if(fromDate)return fromDate;
+    for(const key of ["publishedAt","createdAt","updatedAt"]) {
+      const value=Date.parse(item?.[key]||"");
+      if(Number.isFinite(value))return value;
+    }
+    return 0;
+  }
+  function sortNewsNewestFirst(items) {
+    return (Array.isArray(items)?items:[]).map((item,index)=>({item,index,timestamp:newsTimestamp(item)}))
+      .sort((a,b)=>b.timestamp-a.timestamp || a.index-b.index).map(entry=>entry.item);
+  }
+  function renderNews(container, items, language, limit=3) {
     if (!container) return;
-    container.innerHTML = items.slice(0,6).map(item => {
+    container.innerHTML = sortNewsNewestFirst(items).slice(0,limit).map(item => {
       const localized=item.translations?.[language]||{};
       
       const dictionary=window.SI_TRANSLATIONS?.[language]||{};
@@ -73,8 +117,11 @@
       const value=translatedCopy[key] || (activeLanguage === "fr" ? pageCopy[key] : "");
       if(typeof value==="string" && value.trim())element.textContent=value;
     });
-    const news=(Array.isArray(data.news)?data.news:[]).filter(item=>item.id!=="sirexe-2026");
-    renderNews($("#cmsNewsList"),news,activeLanguage);
+    const news=sortNewsNewestFirst(Array.isArray(data.news)?data.news:[]);
+    const latestSection=$("#latestContentSection");
+    if(latestSection)latestSection.hidden=news.length===0;
+    renderNews($("#cmsLatestContent"),news,activeLanguage,3);
+    renderNews($("#cmsNewsList"),news,activeLanguage,6);
     const count=$("#cmsNewsCount");if(count)count.textContent=String(news.length);
   }
   window.SI_CMS_UPDATE_LANGUAGE = applyLocalizedContent;

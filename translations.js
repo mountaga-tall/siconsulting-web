@@ -841,3 +841,18 @@ Object.assign(window.SI_TRANSLATIONS.pt, {
   newsGalleryLead:"Todas as fotografias da SIREXE 2026 reunidas numa única galeria.",
   sirexeGalleryPhotoAlt:"Fotografia da SIREXE 2026"
 });
+Object.assign(window.SI_TRANSLATIONS.fr, {
+  latestContentEyebrow:"ACTUALITÉS RÉCENTES",
+  latestContentTitle:"Les dernières actualités.",
+  latestContentLead:"Les publications les plus récentes de SI Consulting apparaissent en premier."
+});
+Object.assign(window.SI_TRANSLATIONS.en, {
+  latestContentEyebrow:"LATEST UPDATES",
+  latestContentTitle:"Latest news.",
+  latestContentLead:"The most recently published SI Consulting updates appear first."
+});
+Object.assign(window.SI_TRANSLATIONS.pt, {
+  latestContentEyebrow:"ATUALIZAÇÕES RECENTES",
+  latestContentTitle:"Últimas notícias.",
+  latestContentLead:"As publicações mais recentes da SI Consulting aparecem primeiro."
+});

@@ -951,3 +951,19 @@ body.media-lightbox-open{overflow:hidden}
 @media(max-width:650px){.sirexe-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gold-video-panel{padding:14px}.gold-video-panel h3{font-size:1rem}.incinerator-schematic{padding:10px}}
 @media(max-width:420px){.sirexe-gallery{grid-template-columns:1fr}.media-lightbox{padding:12px}.media-lightbox img{max-height:calc(100svh - 78px)}}
 @media(prefers-reduced-motion:reduce){.photo-zoom-link img{transition:none!important}}
+
+
+/* Latest publications and photo masonry: each image keeps its natural proportions. */
+.latest-updates-section{padding-top:42px;padding-bottom:30px}
+.latest-updates-section .section-heading{margin-bottom:26px}
+.sirexe-gallery{display:block;column-count:4;column-gap:16px;margin-top:30px}
+.sirexe-gallery .news-photo{display:inline-block;width:100%;min-width:0;margin:0 0 16px;vertical-align:top;break-inside:avoid;page-break-inside:avoid}
+.sirexe-gallery .news-photo img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}
+.cms-news-grid{display:block;column-count:3;column-gap:18px;margin-top:24px}
+.cms-news-card{display:inline-block;width:100%;min-width:0;margin:0 0 18px;vertical-align:top;break-inside:avoid;page-break-inside:avoid}
+.cms-news-image{height:auto;min-height:0;overflow:hidden}
+.cms-news-image img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}
+.cms-news-copy p:last-child{margin-bottom:0}
+@media(max-width:1000px){.sirexe-gallery{column-count:3}.cms-news-grid{column-count:2}}
+@media(max-width:650px){.sirexe-gallery{column-count:2;column-gap:12px}.sirexe-gallery .news-photo{margin-bottom:12px}.cms-news-grid{column-count:1}}
+@media(max-width:420px){.sirexe-gallery{column-count:1}}

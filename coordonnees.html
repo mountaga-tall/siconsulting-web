@@ -18,11 +18,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=34">
   <script src="https://unpkg.com/lucide@latest" defer></script>
-  <script src="translations.js?v=32" defer></script>
-  <script src="site-cms.js?v=31" defer></script>
-  <script src="script.js?v=31" defer></script>
+  <script src="translations.js?v=33" defer></script>
+  <script src="site-cms.js?v=32" defer></script>
+  <script src="script.js?v=33" defer></script>
   <link rel="canonical" href="https://www.siconsultingsarl.com/fr/coordonnees.html">
   <link rel="alternate" hreflang="fr" href="https://www.siconsultingsarl.com/fr/coordonnees.html">
   <link rel="alternate" hreflang="en" href="https://www.siconsultingsarl.com/en/coordonnees.html">
@@ -95,7 +95,18 @@
           <option value="Autre demande" data-i18n="productOther">Autre demande</option>
         </select>
       </div>
-      <div class="form-group"><label for="subject" data-i18n="labelSubject">Objet de la demande *</label><input id="subject" name="subject" type="text" required maxlength="180" data-i18n-placeholder="placeholderSubject" placeholder="Ex. Devis ALCARBON® IC55-AFG"></div>
+      <div class="form-group"><label for="subject" data-i18n="labelSubject">Objet de la demande *</label><input id="subject" name="subject" type="text" required maxlength="180" data-i18n-placeholder="placeholderSubject" placeholder="Ex. Devis ALCARBON® IC55-AFG
+
+<section class="section latest-updates-section" id="latestContentSection" hidden>
+ <div class="container">
+  <div class="section-heading reveal">
+   <div><span class="eyebrow" data-i18n="latestContentEyebrow">ACTUALITÉS RÉCENTES</span><h2 data-i18n="latestContentTitle">Les dernières actualités.</h2></div>
+   <p data-i18n="latestContentLead">Les publications les plus récentes de SI Consulting apparaissent en premier.</p>
+  </div>
+  <div id="cmsLatestContent" class="cms-news-grid"></div>
+ </div>
+</section>
+"></div>
       <div class="form-row">
         <div class="form-group"><label for="reference" data-i18n="labelReference">Référence / qualité recherchée</label><input id="reference" name="reference" type="text" maxlength="120" data-i18n-placeholder="placeholderReference" placeholder="Ex. IC55-AFG, 6x12 ou 8x16"></div>
         <div class="form-group"><label for="application" data-i18n="labelApplication">Application / procédé</label><input id="application" name="application" type="text" maxlength="500" data-i18n-placeholder="placeholderApplication" placeholder="CIP, CIL, CIC, eau potable, traitement de gaz…"></div>

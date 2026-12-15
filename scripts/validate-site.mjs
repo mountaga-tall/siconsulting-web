@@ -40,6 +40,7 @@ for (const path of readdirSync(".").filter((name) => name.endsWith(".html"))) {
 }
 const css = readFileSync("style.css", "utf8");
 const script = readFileSync("script.js", "utf8");
+const siteCmsSource = readFileSync("site-cms.js", "utf8");
 const translationsSource = readFileSync("translations.js", "utf8");
 const sw = readFileSync("service-worker.js", "utf8");
 const translationsContext = { window: {} };
@@ -317,6 +318,22 @@ for (const [value, label] of [["products","Produits"],["incinerator","Incinérat
 }
 const cmsKeys = [...htmlByPage.values()].flatMap(html => [...html.matchAll(/data-cms-field="([^"]+)"/g)].map(match => match[1]));
 assert.equal(cmsKeys.length, new Set(cmsKeys).size, "CMS field keys must be unique across public pages");
+
+
+for (const [page,html] of htmlByPage) {
+  assert.ok(html.includes('id="latestContentSection"') && html.includes('id="cmsLatestContent"'), page + ": the latest-published-content block must appear near the top of the page");
+  const pageScripts=[...html.matchAll(/<script\\b[^>]*src="([^"]+)"[^>]*>/gi)].map(match=>match[1]);
+  assert.ok(pageScripts.some(source=>/^site-cms\\.js(?:\\?v=\\d+)?$/.test(source)), page + ": latest content renderer site-cms.js is missing");
+}
+for (const language of languages) {
+  assert.ok(translations[language].latestContentEyebrow && translations[language].latestContentTitle && translations[language].latestContentLead, "Latest-content heading must be translated for " + language);
+}
+assert.ok(siteCmsSource.includes("function sortNewsNewestFirst") && siteCmsSource.includes("renderNews($(\\"#cmsLatestContent\\"),news,activeLanguage,3)"), "Latest published news must be date-sorted and rendered at the top of the pages");
+assert.ok(siteCmsSource.includes("function parseNewsDate"), "News ordering must parse dates displayed in French, English and Portuguese");
+assert.ok(css.includes(".sirexe-gallery{display:block;column-count:4") && css.includes("break-inside:avoid"), "SIREXE photographs must use a compact masonry layout without empty grid rows");
+assert.ok(css.includes(".cms-news-image img{display:block;width:100%;height:auto"), "News images must keep their individual proportions without empty image frames");
+assert.ok(htmlByPage.get("accueil.html").indexOf('class="home-news-section') < htmlByPage.get("accueil.html").indexOf('class="trust-strip"'), "Latest homepage content must appear directly below the hero");
+assert.ok(htmlByPage.get("actualites.html").indexOf('id="latestContentSection"') < htmlByPage.get("actualites.html").indexOf('class="sirexe-gallery"'), "Latest news must precede the SIREXE photo archive");
 
 const sirexePage = htmlByPage.get("actualites.html");
 assert.ok(sirexePage.includes('data-cms-field="news.gallery.title"'), "SIREXE gallery heading must remain editable in the CMS");
