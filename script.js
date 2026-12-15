@@ -130,7 +130,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('storage', (event) => {
     if (event.key === 'si-language' && translations[event.newValue]) applyLanguage(event.newValue, false);
   });
-
   const savedTheme = store.get('si-theme');
   const theme = ['light','dark'].includes(savedTheme) ? savedTheme : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   document.documentElement.dataset.theme = theme;
@@ -141,7 +140,6 @@ document.addEventListener('DOMContentLoaded', () => {
     store.set('si-theme', next);
     updateThemeControl(next);
   });
-
   const menuToggle = $('#menuToggle');
   const mainNav = $('#mainNav');
   const closeMenu = () => {
@@ -172,7 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     window.addEventListener('resize', () => { if (window.innerWidth > 1280) closeMenu(); }, {passive:true});
   }
-
   const wowSelector = [
     '.hero-copy', '.hero-art', '.trust-inner > *',
     'main .section-heading', 'main .solution-card', 'main .detail-panel',
@@ -220,7 +217,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     wowMutationObserver.observe($('#main-content') || document.body, {childList:true, subtree:true});
   }
-
   // Seamless, accessible card rails with infinite looping and manual two-way navigation.
   const initInfiniteCarousel = (selector, cardSelector, speed = 42) => {
     const labels = translations[currentLanguage] || translations.fr || {};
@@ -325,7 +321,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
-
   const header = $('#siteHeader');
   const backToTop = $('#backToTop');
   let scrollBusy = false;
@@ -341,7 +336,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', handleScroll, {passive:true});
   handleScroll();
   backToTop?.addEventListener('click', () => window.scrollTo({top:0,behavior:prefersReducedMotion?'auto':'smooth'}));
-
   const form = $('#quoteForm');
   const status = $('#formStatus');
   const requestType = $('#requestType');
@@ -458,7 +452,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./service-worker.js', {scope:'./'}).catch((error) => console.warn('Service worker registration failed:', error));
