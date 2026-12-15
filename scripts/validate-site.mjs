@@ -332,7 +332,7 @@ assert.ok(siteCmsSource.includes("function parseNewsDate"), "News ordering must 
 assert.ok(css.includes(".sirexe-gallery{display:block;column-count:4") && css.includes("break-inside:avoid"), "SIREXE photographs must use a compact masonry layout without empty grid rows");
 assert.ok(css.includes(".cms-news-image img{display:block;width:100%;height:auto"), "News images must keep their individual proportions without empty image frames");
 assert.ok(htmlByPage.get("accueil.html").indexOf('class="home-news-section') < htmlByPage.get("accueil.html").indexOf('class="trust-strip"'), "Latest homepage content must appear directly below the hero");
-assert.ok(htmlByPage.get("actualites.html").indexOf('id="latestContentSection"') < htmlByPage.get("actualites.html").indexOf('class="sirexe-gallery"'), "Latest news must precede the SIREXE photo archive");
+assert.ok(htmlByPage.get("actualites.html").indexOf('id="latestContentSection"') < htmlByPage.get("actualites.html").indexOf("sirexe-gallery"), "Latest news must precede the SIREXE photo archive");
 
 
 for (const [page,html] of htmlByPage) {
@@ -352,7 +352,7 @@ assert.ok(sirexePage.includes('data-cms-field="news.gallery.lead"'), "SIREXE gal
 assert.ok(!sirexePage.includes('class="news-feature'), "The old SIREXE event feature block must be removed");
 assert.ok(!sirexePage.includes("Retour en images.") && !sirexePage.includes("news-gallery-featured"), "The duplicate SIREXE photo section must be removed");
 const sirexeCards = [...sirexePage.matchAll(/<figure class="news-photo reveal">.*?<\/figure>/g)].filter(match => match[0].includes('data-lightbox="sirexe"'));
-assert.equal(sirexeCards.length, 43, "The consolidated SIREXE gallery must contain 44 unique photographs");
+assert.equal(sirexeCards.length, 43, "The consolidated SIREXE gallery must contain 43 photographs");
 const sirexePaths = sirexeCards.map(match => match[0].match(/data-lightbox="sirexe"><img src="([^"]+)"/)?.[1]).filter(Boolean);
 assert.equal(sirexePaths.length, 43, "Every SIREXE gallery card must contain a linked image");
 assert.equal(new Set(sirexePaths).size, 43, "The SIREXE gallery must not show duplicate image paths");
