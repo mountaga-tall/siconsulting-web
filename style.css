@@ -942,3 +942,39 @@ body.media-lightbox-open{overflow:hidden}
 .hero-actions .btn{white-space:normal}
 .main-nav a[data-nav="news"]{white-space:normal}
 #galerie-sirexe{scroll-margin-top:110px}
+/* Micro-interactions éditoriales : mouvement discret, sans recadrage permanent des visuels. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .detail-visual img,
+  .tech-card-media img,
+  .news-photo img,
+  .news-hero-image img,
+  .event-teaser-image img,
+  .cms-news-image img,
+  .contact-aside-visual img {
+    transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease;
+    will-change: transform;
+  }
+  .detail-panel:hover .detail-visual img,
+  .tech-card:hover .tech-card-media img,
+  .news-photo:hover img,
+  .news-hero-image:hover img,
+  .event-teaser:hover .event-teaser-image img,
+  .cms-news-card:hover .cms-news-image img,
+  .contact-aside:hover .contact-aside-visual img {
+    transform: scale(1.035) !important;
+    filter: saturate(1.06);
+  }
+}
+:where(.solution-card,.tech-card,.method-card,.tech-family-card,.cms-news-card,.news-photo,.contact-method):focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 5px;
+}
+@media (prefers-reduced-motion:reduce) {
+  .detail-visual img,
+  .tech-card-media img,
+  .news-photo img,
+  .news-hero-image img,
+  .event-teaser-image img,
+  .cms-news-image img,
+  .contact-aside-visual img { transition:none !important; }
+}
