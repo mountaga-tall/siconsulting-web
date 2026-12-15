@@ -71,7 +71,8 @@ for (const [page, html] of htmlByPage) {
     .map(match => [match[1], match[2], match[3]]);
   assert.deepEqual(navEntries, menu, page + ": navigation must contain exactly the seven requested entries in order");
   assert.equal((html.match(/data-i18n="navSirexeGallery"/g)||[]).length,1,page+": SIREXE gallery navigation must appear exactly once");
-  if (page === "accueil.html") assert.equal((html.match(/data-i18n="homeSirexeGalleryCta"/g)||[]).length,1,"Homepage must contain one SIREXE gallery call to action");
+  if (page === "accueil.html") assert.equal((html.match(/data-i18n="homeSirexeGalleryCta"/g)||[]).length,0,"Homepage hero must not contain a misplaced SIREXE gallery action");
+  if (page === "actualites.html") assert.equal((html.match(/data-i18n="homeSirexeGalleryCta"/g)||[]).length,1,"News page must contain one SIREXE gallery action below its lead photograph");
   assert.ok(navMatch[0].includes('data-i18n-aria-label="mainNavigation"'), page + ": translated navigation accessibility label is missing");
   const keys = [
     ...[...html.matchAll(/data-i18n="([^"]+)"/g)].map(m => m[1]),
@@ -330,6 +331,7 @@ for (const [page,html] of htmlByPage) {
 const sirexePage = htmlByPage.get("actualites.html");
 assert.ok(sirexePage.includes('data-cms-field="news.gallery.title"'), "SIREXE gallery heading must remain editable in the CMS");
 assert.ok(sirexePage.includes('data-cms-field="news.gallery.lead"'), "SIREXE gallery introduction must remain editable in the CMS");
+assert.ok(sirexePage.indexOf("news-hero-image") < sirexePage.indexOf("news-photo-actions") && sirexePage.indexOf("news-photo-actions") < sirexePage.indexOf("news-event-section"), "SIREXE gallery action must sit directly beneath the lead photograph, before the album");
 assert.ok(!sirexePage.includes('class="news-feature'), "The old SIREXE event feature block must be removed");
 assert.ok(!sirexePage.includes("Retour en images.") && !sirexePage.includes("news-gallery-featured"), "The duplicate SIREXE photo section must be removed");
 const sirexeCards = [...sirexePage.matchAll(/<figure class="news-photo reveal">.*?<\/figure>/g)].filter(match => match[0].includes('data-lightbox="sirexe"'));
@@ -338,7 +340,10 @@ const sirexePaths = sirexeCards.map(match => match[0].match(/data-lightbox="sire
 assert.equal(sirexePaths.length, 43, "Every SIREXE gallery card must contain a linked image");
 assert.equal(new Set(sirexePaths).size, 43, "The SIREXE gallery must not show duplicate image paths");
 for (const [index, card] of sirexeCards.entries()) {
-  for (const language of languages) assert.ok(card[0].includes('data-locale="' + language + '"'), "SIREXE caption " + (index+1) + " is missing " + language);
+  for (const language of languages) {
+    const caption = card[0].match(new RegExp('<span data-locale="' + language + '">([^<]+)</span>'));
+    assert.ok(caption && caption[1].trim(), "SIREXE caption " + (index+1) + " is missing " + language);
+  }
   assert.ok(card[0].includes('data-i18n-alt="sirexeGalleryPhotoAlt"'), "SIREXE photo " + (index+1) + " is missing its localized alternative text");
 }
 for (const language of languages) {
