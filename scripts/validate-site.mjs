@@ -68,7 +68,7 @@ for (const [page, html] of htmlByPage) {
   assert.ok(navMatch, page + ": seven-item main navigation is missing");
   const navEntries = [...navMatch[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*data-nav="([^"]+)"[^>]*data-i18n="([^"]+)"[^>]*>/g)]
     .map(match => [match[1], match[2], match[3]]);
-  assert.deepEqual(navEntries, menu, page + ": navigation must contain exactly the seven requested entries in order");
+  assert.deepEqual(navEntries, menu, page + ": navigation must contain exactly the six requested entries in order");
   assert.ok(navMatch[0].includes('data-i18n-aria-label="mainNavigation"'), page + ": translated navigation accessibility label is missing");
   const keys = [
     ...[...html.matchAll(/data-i18n="([^"]+)"/g)].map(m => m[1]),
