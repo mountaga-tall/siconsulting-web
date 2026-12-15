@@ -1,10 +1,8 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
-
 const ignoredDirectories = new Set([".git", "node_modules", ".vercel", "coverage", "dist"]);
 const extensions = new Set([".js", ".mjs", ".cjs"]);
-
 function collectJavaScriptFiles(directory) {
   const files = [];
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -17,7 +15,6 @@ function collectJavaScriptFiles(directory) {
   }
   return files;
 }
-
 const files = collectJavaScriptFiles(".");
 let failed = false;
 for (const file of files) {
