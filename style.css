@@ -952,7 +952,6 @@ body.media-lightbox-open{overflow:hidden}
 @media(max-width:420px){.sirexe-gallery{grid-template-columns:1fr}.media-lightbox{padding:12px}.media-lightbox img{max-height:calc(100svh - 78px)}}
 @media(prefers-reduced-motion:reduce){.photo-zoom-link img{transition:none!important}}
 
-
 /* Latest publications and photo masonry: each image keeps its natural proportions. */
 .latest-updates-section{padding-top:42px;padding-bottom:30px}
 .latest-updates-section .section-heading{margin-bottom:26px}
