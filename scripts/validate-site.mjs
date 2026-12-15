@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import vm from "node:vm";
 import { getWhatsAppNumber } from "../lib/server.js";
-
 const pages = [
   "accueil.html", "produits.html", "incinerateur.html", "entreprise.html",
   "documentation.html", "coordonnees.html", "actualites.html",
@@ -32,7 +31,6 @@ for (const path of [...pages, ...assets, "index.html"]) assert.ok(existsSync(pat
 for (const legacy of ["solutions.html","fiches-techniques.html","expertise.html","contact.html","admin.html"]) {
   assert.ok(!existsSync(legacy), "Legacy URL should be replaced: " + legacy);
 }
-
 const htmlByPage = new Map(pages.map(path => [path, readFileSync(path, "utf8")]));
 for (const path of readdirSync(".").filter((name) => name.endsWith(".html"))) {
   const html = readFileSync(path, "utf8");
@@ -52,8 +50,6 @@ const languages = ["fr", "en", "pt"];
 for (const language of languages) assert.ok(translations[language], "Missing language dictionary: " + language);
 assert.equal(getWhatsAppNumber({phone:"+223 77 19 80 80",phoneInternational:"+49 176 621 76 721",whatsapp:"22377198080"}),"4917662176721","Legacy WhatsApp value must resolve to the official international company number");
 assert.equal(getWhatsAppNumber({phone:"+223 77 19 80 80",phoneInternational:"+49 176 621 76 721",whatsapp:"4917662176721"}),"4917662176721","Configured official WhatsApp value must be preserved");
-
-
 for (const [page, html] of htmlByPage) {
   assert.match(html, /^<!doctype html>/i, page + ": missing doctype");
   assert.ok(html.includes('rel="canonical"') && html.includes('hreflang="fr"') && html.includes('hreflang="en"') && html.includes('hreflang="pt"'), page + ": static canonical and hreflang links are missing");
@@ -69,14 +65,12 @@ for (const [page, html] of htmlByPage) {
   assert.equal(scriptSources.length, new Set(scriptSources).size, page + ": duplicate script includes");
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids.length, new Set(ids).size, page + ": duplicate IDs");
-
   const navMatch = html.match(/<nav class="main-nav" id="mainNav"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(navMatch, page + ": seven-item main navigation is missing");
   const navEntries = [...navMatch[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*data-nav="([^"]+)"[^>]*data-i18n="([^"]+)"[^>]*>/g)]
     .map(match => [match[1], match[2], match[3]]);
   assert.deepEqual(navEntries, menu, page + ": navigation must contain exactly the seven requested entries in order");
   assert.ok(navMatch[0].includes('data-i18n-aria-label="mainNavigation"'), page + ": translated navigation accessibility label is missing");
-
   const keys = [
     ...[...html.matchAll(/data-i18n="([^"]+)"/g)].map(m => m[1]),
     ...[...html.matchAll(/data-i18n-placeholder="([^"]+)"/g)].map(m => m[1]),
@@ -105,7 +99,6 @@ for (const [page, html] of htmlByPage) {
   for (const language of languages) assert.ok(languageSwitcher.includes('class="language-flag flag-' + language + '"'), page + ": missing SVG flag for " + language);
   assert.ok(!/[🇫🇷🇬🇧🇵🇹]/u.test(languageSwitcher), page + ": language selector must not rely on platform emoji fonts");
 }
-
 for (const [page, html] of htmlByPage) {
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const href = match[1];
@@ -119,7 +112,6 @@ for (const [page, html] of htmlByPage) {
     } else if (path) assert.ok(existsSync(path), page + ": missing local asset " + href);
   }
 }
-
 const expectedPages = {
   "accueil.html":"home","produits.html":"products","incinerateur.html":"incinerator",
   "entreprise.html":"enterprise","documentation.html":"documentation","coordonnees.html":"coordinates"
@@ -143,7 +135,6 @@ for(const language of languages) {
 }
 assert.ok(readFileSync("accueil.html","utf8").includes('"@type":"Organization"'), "Home page must expose Organization structured data");
 assert.ok(!readFileSync("sitemap.xml","utf8").includes("administration.html"), "Private administration must not be indexed");
-
 const requiredNavKeys = ["mainNavigation","navHome","navProducts","navIncinerator","navEnterprise","navDocumentation","navCoordinates"];
 for (const language of languages) for (const key of requiredNavKeys) {
   assert.ok(translations[language][key], "Missing " + language + " navigation translation: " + key);
@@ -201,12 +192,10 @@ assert.ok(quoteBackend.includes("quotePrefix") && quoteBackend.includes("nextSeq
 const auditSource=readFileSync("backend/admin/audit.js","utf8");
 assert.ok(auditSource.includes("requireAdmin") && auditSource.includes("audit-log.json"), "Audit journal must require authentication and use private storage");
 for(const path of ["backend/admin/content.js","backend/admin/leads.js","backend/admin/quotes.js","backend/admin/documents.js","backend/admin/password.js","backend/admin/restore.js"]) assert.ok(readFileSync(path,"utf8").includes("writeAuditEvent"),"Missing admin audit event in "+path);
-
 assert.ok(!quoteBackend.includes(String.raw`\\s`) && !quoteBackend.includes(String.raw`\\d`),"Quote validators must use standard single-backslash regex classes");
 const auditSources=["lib/server.js","backend/admin/content.js","backend/admin/leads.js","backend/admin/quotes.js","backend/admin/documents.js","backend/admin/password.js","backend/admin/restore.js"].map(path=>readFileSync(path,"utf8"));
 assert.ok(auditSources.every(source=>source.includes("writeAuditEvent") || source.includes("export async function writeAuditEvent")), "Admin mutations must write to the audit journal");
 assert.ok(readFileSync("backend/admin/audit.js","utf8").includes("requireAdmin"), "Audit journal must remain protected by admin authentication");
-
 assert.ok(readFileSync("administration.html","utf8").includes('id="pageEditorLanguage"'), "Admin must expose a FR/EN/PT page editor");
 for (const id of ["newsTitleEn","newsDateEn","newsSummaryEn","newsTitlePt","newsDatePt","newsSummaryPt"]) assert.ok(readFileSync("administration.html","utf8").includes('id="'+id+'"'), "Admin news editor is missing "+id);
 assert.ok(readFileSync("admin.js","utf8").includes("pageTranslations[language]"), "Admin must save locale-specific page copy");
@@ -214,7 +203,6 @@ assert.ok(readFileSync("admin.js","utf8").includes("translations.en"), "Admin mu
 assert.ok(css.includes(".reveal-ready .reveal"), "Page content must remain visible until reveal initialization succeeds");
 assert.ok(script.includes("placeholderDatasheetMessage"), "Datasheet placeholder must respect the selected language");
 assert.ok(script.includes("window.innerWidth > 1280"), "Menu must remain collapsed at tablet and compact-desktop widths");
-
 const formHtml = htmlByPage.get("coordonnees.html");
 for (const id of ["quoteForm","requestType","name","company","country","email","phone","productSelect","subject","message","privacyConsent","submitLead"]) {
   assert.ok(formHtml.includes('id="' + id + '"'), "Contact/quotation form is missing " + id);
@@ -228,7 +216,6 @@ for (const validation of ["!lead.company","!lead.subject","!lead.message","!lead
 assert.ok(leadSource.includes("assertSameOrigin(req)"), "Public leads route must enforce same-origin requests");
 assert.ok(readFileSync("backend/lead-attachment.js","utf8").includes("Nom de fichier invalide"), "Malformed upload filenames must be rejected");
 assert.ok(readFileSync("backend/auth/login.js","utf8").includes("assertSameOrigin(req)"), "Admin login must enforce same-origin requests");
-
 assert.ok(css.includes(".reveal-ready .reveal{opacity:1;transform:none"), "Page content must remain visible even if the reveal observer fails");
 assert.ok(!css.includes(".reveal-ready .reveal{opacity:0"), "Reveal animations must never hide the page content");
 const manifest = JSON.parse(readFileSync("manifest.webmanifest","utf8"));
@@ -242,7 +229,6 @@ assert.ok(!sw.includes("./administration.html"), "Private administration must no
 for (const oldPath of ["./solutions.html","./fiches-techniques.html","./expertise.html","./contact.html","./index.html"]) assert.ok(!sw.includes(oldPath), "Service worker contains obsolete URL " + oldPath);
 assert.ok(sw.includes("Promise.allSettled(IMAGE_FILES.map((url) => cache.add(url)))"), "Image-cache failures must not block service-worker installation");
 assert.ok(sw.includes("requestUrl.pathname.startsWith('/api/')"), "Service worker must never cache API responses");
-
 const apiEntrypoints = readdirSync("api",{withFileTypes:true}).filter(item => item.isFile() && item.name.endsWith(".js")).map(item => item.name);
 assert.deepEqual(apiEntrypoints, ["index.js"], "Vercel must expose one API function to stay within the Hobby function limit");
 for (const path of ["api/index.js","backend/leads.js","backend/site-content.js","backend/admin/content.js","backend/admin/leads.js","backend/admin/quotes.js","backend/admin/audit.js","backend/admin/documents.js","backend/admin/password.js","backend/admin/restore.js","backend/admin/document-link.js","backend/requested-document.js","backend/backup.js"]) {
@@ -268,7 +254,6 @@ const rewriteTests = [
   [{url:"/api?path=lead-attachment",query:{path:"lead-attachment"}}, "/api/lead-attachment"]
 ];
 for (const [request, expected] of rewriteTests) assert.equal(apiRouter.resolveRoutePath(request), expected, "API rewrite did not resolve " + expected);
-
 function mockResponse() {
   return {
     headers:{}, statusCode:0, body:"",
@@ -302,12 +287,10 @@ assert.equal(logoutCsrfResponse.statusCode,403,"Admin logout must reject cross-o
 const loginCsrfResponse = mockResponse();
 await apiRouter.API_ROUTES["/api/auth/login"]({method:"POST",headers:{host:"example.test",origin:"https://attacker.test"},body:{}},loginCsrfResponse);
 assert.equal(loginCsrfResponse.statusCode,403,"Admin login must reject cross-origin requests");
-
 const adminHtml = readFileSync("administration.html","utf8");
 const adminJs = readFileSync("admin.js","utf8");
 assert.ok(adminJs.includes("data-lead-assignee") && adminJs.includes("data-lead-followup") && adminJs.includes("data-lead-notes"), "CRM lead cards must support assignment, follow-up and internal notes");
 assert.ok(adminHtml.includes('id="statFollowUps"') && adminHtml.includes('value="follow_up"'), "Dashboard must display overdue follow-ups");
-
 assert.ok(adminHtml.includes('data-tab="pages"') && adminHtml.includes('id="pageEditorSelect"') && adminHtml.includes('id="savePageFieldsButton"'), "Admin page editor UI is missing");
 assert.ok(adminHtml.includes('data-section="leads"') && adminHtml.includes('id="leadList"'), "Admin leads inbox UI is missing");
 assert.ok(adminHtml.includes('data-section="quotes"') && adminHtml.includes('id="quoteForm"') && adminHtml.includes('id="quoteList"'), "Admin quote module UI is missing");
@@ -319,8 +302,6 @@ for (const [value, label] of [["products","Produits"],["incinerator","Incinérat
 }
 const cmsKeys = [...htmlByPage.values()].flatMap(html => [...html.matchAll(/data-cms-field="([^"]+)"/g)].map(match => match[1]));
 assert.equal(cmsKeys.length, new Set(cmsKeys).size, "CMS field keys must be unique across public pages");
-
-
 for (const [page,html] of htmlByPage) {
   assert.ok(html.includes('id="latestContentSection"') && html.includes('id="cmsLatestContent"'), page + ": the latest-published-content block must appear near the top of the page");
   assert.ok(html.includes('src="site-cms.js?v=32"'), page + ": latest content renderer site-cms.js is missing");
@@ -334,8 +315,6 @@ assert.ok(css.includes(".sirexe-gallery{display:block;column-count:4") && css.in
 assert.ok(css.includes(".cms-news-image img{display:block;width:100%;height:auto"), "News images must keep their individual proportions without empty image frames");
 assert.ok(htmlByPage.get("accueil.html").indexOf('class="home-news-section') < htmlByPage.get("accueil.html").indexOf('class="trust-strip"'), "Latest homepage content must appear directly below the hero");
 assert.ok(htmlByPage.get("actualites.html").indexOf('id="latestContentSection"') < htmlByPage.get("actualites.html").indexOf("sirexe-gallery"), "Latest news must precede the SIREXE photo archive");
-
-
 for (const [page,html] of htmlByPage) {
   const mainStart=html.indexOf("<main");
   const heroStart=html.indexOf("<section",mainStart);
@@ -346,7 +325,6 @@ for (const [page,html] of htmlByPage) {
   const nextSection=html.indexOf("<section",heroEnd);
   assert.ok(latestStart===nextSection, page + ": latest publications must be the first section immediately after the page hero");
 }
-
 const sirexePage = htmlByPage.get("actualites.html");
 assert.ok(sirexePage.includes('data-cms-field="news.gallery.title"'), "SIREXE gallery heading must remain editable in the CMS");
 assert.ok(sirexePage.includes('data-cms-field="news.gallery.lead"'), "SIREXE gallery introduction must remain editable in the CMS");
@@ -365,8 +343,6 @@ for (const language of languages) {
   assert.ok(translations[language].newsGalleryEyebrow && translations[language].newsGalleryTitle && translations[language].newsGalleryLead, "SIREXE gallery heading is not translated for " + language);
   assert.ok(translations[language].sirexeGalleryPhotoAlt, "SIREXE gallery alternative text is not translated for " + language);
 }
-
-
 const packageConfig = JSON.parse(readFileSync("package.json","utf8"));
 const packageLock = JSON.parse(readFileSync("package-lock.json","utf8"));
 assert.equal(packageConfig.engines.node,"22.x","Runtime Node version must be pinned to the tested major release");
@@ -383,7 +359,6 @@ for (const source of [scheduledBackupSource,exportSource]) {
 }
 assert.ok(restoreSource.includes("snapshot.quotes") && restoreSource.includes("cms/quotes.json"),"Restore must recover private quotations");
 assert.ok(restoreSource.includes("snapshot.audit") && restoreSource.includes("cms/audit-log.json"),"Restore must recover the audit journal");
-
 const schemaSection = adminJs.slice(adminJs.indexOf("const PAGE_EDITORS"), adminJs.indexOf("async function api"));
 const editorKeys = [...schemaSection.matchAll(/\["([a-z][a-z0-9]*(?:\.[a-z][a-z0-9]*){1,3})","/g)].map(match => match[1]);
 for (const key of cmsKeys) assert.ok(editorKeys.includes(key), "Page CMS field has no editor: " + key);
@@ -425,6 +400,5 @@ for (const jsonPath of ["package.json", "vercel.json", "manifest.webmanifest"]) 
 for (const [name, source] of [["script.js", script], ["style.css", css], ["translations.js", translationsSource]]) {
   assert.ok(!/\n[ \t]*\n[ \t]*\n/.test(source), name + ": redundant blank lines remain");
 }
-
 assert.ok(translations.fr.contactGermany === "INTERNATIONAL" && translations.en.contactGermany === "INTERNATIONAL" && translations.pt.contactGermany === "INTERNACIONAL", "International number must be labelled as SI Consulting international contact in all locales");
 console.log("Site validation passed: public navigation, FR/EN/PT localized URLs and translations, SEO metadata, official +49 WhatsApp routing, CRM pipeline, private quotes and audit history, enquiry validation, admin authentication, API routes, local assets, responsive breakpoints and PWA cache.");
