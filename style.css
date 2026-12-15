@@ -978,3 +978,18 @@ body.media-lightbox-open{overflow:hidden}
   .cms-news-image img,
   .contact-aside-visual img { transition:none !important; }
 }
+/* SIREXE : le lien vers l'album reste sous sa photographie, dans la même colonne. */
+.news-hero-media{display:grid;align-content:center;gap:16px;min-width:0}
+.news-photo-actions{display:flex;justify-content:flex-start;align-items:center}
+.news-photo-actions .btn{min-height:48px;gap:10px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.news-photo-actions .btn span[aria-hidden="true"]{font-size:1.1em;transition:transform .2s ease}
+.news-photo-actions .btn:hover span[aria-hidden="true"]{transform:translate(3px,3px)}
+.news-photo figcaption{line-height:1.55}
+.news-photo figcaption [data-locale]{display:none!important}
+html[lang="fr"] .news-photo figcaption [data-locale="fr"],
+html[lang="en"] .news-photo figcaption [data-locale="en"],
+html[lang="pt"] .news-photo figcaption [data-locale="pt"]{display:block!important}
+.floating-contact{right:16px;bottom:calc(12px + env(safe-area-inset-bottom))}
+@media(max-width:900px){.news-hero-media{gap:13px}.news-hero-image{height:clamp(300px,55vw,430px)}}
+@media(max-width:650px){.news-photo-actions{justify-content:stretch}.news-photo-actions .btn{width:100%;justify-content:center}.floating-contact{right:14px;bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.news-photo-actions .btn span[aria-hidden="true"]{transition:none}}
