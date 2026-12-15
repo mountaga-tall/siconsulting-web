@@ -57,7 +57,6 @@
     if (!container) return;
     container.innerHTML = sortNewsNewestFirst(items).slice(0,limit).map(item => {
       const localized=item.translations?.[language]||{};
-      
       const dictionary=window.SI_TRANSLATIONS?.[language]||{};
       const featured=item.id==="sirexe-2026";
       const title=localized.title||(featured?dictionary.newsEventTitle:"");
@@ -95,7 +94,6 @@
         const value=summaries[element.dataset.siteContent];
         if(typeof value==="string" && value.trim())element.textContent=value;
       });
-
     }
     const event=(Array.isArray(data.news)?data.news:[]).find(item=>item.id==="sirexe-2026");
     if(event) {
