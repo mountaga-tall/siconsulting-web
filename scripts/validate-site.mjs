@@ -328,7 +328,7 @@ for (const [page,html] of htmlByPage) {
 for (const language of languages) {
   assert.ok(translations[language].latestContentEyebrow && translations[language].latestContentTitle && translations[language].latestContentLead, "Latest-content heading must be translated for " + language);
 }
-assert.ok(siteCmsSource.includes("function sortNewsNewestFirst") && siteCmsSource.includes("renderNews($(\\"#cmsLatestContent\\"),news,activeLanguage,3)"), "Latest published news must be date-sorted and rendered at the top of the pages");
+assert.ok(siteCmsSource.includes("function sortNewsNewestFirst") && siteCmsSource.includes("cmsLatestContent") && siteCmsSource.includes("sortNewsNewestFirst(items)"), "Latest published news must be date-sorted and rendered at the top of the pages");
 assert.ok(siteCmsSource.includes("function parseNewsDate"), "News ordering must parse dates displayed in French, English and Portuguese");
 assert.ok(css.includes(".sirexe-gallery{display:block;column-count:4") && css.includes("break-inside:avoid"), "SIREXE photographs must use a compact masonry layout without empty grid rows");
 assert.ok(css.includes(".cms-news-image img{display:block;width:100%;height:auto"), "News images must keep their individual proportions without empty image frames");
