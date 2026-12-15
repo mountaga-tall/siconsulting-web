@@ -1,7 +1,6 @@
 const $ = (selector, root=document) => root.querySelector(selector);
 const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
 let state = {content:null,leads:[],documents:[],backups:[],quotes:[],audit:[]};
-
 const PAGE_EDITORS = {
   home: {path:"accueil.html",fields:[
     ["home.hero.title1","Titre principal — première ligne"],["home.hero.title2","Titre principal — seconde ligne"],["home.hero.lead","Présentation principale"],
@@ -40,8 +39,6 @@ const PAGE_EDITORS = {
     ["contact.form.title","Titre du formulaire"],["contact.form.lead","Introduction du formulaire"]
   ]}
 };
-
-
 async function api(url, options={}) {
   const response = await fetch(url,{credentials:"same-origin",...options,headers:{...(options.headers||{})}});
   const contentType = response.headers.get("content-type") || "";
@@ -117,7 +114,6 @@ async function renderPageEditor() {
     if(field)field.value=localeValues[key] ?? (language==="fr" ? (state.content?.pages?.[key] ?? defaults[key] ?? "") : "");
   });
 }
-
 async function loadDashboard() {
   await refreshState();
   $("#loginPanel").hidden=true;$("#dashboardPanel").hidden=false;$("#logoutButton").hidden=false;
@@ -238,7 +234,6 @@ function renderQuotes() {
     '<article class="admin-record"><div class="admin-record-heading"><div><strong>'+escapeHtml(quote.quoteNumber)+'</strong><small>'+escapeHtml(quote.company)+' · '+escapeHtml(quote.product)+' · '+escapeHtml(formatQuoteMoney(quote.total,quote.currency))+'</small></div><span class="admin-pill '+escapeHtml(quote.status)+'">'+(statuses[quote.status]||"Brouillon")+'</span></div><p>'+escapeHtml(quote.subject)+' · Valide jusqu’au '+escapeHtml(quote.validity)+'</p><div class="admin-inline-actions"><button type="button" class="btn btn-glass btn-small" data-print-quote="'+escapeHtml(quote.id)+'">Imprimer / PDF</button><label class="admin-status-select">Statut<select data-quote-status="'+escapeHtml(quote.id)+'">'+Object.entries(statuses).map(([value,label])=>'<option value="'+value+'" '+(quote.status===value?"selected":"")+'>'+label+'</option>').join("")+'</select></label></div></article>'
   ).join("")||'<p class="admin-muted">Aucun devis enregistré.</p>';
 }
-
 function renderAudit() {
   const host=$("#auditList");
   if(!host)return;
@@ -260,7 +255,6 @@ async function uploadFile(file,kind) {
   if(!response.ok)throw new Error(payload.error||"Téléversement impossible.");
   return payload;
 }
-
 $("#loginForm").addEventListener("submit",async event=>{
   event.preventDefault();setStatus("loginStatus","Vérification des identifiants…");
   try {
@@ -274,7 +268,6 @@ $("#logoutButton").addEventListener("click",async()=>{
 });
 $$("[data-tab]").forEach(button=>button.addEventListener("click",()=>switchTab(button.dataset.tab)));
 $$("[data-go-tab]").forEach(button=>button.addEventListener("click",()=>switchTab(button.dataset.goTab)));
-
 $("#contentForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const content=state.content;
@@ -295,7 +288,6 @@ $("#contentForm").addEventListener("submit",async event=>{
   try {await api("/api/admin/content",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({content})});setStatus("contentStatus","Coordonnées, textes et images enregistrés.");}
   catch(error){setStatus("contentStatus",error.message,true);}
 });
-
 $("#pageEditorSelect").addEventListener("change",()=>{renderPageEditor();});
 $("#pageEditorLanguage").addEventListener("change",()=>{renderPageEditor();});
 $("#savePageFieldsButton").addEventListener("click",async()=>{
@@ -318,7 +310,6 @@ $("#savePageFieldsButton").addEventListener("click",async()=>{
     setStatus("pageEditorStatus","Les textes de cette page ("+language.toUpperCase()+") ont été enregistrés.");
   } catch(error) {setStatus("pageEditorStatus",error.message,true);}
 });
-
 $("#newNewsButton").addEventListener("click",resetNewsForm);
 $("#uploadSitePhotoButton").addEventListener("click",async()=>{
   const file=$("#sitePhotoFile").files[0];
@@ -371,7 +362,6 @@ $("#newsList").addEventListener("click",async event=>{
   try {await api("/api/admin/content",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:state.content})});renderNews();renderOverview();}
   catch(error){setStatus("dashboardStatus",error.message,true);}
 });
-
 $("#refreshLeadsButton").addEventListener("click",async()=>{try{state.leads=(await api("/api/admin/leads")).leads||[];renderLeads();renderOverview();}catch(error){setStatus("dashboardStatus",error.message,true);}});
 $("#leadFilter").addEventListener("change",renderLeads);
 async function patchLead(storagePath,updates) {
@@ -403,7 +393,6 @@ $("#leadList").addEventListener("click",async event=>{
     setStatus("dashboardStatus","Notes et relance enregistrées.");
   } catch(error){setStatus("dashboardStatus",error.message,true);}
 });
-
 $("#quoteLeadSelect").addEventListener("change",fillQuoteFromLead);
 $("#quoteForm").addEventListener("submit",async event=>{
   event.preventDefault();
@@ -452,7 +441,6 @@ $("#quoteList").addEventListener("change",async event=>{
     renderQuotes();
   } catch(error){setStatus("dashboardStatus",error.message,true);}
 });
-
 $("#documentForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const file=$("#documentFile").files[0];if(!file){setStatus("documentStatus","Sélectionnez un document.",true);return;}
@@ -484,7 +472,6 @@ $("#documentList").addEventListener("click",async event=>{
     state.documents=(await api("/api/admin/documents")).documents||[];renderDocuments();renderOverview();
   } catch(error){setStatus("dashboardStatus",error.message,true);}
 });
-
 $("#refreshAuditButton").addEventListener("click",async()=>{
   try { state.audit=(await api("/api/admin/audit")).events||[];renderAudit(); }
   catch(error){setStatus("dashboardStatus",error.message,true);}
