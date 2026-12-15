@@ -335,6 +335,16 @@ assert.ok(css.includes(".cms-news-image img{display:block;width:100%;height:auto
 assert.ok(htmlByPage.get("accueil.html").indexOf('class="home-news-section') < htmlByPage.get("accueil.html").indexOf('class="trust-strip"'), "Latest homepage content must appear directly below the hero");
 assert.ok(htmlByPage.get("actualites.html").indexOf('id="latestContentSection"') < htmlByPage.get("actualites.html").indexOf('class="sirexe-gallery"'), "Latest news must precede the SIREXE photo archive");
 
+
+for (const [page,html] of htmlByPage) {
+  const mainStart=html.indexOf("<main");
+  const heroStart=html.indexOf("<section",mainStart);
+  const heroClose=html.indexOf("</section>",heroStart);
+  const latestStart=html.lastIndexOf("<section",html.indexOf('id="latestContentSection"'));
+  const nextSection=html.indexOf("<section",heroClose+"</section>".length+heroClose);
+  assert.ok(latestStart===nextSection, page + ": latest publications must be the first section immediately after the page hero");
+}
+
 const sirexePage = htmlByPage.get("actualites.html");
 assert.ok(sirexePage.includes('data-cms-field="news.gallery.title"'), "SIREXE gallery heading must remain editable in the CMS");
 assert.ok(sirexePage.includes('data-cms-field="news.gallery.lead"'), "SIREXE gallery introduction must remain editable in the CMS");
