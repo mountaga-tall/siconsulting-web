@@ -14,6 +14,7 @@ const menu = [
   ['incinerateur.html','incinerator','navIncinerator'],
   ['entreprise.html','enterprise','navEnterprise'],
   ['documentation.html','documentation','navDocumentation'],
+  ['actualites.html#galerie-sirexe','news','navSirexeGallery'],
   ['coordonnees.html','coordinates','navCoordinates']
 ];
 const assets = [
