@@ -1,4 +1,4 @@
-const CACHE_NAME = 'si-consulting-shell-v40';
+const CACHE_NAME = 'si-consulting-shell-v41';
 const APP_ROOT = new URL('./', self.registration.scope);
 const CORE_FILES = [
   './accueil.html','./produits.html','./incinerateur.html','./entreprise.html','./documentation.html',
@@ -10,7 +10,7 @@ const IMAGE_FILES = [
   './logo.jpg','./images/charbon actif.webp','./images/charbon actif coque.webp',
   './images/recuperation or.webp','./images/traitement eau.webp','./images/filtration.webp',
   './images/reactivation.webp','./images/purification liquide.webp','./images/donau-carbon-brand.webp',
-  './images/sirexe_2026_photo_01_max_quality.webp','./images/sirexe_2026_photo_02_max_quality.webp',
+  './images/02_Photos_SIREXE/sirexe 2.webp','./images/sirexe_2026_photo_02_max_quality.webp',
   './images/sirexe_2026_photo_03_max_quality.webp','./images/sirexe_2026_photo_04_max_quality.webp'
 ].map((path) => new URL(path, APP_ROOT).toString());
 self.addEventListener('install', (event) => {
