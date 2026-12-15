@@ -519,10 +519,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lightboxReturnFocus = trigger;
       lightboxImage.src = source;
       lightboxImage.alt = preview.alt || '';
-      lightboxCaption.textContent = preview.alt || '';
+      const activeLanguage = document.documentElement.lang;
+      const localizedCaption = trigger.closest('figure')?.querySelector('[data-locale="' + activeLanguage + '"]')?.textContent?.trim();
+      lightboxCaption.textContent = localizedCaption || preview.alt || '';
       const labels = { fr: 'Fermer', en: 'Close', pt: 'Fechar' };
-      lightboxClose.setAttribute('aria-label', labels[document.documentElement.lang] || 'Close');
-      lightbox.setAttribute('aria-label', preview.alt || 'Image preview');
+      lightboxClose.setAttribute('aria-label', labels[activeLanguage] || 'Close');
+      lightbox.setAttribute('aria-label', lightboxCaption.textContent || 'Image preview');
       lightbox.hidden = false;
       document.body.classList.add('media-lightbox-open');
       lightboxClose.focus();
