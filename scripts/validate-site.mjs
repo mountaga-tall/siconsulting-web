@@ -13,7 +13,6 @@ const menu = [
   ['incinerateur.html','incinerator','navIncinerator'],
   ['entreprise.html','enterprise','navEnterprise'],
   ['documentation.html','documentation','navDocumentation'],
-  ['actualites.html#galerie-sirexe','news','navSirexeGallery'],
   ['coordonnees.html','coordinates','navCoordinates']
 ];
 const assets = [
@@ -70,9 +69,6 @@ for (const [page, html] of htmlByPage) {
   const navEntries = [...navMatch[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*data-nav="([^"]+)"[^>]*data-i18n="([^"]+)"[^>]*>/g)]
     .map(match => [match[1], match[2], match[3]]);
   assert.deepEqual(navEntries, menu, page + ": navigation must contain exactly the seven requested entries in order");
-  assert.equal((html.match(/data-i18n="navSirexeGallery"/g)||[]).length,1,page+": SIREXE gallery navigation must appear exactly once");
-  if (page === "accueil.html") assert.equal((html.match(/data-i18n="homeSirexeGalleryCta"/g)||[]).length,0,"Homepage hero must not contain a misplaced SIREXE gallery action");
-  if (page === "actualites.html") assert.equal((html.match(/data-i18n="homeSirexeGalleryCta"/g)||[]).length,1,"News page must contain one SIREXE gallery action below its lead photograph");
   assert.ok(navMatch[0].includes('data-i18n-aria-label="mainNavigation"'), page + ": translated navigation accessibility label is missing");
   const keys = [
     ...[...html.matchAll(/data-i18n="([^"]+)"/g)].map(m => m[1]),
@@ -306,11 +302,13 @@ for (const [value, label] of [["products","Produits"],["incinerator","Incinérat
 const cmsKeys = [...htmlByPage.values()].flatMap(html => [...html.matchAll(/data-cms-field="([^"]+)"/g)].map(match => match[1]));
 assert.equal(cmsKeys.length, new Set(cmsKeys).size, "CMS field keys must be unique across public pages");
 for (const [page,html] of htmlByPage) {
-  assert.ok(html.includes('id="latestContentSection"') && html.includes('id="cmsLatestContent"'), page + ": the latest-published-content block must appear near the top of the page");
-  assert.ok(html.includes('src="site-cms.js?v=33"'), page + ": latest content renderer site-cms.js is missing");
+  if (page === "accueil.html") assert.ok(html.includes('id="latestContentSection"') && html.includes('id="cmsLatestContent"'), "Homepage must keep its latest-news feed");
+  else assert.ok(!html.includes('id="latestContentSection"'), page + ": latest-news feed must not repeat across secondary pages");
+  assert.ok(html.includes('src="site-cms.js?v=33"'), page + ": CMS renderer is missing");
 }
 for (const language of languages) {
-  assert.ok(translations[language].latestContentEyebrow && translations[language].latestContentTitle && translations[language].latestContentLead, "Latest-content heading must be translated for " + language);
+  assert.ok(translations[language].latestContentEyebrow && translations[language].latestContentTitle, "Latest-content heading must be translated for " + language);
+  assert.ok(!Object.hasOwn(translations[language],"latestContentLead") && !Object.hasOwn(translations[language],"techDisclaimer") && !Object.hasOwn(translations[language],"navSirexeGallery"), "Retired copy must not remain in " + language);
 }
 assert.ok(siteCmsSource.includes("function sortNewsNewestFirst") && siteCmsSource.includes("cmsLatestContent") && siteCmsSource.includes("sortNewsNewestFirst(items)"), "Latest published news must be date-sorted and rendered at the top of the pages");
 assert.ok(siteCmsSource.includes("function parseNewsDate"), "News ordering must parse dates displayed in French, English and Portuguese");
@@ -318,21 +316,17 @@ assert.ok(script.includes("activeLanguage") && script.includes("data-locale"), "
 assert.ok(css.includes(".sirexe-gallery{display:block;column-count:4") && css.includes("break-inside:avoid"), "SIREXE photographs must use a compact masonry layout without empty grid rows");
 assert.ok(css.includes(".cms-news-image img{display:block;width:100%;height:auto"), "News images must keep their individual proportions without empty image frames");
 assert.ok(htmlByPage.get("accueil.html").indexOf('class="home-news-section') < htmlByPage.get("accueil.html").indexOf('class="trust-strip"'), "Latest homepage content must appear directly below the hero");
-assert.ok(htmlByPage.get("actualites.html").indexOf('id="latestContentSection"') < htmlByPage.get("actualites.html").indexOf("sirexe-gallery"), "Latest news must precede the SIREXE photo archive");
-for (const [page,html] of htmlByPage) {
-  const mainStart=html.indexOf("<main");
-  const heroStart=html.indexOf("<section",mainStart);
-  const heroClose=html.indexOf("</section>",heroStart);
-  const heroEnd=heroClose+"</section>".length;
-  const latestId=html.indexOf('id="latestContentSection"');
-  const latestStart=html.lastIndexOf("<section",latestId);
-  const nextSection=html.indexOf("<section",heroEnd);
-  assert.ok(latestStart===nextSection, page + ": latest publications must be the first section immediately after the page hero");
-}
+assert.ok(htmlByPage.get("accueil.html").indexOf('id="latestContentSection"') < htmlByPage.get("accueil.html").indexOf('class="trust-strip"'), "Homepage news feed must appear directly below the hero");
+assert.ok(!htmlByPage.get("actualites.html").includes('id="latestContentSection"'), "SIREXE event page must not repeat the general homepage news feed");
+const homeHtml=htmlByPage.get("accueil.html");
+const homeHeroEnd=homeHtml.indexOf("</section>",homeHtml.indexOf('<section class="hero hero-home"'))+"</section>".length;
+assert.equal(homeHtml.indexOf('id="latestContentSection"'),homeHtml.indexOf("<section",homeHeroEnd),"Homepage latest-news feed must remain directly below the homepage hero");
 const sirexePage = htmlByPage.get("actualites.html");
 assert.ok(sirexePage.includes('data-cms-field="news.gallery.title"'), "SIREXE gallery heading must remain editable in the CMS");
 assert.ok(sirexePage.includes('data-cms-field="news.gallery.lead"'), "SIREXE gallery introduction must remain editable in the CMS");
 assert.ok(sirexePage.indexOf("news-hero-image") < sirexePage.indexOf("news-photo-actions") && sirexePage.indexOf("news-photo-actions") < sirexePage.indexOf("news-event-section"), "SIREXE gallery action must sit directly beneath the lead photograph, before the album");
+assert.ok(sirexePage.includes('src="images/02_Photos_SIREXE/sirexe%202.webp"') && sirexePage.includes('og:image" content="images/02_Photos_SIREXE/sirexe%202.webp"'), "SIREXE lead and social preview must use the requested photo 02");
+assert.equal((sirexePage.match(/data-nav="news"/g)||[]).length,0,"SIREXE must not appear as a repeated global navigation item");
 assert.ok(!sirexePage.includes('class="news-feature'), "The old SIREXE event feature block must be removed");
 assert.ok(!sirexePage.includes("Retour en images.") && !sirexePage.includes("news-gallery-featured"), "The duplicate SIREXE photo section must be removed");
 const sirexeCards = [...sirexePage.matchAll(/<figure class="news-photo reveal">.*?<\/figure>/g)].filter(match => match[0].includes('data-lightbox="sirexe"'));
