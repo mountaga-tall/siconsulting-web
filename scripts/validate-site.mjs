@@ -314,6 +314,7 @@ for (const language of languages) {
 }
 assert.ok(siteCmsSource.includes("function sortNewsNewestFirst") && siteCmsSource.includes("cmsLatestContent") && siteCmsSource.includes("sortNewsNewestFirst(items)"), "Latest published news must be date-sorted and rendered at the top of the pages");
 assert.ok(siteCmsSource.includes("function parseNewsDate"), "News ordering must parse dates displayed in French, English and Portuguese");
+assert.ok(script.includes("activeLanguage") && script.includes("data-locale"), "Photo lightbox must display the active-language caption");
 assert.ok(css.includes(".sirexe-gallery{display:block;column-count:4") && css.includes("break-inside:avoid"), "SIREXE photographs must use a compact masonry layout without empty grid rows");
 assert.ok(css.includes(".cms-news-image img{display:block;width:100%;height:auto"), "News images must keep their individual proportions without empty image frames");
 assert.ok(htmlByPage.get("accueil.html").indexOf('class="home-news-section') < htmlByPage.get("accueil.html").indexOf('class="trust-strip"'), "Latest homepage content must appear directly below the hero");
