@@ -70,6 +70,8 @@ for (const [page, html] of htmlByPage) {
   const navEntries = [...navMatch[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*data-nav="([^"]+)"[^>]*data-i18n="([^"]+)"[^>]*>/g)]
     .map(match => [match[1], match[2], match[3]]);
   assert.deepEqual(navEntries, menu, page + ": navigation must contain exactly the seven requested entries in order");
+  assert.equal((html.match(/data-i18n="navSirexeGallery"/g)||[]).length,1,page+": SIREXE gallery navigation must appear exactly once");
+  if (page === "accueil.html") assert.equal((html.match(/data-i18n="homeSirexeGalleryCta"/g)||[]).length,1,"Homepage must contain one SIREXE gallery call to action");
   assert.ok(navMatch[0].includes('data-i18n-aria-label="mainNavigation"'), page + ": translated navigation accessibility label is missing");
   const keys = [
     ...[...html.matchAll(/data-i18n="([^"]+)"/g)].map(m => m[1]),
