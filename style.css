@@ -994,7 +994,6 @@ html[lang="pt"] .news-photo figcaption [data-locale="pt"]{display:block!importan
 @media(max-width:650px){.news-photo-actions{justify-content:stretch}.news-photo-actions .btn{width:100%;justify-content:center}.floating-contact{right:14px;bottom:calc(10px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.news-photo-actions .btn span[aria-hidden="true"]{transition:none}}
 
-
 /* Menu Produits / Documentation : sous-rubriques alignées et accessibles. */
 .main-nav{gap:clamp(8px,1.2vw,17px)}
 .nav-dropdown{position:relative;flex:0 0 auto}
