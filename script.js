@@ -142,10 +142,64 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   const menuToggle = $('#menuToggle');
   const mainNav = $('#mainNav');
+  const installNavDropdown = (navKey, submenuId, toggleLabelKey, submenuLabelKey, entries, dropdownClass) => {
+    const parentLink = mainNav?.querySelector('[data-nav="' + navKey + '"]');
+    if (!parentLink || parentLink.closest('.nav-dropdown')) return;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'nav-dropdown ' + dropdownClass;
+    const head = document.createElement('div');
+    head.className = 'nav-dropdown-head';
+    parentLink.parentNode.insertBefore(wrapper, parentLink);
+    head.append(parentLink);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'nav-dropdown-toggle';
+    toggle.setAttribute('aria-controls', submenuId);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.dataset.i18nAriaLabel = toggleLabelKey;
+    toggle.innerHTML = '<i data-lucide="chevron-down" aria-hidden="true"></i>';
+    head.append(toggle);
+    const submenu = document.createElement('div');
+    submenu.className = 'nav-submenu';
+    submenu.id = submenuId;
+    submenu.setAttribute('role', 'group');
+    submenu.dataset.i18nAriaLabel = submenuLabelKey;
+    entries.forEach((entry) => {
+      const link = document.createElement('a');
+      link.href = entry.href;
+      link.dataset.i18n = entry.key;
+      link.textContent = translations[currentLanguage]?.[entry.key] || entry.key;
+      submenu.append(link);
+    });
+    wrapper.append(head, submenu);
+    toggle.addEventListener('click', () => {
+      const open = wrapper.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  };
+  if (mainNav) {
+    installNavDropdown('products', 'productsSubmenu', 'menuProductsToggleLabel', 'menuProductsAriaLabel', [
+      {href:'produits.html#gold',key:'navGoldRecovery'},
+      {href:'produits.html#gold-recovery-videos',key:'navCipVideo'},
+      {href:'produits.html#water',key:'navWaterEnvironment'},
+      {href:'produits.html#air-gaz',key:'navAirGas'},
+      {href:'produits.html#food-chemistry',key:'navFoodChemPharma'}
+    ], 'nav-products-dropdown');
+    installNavDropdown('documentation', 'documentationSubmenu', 'menuDocumentationToggleLabel', 'menuDocumentationAriaLabel', [
+      {href:'documentation.html#carbon',key:'docMenuAlcarbon'},
+      {href:'documentation.html#water',key:'docMenuHydraffin'},
+      {href:'documentation.html#food-chemistry',key:'docMenuFood'},
+      {href:'documentation.html#air-gaz',key:'docMenuAir'}
+    ], 'nav-documentation-dropdown');
+  }
   const closeMenu = () => {
     if (!menuToggle || !mainNav) return;
     mainNav.classList.remove('open');
     document.body.classList.remove('menu-open');
+    $('.nav-dropdown', mainNav).forEach((dropdown) => {
+      dropdown.classList.remove('is-open');
+      $('.nav-dropdown-toggle', dropdown)?.setAttribute('aria-expanded', 'false');
+    });
     updateMenuControl(false);
   };
   if (menuToggle && mainNav) {
@@ -169,6 +223,31 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
     window.addEventListener('resize', () => { if (window.innerWidth > 1280) closeMenu(); }, {passive:true});
+  }
+  const documentationTrack = $('#documentationTrack');
+  if (documentationTrack) {
+    const previousButton = $('#documentationPrev');
+    const nextButton = $('#documentationNext');
+    const updateDocumentationControls = () => {
+      const maxScroll = Math.max(0, documentationTrack.scrollWidth - documentationTrack.clientWidth);
+      if (previousButton) previousButton.disabled = documentationTrack.scrollLeft <= 3;
+      if (nextButton) nextButton.disabled = documentationTrack.scrollLeft >= maxScroll - 3;
+    };
+    const scrollDocumentation = (direction) => {
+      const distance = Math.max(240, documentationTrack.clientWidth - 18);
+      documentationTrack.scrollBy({left: direction * distance, behavior: prefersReducedMotion ? 'auto' : 'smooth'});
+    };
+    previousButton?.addEventListener('click', () => scrollDocumentation(-1));
+    nextButton?.addEventListener('click', () => scrollDocumentation(1));
+    documentationTrack.addEventListener('scroll', updateDocumentationControls, {passive:true});
+    documentationTrack.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        scrollDocumentation(event.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
+    window.addEventListener('resize', updateDocumentationControls, {passive:true});
+    updateDocumentationControls();
   }
   const wowSelector = [
     '.hero-copy', '.hero-art', '.trust-inner > *',
