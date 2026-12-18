@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!menuToggle || !mainNav) return;
     mainNav.classList.remove('open');
     document.body.classList.remove('menu-open');
-    $('.nav-dropdown', mainNav).forEach((dropdown) => {
+    $$('.nav-dropdown', mainNav).forEach((dropdown) => {
       dropdown.classList.remove('is-open');
       $('.nav-dropdown-toggle', dropdown)?.setAttribute('aria-expanded', 'false');
     });
@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
         closeMenu();
         return;
       }
-      $('.nav-dropdown.is-open', mainNav).forEach((dropdown) => {
+      $$('.nav-dropdown.is-open', mainNav).forEach((dropdown) => {
         dropdown.classList.remove('is-open');
         $('.nav-dropdown-toggle', dropdown)?.setAttribute('aria-expanded', 'false');
       });
