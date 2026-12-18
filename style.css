@@ -58,8 +58,6 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--font-heading);line-height:1.1
 .container {
   width: min(1180px, calc(100% - 48px));
   max-width: none;
-  padding-left: 0;
-  padding-right: 0;
   z-index: auto;
   margin-inline: auto;
   position: relative;

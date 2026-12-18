@@ -369,6 +369,9 @@ assert.ok(adminJs.includes('await refreshState();\n  $("#loginPanel").hidden=tru
 assert.ok(sw.includes("Promise.allSettled(IMAGE_FILES.map((url) => cache.add(url)))"));
 assert.ok(!/ALCARBON®®/.test([...htmlByPage.values()].join("\n")));
 assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length, "CSS braces must balance");
+const genericContainerRules = [...css.matchAll(/\.container\s*\{([^}]*)\}/g)].map((match) => match[1]);
+assert.ok(genericContainerRules.length >= 3, "Shared container layout rules must exist at desktop and mobile breakpoints");
+assert.ok(genericContainerRules.every((rule) => !/\bpadding-(?:left|right|inline)\s*:/.test(rule)), "Generic .container sizing must not erase the horizontal padding owned by component panels");
 assert.ok(css.includes("@media(min-width:901px) and (max-width:1280px)"), "Tablet and compact desktop navigation breakpoint is missing");
 assert.ok(readFileSync("vercel.json","utf8").includes("X-Content-Type-Options"), "Security headers must be configured at the edge");
 assert.match(script, /const initInfiniteCarousel[\s\S]*?\$\$\s*\(selector\)\.forEach/, "Infinite carousels must iterate over every matching container");
