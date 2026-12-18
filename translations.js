@@ -852,7 +852,6 @@ Object.assign(window.SI_TRANSLATIONS.fr, {homeSirexeGalleryCta:"Voir les photos 
 Object.assign(window.SI_TRANSLATIONS.en, {homeSirexeGalleryCta:"View SIREXE 2026 photos"});
 Object.assign(window.SI_TRANSLATIONS.pt, {homeSirexeGalleryCta:"Ver as fotografias da SIREXE 2026"});
 
-
 // Navigation secondaire et fiches visuelles de la documentation.
 Object.assign(window.SI_TRANSLATIONS.fr, {
   menuProductsToggleLabel:"Ouvrir les sous-rubriques Produits",
