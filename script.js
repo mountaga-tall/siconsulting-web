@@ -214,7 +214,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     $$('a', mainNav).forEach((link) => link.addEventListener('click', closeMenu));
     document.addEventListener('pointerdown', (event) => {
-      if (mainNav.classList.contains('open') && !mainNav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+      if (mainNav.contains(event.target) || menuToggle.contains(event.target)) return;
+      if (mainNav.classList.contains('open')) {
+        closeMenu();
+        return;
+      }
+      $('.nav-dropdown.is-open', mainNav).forEach((dropdown) => {
+        dropdown.classList.remove('is-open');
+        $('.nav-dropdown-toggle', dropdown)?.setAttribute('aria-expanded', 'false');
+      });
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && mainNav.classList.contains('open')) {
