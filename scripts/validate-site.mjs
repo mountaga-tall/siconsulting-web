@@ -389,10 +389,17 @@ for (const page of pages) {
   const html = htmlByPage.get(page);
   assert.match(html, /data-site-whatsapp[^>]*href="https:\/\/wa\.me\/4917662176721/, page + ": WhatsApp fallback must use the official company +49 number");
   assert.ok(html.includes('class="whatsapp-logo"'), page + ": WhatsApp logo must be an inline SVG");
+  assert.ok(html.includes('class="whatsapp-icon-wrap"'), page + ": WhatsApp SVG must have a dedicated centering wrapper");
+  assert.ok(html.includes('id="readingProgressFill"'), page + ": Scroll progress indicator is missing");
 }
 assert.match(css, /\.btn\{[^}]*border-radius:999px;/, "Main action buttons must be rounded");
 assert.match(css, /\.floating-contact\{[^}]*width:60px;height:60px;[^}]*border-radius:50%;/, "Desktop WhatsApp control must be circular");
 assert.ok(css.includes("@media(max-width:650px)") && css.includes(".floating-contact{right:15px;bottom:15px;width:56px;height:56px"), "Mobile WhatsApp control must remain circular");
+assert.ok(css.includes("a.floating-contact[data-site-whatsapp]") && css.includes("place-items: center !important") && css.includes("padding: 0 !important"), "WhatsApp control must enforce exact centered circular geometry");
+assert.ok(css.includes(".reading-progress") && css.includes("transform-origin: left center"), "Scroll progress indicator must have a stable left-origin transform");
+assert.ok(script.includes("const setLocalizedText") && script.includes("lastIndexOf(nestedText)") && !script.includes("element.textContent = dictionary[key]"), "Nested translations must preserve styled title elements");
+assert.ok(script.includes("event.key !== 'Tab'") && script.includes("lightbox.contains(event.target)"), "Image viewer must contain keyboard focus while open");
+assert.ok(script.includes("readingProgressFill") && script.includes("scaleX("), "Scroll progress must update from the shared scroll handler");
 for (const jsonPath of ["package.json", "vercel.json", "manifest.webmanifest"]) {
   assert.doesNotThrow(() => JSON.parse(readFileSync(jsonPath, "utf8")), jsonPath + ": invalid JSON");
 }

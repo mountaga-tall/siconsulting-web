@@ -74,6 +74,32 @@ document.addEventListener('DOMContentLoaded', () => {
     control.innerHTML = '<i data-lucide="' + (open ? 'x' : 'menu') + '" aria-hidden="true"></i>';
     refreshIcons();
   };
+  // Preserve styled child elements when a translated heading also contains a translated subtitle.
+  const setLocalizedText = (element, value, dictionary) => {
+    let localizedValue = String(value ?? '');
+    const nestedValues = Array.from(element.querySelectorAll('[data-i18n]'))
+      .map((nestedElement) => dictionary[nestedElement.dataset.i18n])
+      .filter((nestedValue) => typeof nestedValue === 'string' && nestedValue.trim());
+    nestedValues.forEach((nestedValue) => {
+      const nestedText = nestedValue.trim();
+      const nestedIndex = localizedValue.lastIndexOf(nestedText);
+      if (nestedIndex >= 0) {
+        localizedValue = (localizedValue.slice(0, nestedIndex) + ' ' + localizedValue.slice(nestedIndex + nestedText.length))
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+    });
+    const directTextNodes = Array.from(element.childNodes).filter((node) => node.nodeType === Node.TEXT_NODE);
+    const targetTextNode = directTextNodes.find((node) => node.textContent.trim()) || directTextNodes[0] || null;
+    if (targetTextNode) {
+      targetTextNode.textContent = localizedValue;
+      directTextNodes.forEach((node) => {
+        if (node !== targetTextNode && node.textContent.trim()) node.textContent = '';
+      });
+    } else if (localizedValue) {
+      element.insertBefore(document.createTextNode(localizedValue), element.firstChild);
+    }
+  };
   const applyLanguage = (language, persist = true) => {
     if (!translations[language]) language = 'fr';
     currentLanguage = language;
@@ -81,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.lang = language;
     $$('[data-i18n]').forEach((element) => {
       const key = element.dataset.i18n;
-      if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.textContent = dictionary[key];
+      if (Object.prototype.hasOwnProperty.call(dictionary, key)) setLocalizedText(element, dictionary[key], dictionary);
     });
     $$('[data-i18n-alt]').forEach((element) => { const key = element.dataset.i18nAlt; if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.setAttribute('alt', dictionary[key]); });
     $$('[data-i18n-placeholder]').forEach((element) => {
@@ -410,13 +436,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const header = $('#siteHeader');
   const backToTop = $('#backToTop');
+  const readingProgressFill = $('#readingProgressFill');
   let scrollBusy = false;
   const handleScroll = () => {
     if (scrollBusy) return;
     scrollBusy = true;
     requestAnimationFrame(() => {
-      header?.classList.toggle('is-scrolled', window.scrollY > 16);
-      backToTop?.classList.toggle('visible', window.scrollY > 520);
+      const scrollableHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollTop = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+      const progress = scrollableHeight > 0 ? Math.min(1, scrollTop / scrollableHeight) : 0;
+      header?.classList.toggle('is-scrolled', scrollTop > 16);
+      backToTop?.classList.toggle('visible', scrollTop > 520);
+      readingProgressFill?.style.setProperty('transform', 'scaleX(' + progress + ')');
       scrollBusy = false;
     });
   };
@@ -575,6 +606,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightbox = document.createElement('div');
   lightbox.className = 'media-lightbox';
   lightbox.hidden = true;
+  lightbox.tabIndex = -1;
   lightbox.setAttribute('role', 'dialog');
   lightbox.setAttribute('aria-modal', 'true');
   const lightboxClose = document.createElement('button');
@@ -585,6 +617,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxFigure = document.createElement('figure');
   const lightboxImage = document.createElement('img');
   const lightboxCaption = document.createElement('figcaption');
+  lightboxCaption.id = 'mediaLightboxCaption';
+  lightbox.setAttribute('aria-labelledby', lightboxCaption.id);
   lightboxFigure.append(lightboxImage, lightboxCaption);
   lightbox.append(lightboxClose, lightboxFigure);
   document.body.appendChild(lightbox);
@@ -620,7 +654,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (event.target === lightbox || (event.target instanceof Element && event.target.closest('[data-lightbox-close]'))) closeMediaLightbox();
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMediaLightbox();
+    if (lightbox.hidden) return;
+    if (event.key === 'Escape') {
+      closeMediaLightbox();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = Array.from(lightbox.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    if (!focusable.length) {
+      event.preventDefault();
+      lightbox.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === lightbox)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || document.activeElement === lightbox)) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!lightbox.hidden && !lightbox.contains(event.target)) lightboxClose.focus();
   });
   lightboxClose.addEventListener('click', closeMediaLightbox);
   applyLanguage(currentLanguage, false);
