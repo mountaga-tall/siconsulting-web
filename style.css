@@ -993,3 +993,75 @@ html[lang="pt"] .news-photo figcaption [data-locale="pt"]{display:block!importan
 @media(max-width:900px){.news-hero-media{gap:13px}.news-hero-image{height:clamp(300px,55vw,430px)}}
 @media(max-width:650px){.news-photo-actions{justify-content:stretch}.news-photo-actions .btn{width:100%;justify-content:center}.floating-contact{right:14px;bottom:calc(10px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.news-photo-actions .btn span[aria-hidden="true"]{transition:none}}
+
+
+/* Menu Produits / Documentation : sous-rubriques alignées et accessibles. */
+.main-nav{gap:clamp(8px,1.2vw,17px)}
+.nav-dropdown{position:relative;flex:0 0 auto}
+.nav-dropdown-head{display:flex;align-items:center;gap:3px;min-width:0}
+.nav-dropdown-toggle{width:27px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:color .2s,background .2s}
+.nav-dropdown-toggle:hover,.nav-dropdown.is-open .nav-dropdown-toggle{color:var(--gold);background:var(--surface-soft)}
+.nav-dropdown-toggle svg{width:15px;height:15px;transition:transform .2s}
+.nav-dropdown.is-open .nav-dropdown-toggle svg{transform:rotate(180deg)}
+.nav-submenu{position:absolute;z-index:160;top:calc(100% + 13px);left:-10px;display:grid;gap:3px;min-width:270px;max-width:min(340px,90vw);padding:10px;border:1px solid var(--line-strong);border-radius:17px;background:var(--surface-strong);box-shadow:var(--shadow);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s}
+.nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu,.nav-dropdown.is-open .nav-submenu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.main-nav .nav-submenu a{display:block;padding:11px 12px;border-radius:10px;white-space:normal;font-size:.78rem;line-height:1.4;color:var(--muted-strong)}
+.main-nav .nav-submenu a:after{display:none}
+.main-nav .nav-submenu a:hover{background:var(--surface-soft);color:var(--text)}
+.main-nav .nav-dropdown-head>a[aria-current="page"]{color:var(--gold)}
+@media(max-width:900px){
+ .main-nav .nav-dropdown{width:100%}
+ .main-nav .nav-dropdown-head{width:100%;gap:4px}
+ .main-nav .nav-dropdown-head>a{flex:1;min-width:0}
+ .main-nav .nav-dropdown-toggle{width:43px;height:43px;flex:0 0 43px;border:1px solid var(--line);background:var(--surface-soft)}
+ .main-nav .nav-submenu{position:static;display:none;width:100%;max-width:none;min-width:0;margin:2px 0 6px;padding:3px 0 4px 12px;border:0;border-left:1px solid var(--line-strong);border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:none}
+ .main-nav .nav-dropdown.is-open .nav-submenu{display:grid}
+ .main-nav .nav-submenu a{padding:10px 12px;border-radius:8px;font-size:.82rem}
+ .main-nav .nav-dropdown-head>a:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){.nav-dropdown-toggle,.nav-dropdown-toggle svg,.nav-submenu{transition:none!important}}
+
+/* Documentation : quatre fiches visuelles dans un carrousel manuel, centré et responsive. */
+.doc-page-note{margin:0 0 34px;padding:18px 21px;border:1px solid var(--line-strong);border-radius:17px;background:var(--surface-soft);color:var(--muted-strong);font-size:.85rem;line-height:1.75}
+.doc-carousel-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin:0 auto 24px;max-width:1180px}
+.doc-carousel-heading h2{margin:10px 0;font-size:clamp(1.8rem,3.2vw,2.65rem);letter-spacing:-.04em}
+.doc-carousel-heading p{max-width:630px;margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}
+.doc-carousel-controls{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.doc-carousel-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 13px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--text);font-size:.78rem;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.doc-carousel-button svg{width:17px;height:17px}
+.doc-carousel-button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--gold);background:var(--surface-strong)}
+.doc-carousel-button:disabled{opacity:.35;cursor:not-allowed}
+.documentation-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/2);align-items:stretch;gap:24px;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 5px 20px;scroll-snap-type:x mandatory;scroll-padding-inline:5px;scroll-behavior:smooth;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.documentation-track:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:17px}
+.doc-family-card{display:flex;flex-direction:column;min-width:0;min-height:100%;height:100%;padding:0;scroll-snap-align:start;scroll-margin-top:120px}
+.doc-card-media{height:220px;flex:0 0 220px;overflow:hidden;background:var(--surface-soft);border-bottom:1px solid var(--line)}
+.doc-card-media img{display:block;width:100%;height:100%;object-fit:cover!important;object-position:center!important;background:var(--surface-soft);transition:transform .55s ease}
+.doc-family-card:hover .doc-card-media img{transform:scale(1.035)!important}
+.doc-card-content{display:flex;flex:1;flex-direction:column;min-width:0;padding:24px 25px 26px}
+.doc-card-content .tech-card-heading{margin-bottom:18px}
+.doc-card-content .eyebrow{line-height:1.5}
+.doc-card-content h2{margin:10px 0 14px;font-size:clamp(1.35rem,2.1vw,1.85rem);line-height:1.2;overflow-wrap:anywhere}
+.doc-card-content>p{min-height:0;margin:0 0 16px;color:var(--muted);font-size:.85rem;line-height:1.75}
+.doc-subheading{margin:5px 0 9px;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+.doc-applications{display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.doc-applications li{position:relative;padding-left:19px;color:var(--muted-strong);font-size:.8rem;line-height:1.55}
+.doc-applications li:before{content:"";position:absolute;left:1px;top:.53em;width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.doc-family-card .spec-list{margin:10px 0 23px}
+.doc-family-card .spec-list div{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;font-size:.73rem;line-height:1.5}
+.doc-family-card .spec-list dd{overflow-wrap:anywhere}
+.doc-request{width:100%;justify-content:center;margin-top:auto}
+@media(max-width:900px){
+ .documentation-track{grid-auto-columns:calc((100% - 18px)/2);gap:18px}
+ .doc-carousel-heading{align-items:flex-start}
+ .doc-card-media{height:195px;flex-basis:195px}
+ .doc-card-content{padding:21px}
+}
+@media(max-width:650px){
+ .doc-carousel-heading{display:block}
+ .doc-carousel-controls{justify-content:flex-end;margin-top:18px}
+ .documentation-track{grid-auto-columns:100%;gap:14px;padding-inline:2px}
+ .doc-card-media{height:190px;flex-basis:190px}
+ .doc-card-content{padding:20px}
+ .doc-carousel-button{min-height:40px;padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){.documentation-track{scroll-behavior:auto}.doc-card-media img{transition:none!important}}
