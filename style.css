@@ -1234,3 +1234,12 @@ a.floating-contact[data-site-whatsapp]:focus-visible { outline: 3px solid var(--
   a.floating-contact[data-site-whatsapp]:hover { transform: none !important; translate: none !important; }
   a.floating-contact[data-site-whatsapp]:hover .whatsapp-logo { transform: none !important; }
 }
+
+
+/* Mobile documentation: keep horizontal card swipes without blocking page scrolling. */
+@media (max-width: 900px) {
+  .documentation-track {
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+}
