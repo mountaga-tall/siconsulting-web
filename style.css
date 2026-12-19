@@ -1028,7 +1028,7 @@ html[lang="pt"] .news-photo figcaption [data-locale="pt"]{display:block!importan
 .doc-carousel-button svg{width:17px;height:17px}
 .doc-carousel-button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--gold);background:var(--surface-strong)}
 .doc-carousel-button:disabled{opacity:.35;cursor:not-allowed}
-.documentation-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/2);align-items:stretch;gap:24px;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 5px 20px;scroll-snap-type:x mandatory;scroll-padding-inline:5px;scroll-behavior:smooth;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.documentation-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/2);align-items:stretch;gap:24px;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 5px 20px;scroll-snap-type:x mandatory;scroll-padding-inline:5px;scroll-behavior:smooth;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
 .documentation-track:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:17px}
 .doc-family-card{display:flex;flex-direction:column;min-width:0;min-height:100%;height:100%;padding:0;scroll-snap-align:start;scroll-margin-top:120px}
 .doc-card-media{height:220px;flex:0 0 220px;overflow:hidden;background:var(--surface-soft);border-bottom:1px solid var(--line)}
